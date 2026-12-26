@@ -4,6 +4,7 @@
 #desk select{color:#103951}#desk .row{gap:6px;margin:6px 0 10px}#desk button,#desk select{padding:6px 10px;font-size:16px}#desk button[aria-pressed=true],#caps button[aria-pressed=true]{color:white;background:#076e76}#desk button:disabled{opacity:.55}#paper{display:block;width:100%;border-radius:16px;background:linear-gradient(120deg,#d3f5ee,#97dbe5);cursor:crosshair;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:6px 0 12px}#guide{text-align:center}#palette{display:grid;grid-template-columns:repeat(12,1fr);margin:10px 0}#palette button{border:3px solid #fffaf0;min-height:44px;padding:0;border-radius:50%}#palette button[aria-pressed=true]{outline:3px solid #0d5566}#desk input{vertical-align:middle;padding:3px;accent-color:#007d83}#desk .stage{height:clamp(245px,23vw,350px)}#desk .card{padding:16px}#color{width:65px}#width{width:135px}@media(max-width:1160px){#palette{grid-template-columns:repeat(6,1fr)}#palette button{border-radius:15px}}@media(min-width:720px) and (max-width:820px){#desk{grid-template-columns:44% 54%;gap:2%}#desk .sticky{position:sticky}}@media(max-width:720px){#desk .case{padding:10px}#desk .stage{height:200px}}
 main button:not(.case){color:#103951}.card img{max-width:100%}.stage{height:clamp(260px,25vw,380px)} #v .row button{padding:6px 10px}.filters{color:#163955}.filters select{max-width:min(100%,254px)}.tile{overflow-wrap:anywhere}.tile img{margin:8px auto}.card a{overflow-wrap:anywhere}#nextBatch{margin:auto}#mixSelect{margin-bottom:18px}.printbox{background:#fffaf0;color:#143c50;padding:9px 14px;border-radius:17px;margin-top:12px}.printbox .row{margin:0 0 6px}#fieldsPDF:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}#fieldsPDF input{min-width:0;flex:1 1 155px;font-size:16px}.printbox small{letter-spacing:0}#flatOptions input[type=number]{width:105px;padding:4px 9px}#flatOptions label{display:flex;align-items:center;gap:4px;font-size:15px;cursor:pointer}#flatOptions input[type=checkbox]{width:19px;height:19px;min-height:0;accent-color:#006961}#flatOptions .row{gap:12px;margin:6px 0}#flatOptions small{display:block;line-height:1.45}#statusPDF{color:#075966}#desk .sticky:has(.printbox){position:relative;top:0}
 .tile img{aspect-ratio:620/332}
+.redrawn{margin:0 0 8px;font-size:.85em;color:#7a4a1c}
 .fold>summary{padding:6px 4px}
 #easel{overflow:hidden;border-radius:16px}#easel.big #paper{width:220%;max-width:none}
 #lens [data-pan]{display:none}#easel.big~#lens [data-pan]{display:inline-block}
@@ -27,7 +28,7 @@ main button:not(.case){color:#103951}.card img{max-width:100%}.stage{height:clam
 @media(max-width:600px){#book ol{grid-template-columns:1fr}#book li b{display:inline;margin-right:10px}#book{font-size:16px}#book section{padding:14px}#book details{padding:0 10px}}
 </style>
 <dialog id="book" aria-labelledby="booktitle">
-<header><b id="booktitle">𓆝　使用手冊 v1.7</b><button autofocus onclick="this.closest('dialog').close()">回到原頁 ×</button></header>
+<header><b id="booktitle">𓆝　使用手冊 v1.8.1</b><button autofocus onclick="this.closest('dialog').close()">回到原頁 ×</button></header>
 <section>
 <h2>三步做出我的玻璃魚</h2>
 <ol><li><b>① 👀 看一看</b>逛展館，找一條最喜歡的魚。</li><li><b>② 🎨 動手做</b>選「我的創作」，畫線、填色或加上琉璃鱗片。</li><li><b>③ 💬 說一說</b>寫下配色的理由，按「儲存草稿」。</li></ol>
@@ -54,4 +55,4 @@ main button:not(.case){color:#103951}.card img{max-width:100%}.stage{height:clam
 <footer>🛟　只裝飾瓶子外面。玻璃有裂痕就停用，請大人幫忙。不切、不鑽、不磨玻璃。完成後只供展示，不用來裝飲料。</footer>
 </section></dialog>
 <main id="app"></main>
-<script src="three.min.js"></script><script src="model.js?v=1.7"></script><script src="app.js?v=1.7"></script></html>
+<script src="three.min.js"></script><script src="model.js?v=1.8.1"></script><script src="app.js?v=1.8.1"></script></html>

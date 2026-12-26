@@ -57,7 +57,7 @@ const speech=window.speechSynthesis,tw=()=>speech?.getVoices().find(v=>v.localSe
 stop=()=>{if(offline){offline.pause();offline=null}if(utter){utter=null;speech.cancel()}}
 more=i=>{
 let d=data[i],w=d.works[0]
-return '<div class="label">'+d.category+'　／　'+d.enName+'</div><h2>'+d.period+' · '+d.place+'</h2>'+d.history+'<div class="note"><b>找找看　</b>'+(d.room===2?'安全與做法　':'創作試試看　')+d.method+'<br>'+d.prompt+'</div><b>耳朵逛展覽</b><div id="state" aria-live="polite"></div><div class="row">'+['播放','暫停','繼續','重播'].map((t,j)=>btn(t,'play('+i+','+j+')',j?'':'hot')).join('')+'<select id="speed" aria-label="速度"><option value="1">正常</option><option value=".8">慢速 0.8×</option></select><label>音量<input type="range" min="0" max="1" step=".05" value=".9" id="vol"></label></div><details open><summary>全文字幕</summary>'+d.narrationText+'</details><hr><h3>'+(d.room===2?'材料與案例':i<6?'本館設計':'人物與作品')+'</h3>'+d.artists.join('、')+'<p>《'+w.title+'》 · '+w.artist+' · '+w.year+'</p>'+w.rights+'<div class="row">'+d.sourceLinks.map((u,j)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+(j&&i===19?'彩窗設計稿 ↗':new URL(u).hostname+' ↗')+'</a>').join('')+'</div>'+btn('和別款比較',"go(\'compare"+i+"\')") }
+return '<div class="label">'+d.category+'　／　'+d.enName+'</div><h2>'+d.period+' · '+d.place+'</h2>'+(fineArt[i]?'<p class="redrawn">🖌 這件的圖案由 Claude 重新繪製</p>':'')+d.history+'<div class="note"><b>找找看　</b>'+(d.room===2?'安全與做法　':'創作試試看　')+d.method+'<br>'+d.prompt+'</div><b>耳朵逛展覽</b><div id="state" aria-live="polite"></div><div class="row">'+['播放','暫停','繼續','重播'].map((t,j)=>btn(t,'play('+i+','+j+')',j?'':'hot')).join('')+'<select id="speed" aria-label="速度"><option value="1">正常</option><option value=".8">慢速 0.8×</option></select><label>音量<input type="range" min="0" max="1" step=".05" value=".9" id="vol"></label></div><details open><summary>全文字幕</summary>'+d.narrationText+'</details><hr><h3>'+(d.room===2?'材料與案例':i<6?'本館設計':'人物與作品')+'</h3>'+d.artists.join('、')+'<p>《'+w.title+'》 · '+w.artist+' · '+w.year+'</p>'+w.rights+'<div class="row">'+d.sourceLinks.map((u,j)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+(j&&i===19?'彩窗設計稿 ↗':new URL(u).hostname+' ↗')+'</a>').join('')+'</div>'+btn('和別款比較',"go(\'compare"+i+"\')") }
 function play(i,k){
 let state=$('state'),speed=+$('speed').value,vol=+$('vol').value
 if(k===1){if(offline)offline.pause();else if(utter)speech.pause();else return;state.textContent='已暫停';return}
@@ -621,7 +621,7 @@ if(layouts[side]){
  samples();$('jewel').open=true;pickG(0)
 }
 if(saved?.ink){let im=new Image();im.onload=()=>{legacy=im;rebuild()};im.src=saved.ink}
-function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.7',source:data[i].sourceLinks,status:'本機草稿'}}
+function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.8.1',source:data[i].sourceLinks,status:'本機草稿'}}
 function record(){visible=true;refresh();paint();return {...snapshot(),image:preview.toDataURL('image/webp',.76)}}
 // Autosave compares a small signature after each action, so drawing code needs no hooks.
 const sign=()=>JSON.stringify([i,$('code').value,labels.map((l,j)=>$('line'+j).value),$('material').value,cap,$('ground').value,steps.length,steps.at(-1),future.length])
@@ -839,7 +839,7 @@ function bindPDF(getModel){
  lock.onchange=()=>{if(lock.checked)W.value?W.oninput():H.oninput();hint()}
  layout.onchange=hint;hint()
  button.onclick=async()=>{
-  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v1.7-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
+  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v1.8.1-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
   if(layout.value==='flat'){
    const demo=!W.value&&!H.value,margin=$('marginPDF').checked?1:0,w=demo?16:+W.value,h=demo?16:+H.value
    if(W.validity.badInput||H.validity.badInput||w<.01||h<.01){status.textContent='請填好寬與總高，單位為公分，兩欄都留空則用示意尺寸。';return}
