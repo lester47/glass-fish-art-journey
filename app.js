@@ -621,7 +621,7 @@ if(layouts[side]){
  samples();$('jewel').open=true;pickG(0)
 }
 if(saved?.ink){let im=new Image();im.onload=()=>{legacy=im;rebuild()};im.src=saved.ink}
-function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.8.1',source:data[i].sourceLinks,status:'本機草稿'}}
+function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.9',source:data[i].sourceLinks,status:'本機草稿'}}
 function record(){visible=true;refresh();paint();return {...snapshot(),image:preview.toDataURL('image/webp',.76)}}
 // Autosave compares a small signature after each action, so drawing code needs no hooks.
 const sign=()=>JSON.stringify([i,$('code').value,labels.map((l,j)=>$('line'+j).value),$('material').value,cap,$('ground').value,steps.length,steps.at(-1),future.length])
@@ -839,7 +839,7 @@ function bindPDF(getModel){
  lock.onchange=()=>{if(lock.checked)W.value?W.oninput():H.oninput();hint()}
  layout.onchange=hint;hint()
  button.onclick=async()=>{
-  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v1.8.1-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
+  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v1.9-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
   if(layout.value==='flat'){
    const demo=!W.value&&!H.value,margin=$('marginPDF').checked?1:0,w=demo?16:+W.value,h=demo?16:+H.value
    if(W.validity.badInput||H.validity.badInput||w<.01||h<.01){status.textContent='請填好寬與總高，單位為公分，兩欄都留空則用示意尺寸。';return}
