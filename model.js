@@ -42,6 +42,7 @@ let source=new T.PointLight(0xffedce,0,1.32,2)
 source.position.set(-.4,.21,.06);F.add(source)
 let lampMap,lightPower=0
 function illuminate(color,power,mask){
+ lampTint=color;powerNow=power;tintCap()
  if(!sketch)return
  source.color.set(color);source.intensity=power*6
  glass.emissive.set(color);glass.emissiveIntensity=power*.17
@@ -68,6 +69,120 @@ function illuminate(color,power,mask){
  body.material.emissive.set(color);body.material.emissiveIntensity=power*1.55
  draw()
 }
+// Rear end fittings. Local XY is the cap face, Z points out along the bottle axis.
+let pieces=[],lenses=[],lampTint='#ffffff',powerNow=0
+function releaseCap(){
+ const materials=new Set()
+ for(const o of pieces){F.remove(o);o.geometry.dispose();materials.add(o.material)}
+ materials.forEach(m=>{m.map?.dispose();m.dispose()});pieces=[];lenses=[]
+}
+function tintCap(){
+ for(const m of lenses){
+  m.emissive.set(lampTint).multiply(m.color)
+  m.emissiveIntensity=powerNow*m.userData.transmit
+ }
+}
+function fitting(type){
+ releaseCap()
+ if(!type){draw();return}
+ const pi=Math.PI,TAU=2*pi,cos=Math.cos,sin=Math.sin
+ function place(geometry,m,x,u=0,v=0){
+  const o=add(geometry,m,'尾蓋');o.rotation.y=pi/2;o.position.set(x,v,-u);pieces.push(o);return o
+ }
+ function enamel(color,roughness=.32,metalness=.1,opacity=1,transmit=0){
+  const m=new T.MeshStandardMaterial({color,roughness,metalness,transparent:opacity<1,opacity,depthWrite:opacity===1,side:T.DoubleSide})
+  if(transmit){m.userData.transmit=transmit;lenses.push(m)}
+  return m
+ }
+ function disc(radius,x,depth,m){
+  const o=place(new T.CylinderGeometry(radius,radius,depth,96),m,x);o.rotation.set(0,0,-pi/2);return o
+ }
+ function rim(radius,x,w,m){return place(new T.TorusGeometry(radius,w,10,96),m,x)}
+ function ball(x,u,v,r,m){const o=place(new T.SphereGeometry(r,16,10),m,x,u,v);o.scale.z=.52;return o}
+ function sheet(shape,m,x,thick=.038,bevel=.008){
+  return place(new T.ExtrudeGeometry(shape,{depth:thick,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:3,curveSegments:12}),m,x)
+ }
+ function sector(a,b,r,R){
+  const s=new T.Shape();s.absarc(0,0,R,a,b,false);s.absarc(0,0,r,b,a,true);s.closePath();return s
+ }
+ function textile(m,wood){
+  const c=document.createElement('canvas');c.width=c.height=512
+  const g=c.getContext('2d')
+  for(let j=0;j<512;j++){
+   g.fillStyle=wood?'hsl(35,67%,'+(55+8*sin(j*8)+6*sin(j*.31))+'%)':'hsl(0,0%,'+(j%4?93:60)+'%)'
+   g.fillRect(0,j,512,1)
+  }
+  if(!wood)for(let j=0;j<512;j+=4){g.fillStyle='#41250a44';g.fillRect(j,0,1,512)}
+  if(wood)for(let j=0;j<80;j++){
+   g.strokeStyle='#61350138';g.beginPath();g.moveTo(0,j*7);g.bezierCurveTo(180,j*7+12*sin(j),260,j*7-14,512,j*7);g.stroke()
+  }
+  const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;map.colorSpace=T.SRGBColorSpace
+  m.map=map;m.bumpMap=map;m.bumpScale=.009;return m
+ }
+ const pet=type===4,cloth=type===3
+ const trim=enamel(['','#ffbd55','#8a481b','#ffe6b6','#42c6ce','#eeb045'][type],cloth?.86:.29,cloth?0:.33,pet?.74:1,pet?.7:0)
+ const base=enamel(['','#046e82','#a85c25','#173962','#16aebb','#0e384f'][type],.45,.07,pet?.35:1,pet?.75:0)
+ const collar=place(new T.CylinderGeometry(1.035,1.038,.2,96,1,true),base,1.025);collar.rotation.set(0,0,-pi/2)
+ rim(1.019,.933,.025,trim);rim(.994,1.112,.048,trim)
+ if(type===1){
+  disc(1.001,1.09,.057,base)
+  const coral=enamel('#ee4f48'),ivory=enamel('#fff2c8'),blue=enamel('#23b8bc')
+  rim(.84,1.127,.015,trim)
+  for(let j=0;j<12;j++){
+   const a=j*TAU/12
+   const petal=new T.Shape()
+   petal.moveTo(.22,0);petal.bezierCurveTo(.44,-.18,.72,-.18,.79,0);petal.bezierCurveTo(.72,.18,.44,.18,.22,0)
+   sheet(petal,[coral,ivory,blue][j%3],1.117).rotateZ(a)
+   ball(1.125,.914*cos(a),.914*sin(a),.038,ivory)
+  }
+ }else if(type===2){
+  const wood=textile(enamel('#fff0dc',.73,0),true)
+  const disk=new T.Shape();disk.absarc(0,0,.996,0,TAU,false)
+  for(let j=0;j<14;j++){
+   const a=TAU*j/14,h=new T.Path()
+   h.absellipse(.586*cos(a),.586*sin(a),.296,.084,0,TAU,true,a+.13);disk.holes.push(h)
+  }
+  sheet(disk,wood,1.067,.07,.009);rim(.909,1.14,.012,base);rim(.254,1.14,.014,base)
+  for(let j=0;j<28;j++){
+   const a=TAU*j/28
+   sheet(sector(a+.01,a+.19,.944,.986),j%2?wood:base,1.13,.011,.003)
+  }
+ }else if(cloth){
+  disc(.999,1.084,.042,base)
+  const patches=['#e45251','#194c87','#f7c269','#2a967e','#f8edd7'].map(c=>textile(enamel(c,.97,0),false))
+  for(let j=0;j<12;j++){
+   const a=j*TAU/12
+   sheet(sector(a+.013,a+pi/6-.013,.17,.956),patches[j%5],1.105,.03,.009)
+   const seam=new T.CatmullRomCurve3(Array.from({length:13},(_,k)=>new T.Vector3(1.144,.887*sin(a+.04+k*.036),-.887*cos(a+.04+k*.036))))
+   const o=add(new T.TubeGeometry(seam,12,.011,5),trim,'尾蓋');pieces.push(o)
+   for(let n=0;n<4;n++){const r=.31+n*.15;const stitch=place(new T.CapsuleGeometry(.009,.066,3,6),trim,1.145,r*cos(a),r*sin(a));stitch.rotateZ(a-pi/2)}
+  }
+ }else{
+  const colors=pet?['#00babb','#389ee4','#884ce7','#ec5193','#ff9941','#ffe75e']:['#008d96','#46beeb','#145ca3','#28b684','#f66c47','#ffbb35']
+  const mats=colors.map(c=>enamel(c,.13,.08,pet?.65:.91,pet?1.55:.9))
+  const rings=pet?[.18,.976]:[.18,.43,.72,.966]
+  for(let k=1;k<rings.length;k++){
+   const n=pet?12:k*8,step=TAU/n
+   for(let j=0;j<n;j++){
+    const a=step*(j+.5*(k%2)),gap=.014/rings[k]
+    const m=mats[pet?Math.floor(j/2):(j+2*k)%6]
+    sheet(sector(a+gap,a+step-gap,rings[k-1]+.009,rings[k]-.009),m,1.075,.047,.008)
+    if(!pet){
+     const r=(rings[k-1]+rings[k])/2
+     ball(1.116,r*cos(a+step/2),r*sin(a+step/2),.1,m)
+    }else{
+     const r=.86
+     ball(1.13,r*cos(a+step/2),r*sin(a+step/2),.044,trim)
+    }
+   }
+   rim(rings[k],1.106,.012,trim)
+  }
+ }
+ disc(.208,1.15,.155,base);rim(.184,1.226,.029,trim)
+ disc(.144,1.246,.075,trim)
+ tintCap();draw()
+}
+
 let uv=body.geometry.attributes.uv;for(let j=0;j<uv.count;j++)uv.setXY(j,uv.getY(j),uv.getX(j)+.25);tex.wrapT=T.RepeatWrapping
 for(let h of [-1,1]){
 let shape=new T.Shape();shape.moveTo(.97,0);shape.bezierCurveTo(1.24,.55*h,2.36,1.53*h,2.48,.73*h);shape.bezierCurveTo(2.62,.11*h,1.64,-.14*h,.97,0)
@@ -104,7 +219,7 @@ function printPair(g,sheet){
   }
  }finally{F.position.x=0;R.setPixelRatio(ratio);R.setSize(size.x,size.y,false);draw()}
 }
-draw();return {illuminate,control,printPair,draw:()=>{tex.needsUpdate=true;draw()},dispose(){lampMap?.dispose();auto=false;obs.disconnect();F.children.forEach(o=>{o.geometry?.dispose();if(o.material?.map&&o.material.map!==tex)o.material.map.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});tex.dispose();R.dispose();R.forceContextLoss()}}}
+draw();return {fitting,illuminate,control,printPair,draw:()=>{tex.needsUpdate=true;draw()},dispose(){releaseCap();lampMap?.dispose();auto=false;obs.disconnect();F.children.forEach(o=>{o.geometry?.dispose();if(o.material?.map&&o.material.map!==tex)o.material.map.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});tex.dispose();R.dispose();R.forceContextLoss()}}}
 // surface modules in local tangent frames, one instanced draw per geometry and finish
 const craftIds=[18,60,61,62,63,64,65,15,...Array.from({length:17},(_,j)=>66+j)]
 const dye=['b66b2b e8bb75 f6d89a','aa4c21 d88236 ffd08a','856044 b68552 e8bf8d','113f8c fffff0 f59542','d62b45 f38f1b 82b64a','ffe8bf fffef0 f0cf9b','dc1332 f6a421 1a98bf','b31236 ff7c93 1b946c','10294e 285580 c4ddf1','092d58 e25661 f7c976','028da5 f96543 ffdb52','ae264e 128596 ffb496','df2960 12a296 ffc848','37afcf d39fea 80efda','134aaa d53324 ffce17','9d562f c68f55 e1af78','bc7928 f1b762 f9db9c','623423 a76d42 d69769','adbdce f7f8ff 8794ac','da8330 fff2ad bfc6d6'].map(s=>s.split(' ').map(x=>'#'+x))
