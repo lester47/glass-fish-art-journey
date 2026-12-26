@@ -305,7 +305,8 @@ function makeCraft(m,F){
 // The jar squeezes art sideways by about 2.5, so main subjects are drawn wide.
 // Soft edges use canvas shadows because Safari does not support canvas filters.
 const fineArt={19:romanMosaic,25:highRenaissance,26:northernRenaissance,27:mannerism,28:baroque,
- 6:cubism,7:fauvism,8:impressionism,9:popArt,10:pointillism,11:surrealism,13:artNouveau,14:bauhaus,33:postImpressionism,35:expressionism,36:futurism,37:geometricAbstract}
+ 6:cubism,7:fauvism,8:impressionism,9:popArt,10:pointillism,11:surrealism,13:artNouveau,14:bauhaus,33:postImpressionism,35:expressionism,36:futurism,37:geometricAbstract,
+ 21:byzantine,22:romanesque,24:earlyRenaissance,29:rococo,30:neoclassical,31:romanticism,32:realism}
 function brush(g){
  const lin=(x,y,X,Y,...c)=>{const z=g.createLinearGradient(x,y,X,Y);c.forEach((k,n)=>z.addColorStop(n/(c.length-1),k));return z}
  const rad=(x,y,r,...c)=>{const z=g.createRadialGradient(x,y,1,x,y,r);c.forEach((k,n)=>z.addColorStop(n/(c.length-1),k));return z}
@@ -834,6 +835,311 @@ function popArt(g,R){
   for(const d of ['M30 160L14 138','M54 146L44 118','M84 144L88 116'])b.line(d,K,7);b.shape('M28 300Q50 284 66 296Q84 284 108 298Q88 334 66 334Q44 332 28 300Z','#e4002b');b.line('M28 300Q50 284 66 296Q84 284 108 298Q88 334 66 334Q44 332 28 300ZM30 301Q66 312 106 299',K,5)
  })
 }
+// Western styles redrawn as original compositions after the ideas, not the
+// layouts, of the reference works. Same 512 by 512 board as the modern set.
+// A limb follows a soft curve, narrows to the end and is shaded in thin steps.
+function limb(g,p,w,cols){
+ const c=cols.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))),mix=(a,b,t)=>'rgb('+a.map((v,k)=>Math.round(v+(b[k]-v)*t))+')'
+ const pts=[],[a,b,m,n,e,f]=p,q=1.35,cx=m*q-(a+e)*(q-1)/2,cy=n*q-(b+f)*(q-1)/2;for(let k=0;k<=12;k++){const t=k/12,s=1-t;pts.push([a*s*s+cx*2*s*t+e*t*t,b*s*s+cy*2*s*t+f*t*t])}
+ g.lineCap='round';for(let l=0;l<7;l++){const u=l/6;g.strokeStyle=u<.5?mix(c[2],c[1],u*2):mix(c[1],c[0],(u*2-1)*.7);for(let k=0;k<12;k++){g.lineWidth=w*(1.08-.3*k/12)*(1-u*.82);g.beginPath();g.moveTo(pts[k][0]-w*.17*u,pts[k][1]-w*.1*u);g.lineTo(pts[k+1][0]-w*.17*u,pts[k+1][1]-w*.1*u);g.stroke()}}
+}
+const flesh=['#f8d9b2','#dfa878','#9a6240'],folds=(b,list,col,w=2)=>list.forEach(d=>{const c=col.slice(0,7);b.line(d,c+'33',w*1.9);b.line(d,c+'66',w*.8)})
+// Head turned left (-1), right (1) or to the front (0).
+function bust(b,x,y,r,dir,o={}){
+ const s=o.skin||flesh,hair=o.hair||'#3b2617'
+ b.oval(x,y,r*.8,r,b.rad(x-r*.35,y-r*.35,r*1.7,s[0],s[1],s[2]))
+ if(dir){b.shape(`M${x+dir*r*.7} ${y-r*.3}L${x+dir*r*1.08} ${y+r*.16}L${x+dir*r*.68} ${y+r*.26}Z`,s[dir<0?0:1]);b.oval(x+dir*r*.4,y-r*.1,r*.09,r*.08,'#21130c');b.line(`M${x+dir*r*.22} ${y-r*.28}L${x+dir*r*.6} ${y-r*.3}`,hair,r*.09);b.line(`M${x+dir*r*.42} ${y+r*.52}L${x+dir*r*.72} ${y+r*.48}`,'#8d4030',r*.1)
+  b.shape(`M${x+dir*r*.62} ${y-r*.5}Q${x+dir*r*.5} ${y-r*1.2} ${x-dir*r*.2} ${y-r*1.12}Q${x-dir*r*1.08} ${y-r} ${x-dir*r*.95} ${y+r*.1}Q${x-dir*r*.86} ${y+r*.6} ${x-dir*r*.5} ${y+r*.62}Q${x-dir*r*.2} ${y+r*.1} ${x-dir*r*.1} ${y-r*.4}Q${x+dir*r*.3} ${y-r*.62} ${x+dir*r*.62} ${y-r*.5}Z`,hair)}
+ else{for(const e of [-1,1]){b.oval(x+e*r*.32,y-r*.05,r*.1,r*.08,'#21130c');b.line(`M${x+e*r*.16} ${y-r*.24}L${x+e*r*.48} ${y-r*.24}`,hair,r*.08)}b.line(`M${x} ${y-r*.05}L${x-r*.08} ${y+r*.25}L${x+r*.06} ${y+r*.26}`,s[2],r*.08);b.line(`M${x-r*.2} ${y+r*.52}Q${x} ${y+r*.6} ${x+r*.2} ${y+r*.52}`,'#8d4030',r*.1)
+  b.shape(`M${x-r*.82} ${y+r*.1}Q${x-r*1.02} ${y-r*1.15} ${x} ${y-r*1.14}Q${x+r*1.02} ${y-r*1.15} ${x+r*.82} ${y+r*.1}Q${x+r*.72} ${y-r*.6} ${x} ${y-r*.62}Q${x-r*.72} ${y-r*.6} ${x-r*.82} ${y+r*.1}Z`,hair)}
+ if(o.beard)b.shape(`M${x-r*.7} ${y+r*.25}Q${x+dir*r*.2} ${y+r*.42} ${x+r*.7} ${y+r*.25}Q${x+r*.6} ${y+r*1.3} ${x+dir*r*.35} ${y+r*1.45}Q${x-r*.6} ${y+r*1.2} ${x-r*.7} ${y+r*.25}Z`,o.beard)
+}
+// Lay a painted study down again in visible strokes.
+function strokes(g,R,at,n,o){g.lineCap='round';for(let k=0;k<n;k++){const x=R()*520-4,y=R()*516-2,c=at(x,y);dab(g,x,y,o.len*(.6+R()*.8),o.w*(.6+R()*.8),o.dir(x,y)+(R()-.5)*(o.spread??.7),tone(c,R,o.noise??22))}}
+
+function byzantine(g,R){
+ const at=study((h,b)=>{
+  b.rect(0,0,512,512,'#d7a93a');const X=320
+  // Two flat borders with gems.
+  for(const y of [26,452]){b.rect(0,y,512,34,'#7a1f2b');b.rect(0,y,512,5,'#f4e3b0');b.rect(0,y+29,512,5,'#f4e3b0');for(let x=20,k=0;x<520;x+=38,k++)k%2?b.oval(x,y+17,9,9,'#2f8f7f'):b.shape(`M${x-12} ${y+17}L${x} ${y+7}L${x+12} ${y+17}L${x} ${y+27}Z`,'#2a4fa0')}
+  for(const x of [164,478]){b.shape(`M${x} 100C${x-30} 200 ${x-26} 330 ${x} 420C${x+26} 330 ${x+30} 200 ${x} 100Z`,'#2f6b4a');b.shape(`M${x} 130C${x-12} 220 ${x-10} 320 ${x} 400Z`,'#6fa85a');b.rect(x-4,410,8,40,'#6a3a24')}
+  // A frontal saint: long nose, great eyes, body as one flat pattern.
+  b.shape(`M${X-108} 452C${X-112} 360 ${X-98} 286 ${X-44} 262H${X+44}C${X+98} 286 ${X+112} 360 ${X+108} 452Z`,'#2b3f8f')
+  b.shape(`M${X-30} 258H${X+30}L${X+44} 452H${X-44}Z`,'#8d2338')
+  b.shape(`M${X-22} 236H${X+22}V268Q${X} 284 ${X-22} 268Z`,'#c98f5e')
+ })
+ const cx=320,cy=166,chip=(x,y,s,t,c)=>{g.save();g.translate(x,y);g.rotate(t);g.fillStyle=c;g.fillRect(-s*.45,-s*.45,s*.9,s*.9);g.restore()}
+ const gold=['#e9bd4c','#d9a536','#f4d47a','#c48f2a','#ffe9a6']
+ board(g,()=>{
+  const b=brush(g);b.rect(0,0,512,512,'#5b3d17')
+  for(let y=3.5;y<512;y+=7)for(let x=3.5;x<512;x+=7){const c=at(x,y),isGold=c[0]>200&&c[1]>150&&c[2]<90;chip(x+(R()-.5),y+(R()-.5),7,(R()-.5)*.22,isGold?gold[Math.floor(R()*5)]:tone(c,R,34))}
+  // Rings of light around the head, each stone turned to the centre.
+  b.oval(cx,cy,92,92,'#5b3d17')
+  for(let r=90,k=0;r>4;r-=7,k++){const n=Math.floor(6.283*r/7),set=k<1?['#8d2338','#a93045']:k<2?['#fff3cf','#f2e2b0']:k===6?['#2b7f86','#3a9aa0']:gold;for(let j=0;j<n;j++){const t=j*6.283/n;chip(cx+r*Math.cos(t),cy+r*Math.sin(t),7,t,k===4&&j%5<2?'#b5303c':set[Math.floor(R()*set.length)])}}
+  // Gold hatching on the robe.
+  for(const e of [-1,1])for(let k=0;k<7;k++){let x=cx+e*(52+k*7),y=290+k*16;for(let j=0;j<12+k;j++){chip(x,y,5.4,0,gold[j%5]);x+=e*(j<5?1.6:.5);y+=6.4;if(y>446)break}}
+  b.shape('M282 176C278 120 296 98 320 98S362 120 358 176C356 214 338 246 320 248C302 246 284 214 282 176Z','#6a3b22')
+  for(let y=102;y<246;y+=5)for(let x=282;x<360;x+=5){const q=((x-320)/37)**2+((y-172)/74)**2;if(q<1){const hair=y<128+Math.abs(x-320)*.5||q>.86&&y<200,side=(x-320)/37;chip(x,y,5,0,tone(hair?[92,52,30]:side>.45?[190,130,86]:Math.abs(side)<.18?[250,222,176]:[230,184,132],R,20))}}
+  for(const e of [-1,1]){b.oval(cx+e*15,168,11,8,'#fff6df');b.oval(cx+e*14,168,6,7,'#2a160d');b.line(`M${cx+e*4} 158Q${cx+e*16} 146 ${cx+e*30} 158`,'#4a2514',4);b.line(`M${cx+e*5} 178Q${cx+e*16} 184 ${cx+e*26} 176`,'#a9683f',2.4)}
+  b.line('M318 160V198Q314 206 322 207Q329 206 326 199','#8a4a2a',3);b.line('M310 221Q320 226 331 221','#a02f30',4.4)
+  // Raised hand and a book with a small fish on the cover.
+  b.shape('M236 352Q230 322 240 300L247 272Q252 268 254 275L252 296L260 268Q266 265 266 273L262 298L272 280Q278 280 276 287L268 318Q268 340 262 354Z','#e8b987');folds(b,['M252 296L247 312','M262 298L258 314'],'#a9683f',2)
+  b.shape('M350 326H412V404H350Z','#8d2338');b.line('M350 326H412V404H350Z','#f4d47a',5);b.shape('M360 366Q376 350 392 364L402 354V378L392 368Q376 382 360 366Z','#ffe9a6');b.oval(369,364,2,2,'#4a1420')
+  b.shape('M348 392Q336 376 346 362Q356 358 360 372L364 392Z','#e8b987')
+ })
+ brush(g).eye('#fff3d0','#2b7f86','#4a2514','#8d2338')
+}
+
+function romanesque(g,R){
+ const P=Math.PI
+ board(g,()=>{
+  const b=brush(g),stone=['#d3b98d','#c6a978','#dcc59c','#bd9d6c','#cdb083']
+  // Thick wall of squared blocks.
+  b.rect(0,0,512,512,'#8a6c45');for(let y=0,r=0;y<512;y+=34,r++)for(let x=-(r%2)*30;x<512;x+=62){b.rect(x+1.5,y+1.5,59,31,b.lin(x,y,x+20,y+34,stone[Math.floor(R()*5)],stone[Math.floor(R()*5)],'#a98a5c'));b.line(`M${x+3} ${y+3}H${x+58}`,'#f0deb855',2)}
+  g.save();g.translate(0,44)
+  // Two deep round arches. Inside, a darker second row repeats them.
+  for(const x of [186,454]){
+   b.shape(`M${x-78} 512V150A78 78 0 0 1 ${x+78} 150V512Z`,b.lin(x-78,0,x+78,0,'#2c1f15','#4b3726','#6a5036'))
+   b.shape(`M${x-40} 512V236A34 34 0 0 1 ${x+28} 236V512Z`,b.lin(0,200,0,512,'#e8cf96','#c9a767','#8f7146'));b.line(`M${x-40} 512V236A34 34 0 0 1 ${x+28} 236V512`,'#8c6d46',9)
+   for(let ring=0;ring<2;ring++){const r0=80+ring*24,n=11+ring*2;for(let k=0;k<n;k++){const a=P+k*P/n,c=P+(k+1)*P/n-.02,p=(r,t)=>`${x+r*Math.cos(t)} ${150+r*Math.sin(t)}`
+    b.shape(`M${p(r0,a)}A${r0} ${r0} 0 0 1 ${p(r0,c)}L${p(r0+22,c)}A${r0+22} ${r0+22} 0 0 0 ${p(r0+22,a)}Z`,ring?(k%2?'#b4623f':'#e2cfa6'):(k%2?'#d8bf92':'#c0a070'));b.line(`M${p(r0+2,a)}L${p(r0+20,a)}`,'#5b432a',1.8)
+    if(!ring){const m=(a+c)/2,X=x+(r0+11)*Math.cos(m),Y=150+(r0+11)*Math.sin(m);b.oval(X+1.4,Y+1.6,6.4,6.4,'#6a4e30');b.oval(X,Y,5.6,5.6,'#ead6ae')}}}
+  }
+  // Column, carved capital and abacus stand forward of the wall.
+  b.mist('M262 150H392V512H270Z','#1d130caa',16)
+  b.rect(286,300,68,212,b.lin(286,0,354,0,'#7a5d3a','#e6d0a2','#cbae7c','#5f4629'));for(let y=300;y<512;y+=26)b.line(`M288 ${y+20}L352 ${y-8}`,'#7a5d3a88',4)
+  b.rect(276,288,88,16,b.lin(276,0,364,0,'#8f7146','#f0dcb0','#6f5434'))
+  b.shape('M236 162H404L362 290H278Z',b.lin(236,0,404,0,'#8c6c44','#dcc394','#b99766','#6b5030'))
+  b.rect(226,132,188,32,b.lin(226,0,414,0,'#a58558','#f0ddb2','#8a6a42'));for(let x=236;x<410;x+=18){b.shape(`M${x} 159L${x+8} 138L${x+16} 159Z`,'#7a5c38');b.line(`M${x} 158L${x+8} 138`,'#fff0c8',2)}
+  // Relief: every carved form gets a shadow, a body and a lit edge.
+  const carve=(d,w)=>{g.save();g.translate(2.6,3);w?b.line(d,'#4a3420',w+1.5):b.shape(d,'#4a3420');g.restore();w?b.line(d,'#d9bf8e',w):b.shape(d,b.lin(240,160,400,290,'#ead5a8','#c6a674','#a18254'));g.save();g.translate(-.8,-1);b.line(d,'#fff0cb99',w?w*.25:1.4);g.restore()}
+  const beast=()=>{ // Lion with a curling tail.
+   carve('M334 206C346 192 372 190 384 202C392 214 388 236 380 246L384 268H372L366 246C356 250 350 250 344 246L340 270H328L330 240C326 228 328 214 334 206Z')
+   carve('M386 210C404 196 398 172 382 176C372 180 376 192 384 190',5)
+   carve('M322 176C332 168 350 172 354 186C356 200 348 210 336 210C326 210 318 202 312 204L310 192C314 186 316 180 322 176Z')
+   for(let k=0;k<3;k++)carve(`M${348+k%2*4} ${178+k*7}Q${360} ${180+k*7} ${362} ${188+k*7}`,3)
+   b.oval(326,187,2.6,2.6,'#2c1c10');b.line('M312 200L322 199','#4a3420',2)}
+  const placed=()=>{g.save();g.translate(330,214);g.scale(.9,.96);g.translate(-312,-214);beast();g.restore()};placed();g.save();g.translate(640,0);g.scale(-1,1);placed();g.restore()
+  carve('M320 288V236',5);for(const e of [-1,1])for(let k=0;k<3;k++)carve(`M320 ${284-k*15}Q${320+e*(12+k*2)} ${280-k*15} ${320+e*(16+k)} ${264-k*15}Q${320+e*6} ${266-k*15} 320 ${280-k*15}Z`)
+  g.restore()
+  // Leaf frieze running round the jar.
+  for(const y of [8,470]){b.rect(0,y,512,30,'#96754a');for(let x=4;x<520;x+=30){b.line(`M${x} ${y+26}Q${x+15} ${y-12} ${x+30} ${y+26}`,'#5b4028',4);b.line(`M${x-1} ${y+25}Q${x+14} ${y-13} ${x+29} ${y+25}`,'#ecd7aa',2);b.shape(`M${x+15} ${y+27}Q${x+5} ${y+17} ${x+15} ${y+9}Q${x+25} ${y+17} ${x+15} ${y+27}Z`,'#b4623f')}}
+  for(let k=0;k<2600;k++)b.rect(R()*512,R()*512,1+R()*2.4,1+R()*1.4,R()<.5?'#fff2cf26':'#3a281626')
+ })
+ brush(g).eye('#f2e3c0','#8a5a34','#3d2a1a','#6a3a24')
+}
+
+function earlyRenaissance(g,R){
+ const vx=322,vy=212
+ board(g,()=>{
+  const b=brush(g),to=(x,y,t)=>[vx+(x-vx)*t,vy+(y-vy)*t],q=(...p)=>'M'+p.map(v=>v.map(n=>n.toFixed(1)).join(' ')).join('L')+'Z'
+  b.rect(0,0,512,512,b.lin(0,0,0,220,'#4f86bb','#a9cbdc','#f0e4c4'))
+  b.shape(`M190 ${vy}Q240 176 286 196T360 184T452 ${vy}Z`,'#8aa585');b.shape(`M210 ${vy}Q280 194 330 204T440 ${vy}Z`,'#5f8465')
+  // Pavement: rows close up toward one point.
+  b.rect(0,vy,512,300,'#e9d2a4');const row=k=>1/(1+k*.42),W=78
+  for(let k=0;k<16;k++)for(let c=-9;c<9;c++)if((k+c)%2===0){const a=row(k)*1.02,z=row(k+1)*1.02;b.shape(q(to(vx+c*W,512,a),to(vx+(c+1)*W,512,a),to(vx+(c+1)*W,512,z),to(vx+c*W,512,z)),k%4<2?'#b65f43':'#c67a55')}
+  // Side arcades shrink by the same rule.
+  for(const e of [-1,1]){
+   const X=vx+e*232,face=(t,y)=>to(X,y,t),near=1.12,far=.2
+   b.shape(q(face(near,-120),face(far,-120),face(far,512),face(near,512)),e<0?b.lin(100,0,vx,0,'#e7c9a0','#f6e7c8'):b.lin(vx,0,512,0,'#d9b98e','#a97f5a'))
+   const cut=[1.12,.78,.56,.42,.325,.258,.2]
+   for(let k=0;k<6;k++){const a=cut[k]*.97,z=cut[k+1]*1.05,m=(a+z)/2,[x0]=face(a,0),[x1]=face(z,0)
+    const top=t=>face(t,92)[1],bot=t=>face(t,512)[1]
+    b.shape(`M${x0} ${bot(a)}V${top(a)}C${x0} ${face(a,10)[1]} ${x1} ${face(z,10)[1]} ${x1} ${top(z)}V${bot(z)}Z`,e<0?'#5d4a4c':'#46363a')
+    b.line(`M${x0} ${top(a)}C${x0} ${face(a,10)[1]} ${x1} ${face(z,10)[1]} ${x1} ${top(z)}`,'#fff4d8',5*m)
+    const p=cut[k+1],[cx]=face(p,0);b.rect(cx-9*p,top(p),18*p,bot(p)-top(p),b.lin(cx-9*p,0,cx+9*p,0,'#fffaf0','#c9b18c'));b.rect(cx-14*p,top(p)-7*p,28*p,9*p,'#f7e9ca');b.oval(cx,face(p,-44)[1],17*p,20*p,'#4a78a8');b.oval(cx,face(p,-44)[1],10*p,12*p,'#f7e9ca')}
+   for(const y of [-20,-84])b.line('M'+face(near,y).join(' ')+'L'+face(far,y).join(' '),'#a9553c',5)
+  }
+  // Round temple exactly at the vanishing point.
+  b.rect(284,204,78,7,'#f7ecd2');b.rect(290,160,66,46,b.lin(290,0,356,0,'#fff6e2','#c7a98a'));for(let k=0;k<5;k++)b.rect(294+k*13,166,5,40,k%2?'#5d4a4c':'#8a6d62');b.rect(286,154,74,7,'#f7ecd2');b.shape('M292 154Q296 116 323 112Q350 116 354 154Z',b.lin(292,0,354,0,'#d9795a','#a9432f','#7d3024'));b.line('M323 112V98','#d9a93f',3)
+  // Fallen lances point the same way.
+  for(const [x,y,a,z,c] of [[140,470,1,.62,'#e8e0cf'],[250,512,1,.7,'#c23b32'],[420,500,1,.66,'#e8e0cf'],[486,430,1,.7,'#35628f']]){const p=to(x,y,a),r=to(x,y,z);b.line(`M${p.join(' ')}L${r.join(' ')}`,'#4a2f20',5.4);b.line(`M${p[0]} ${p[1]-1}L${r[0]} ${r[1]-1}`,c,3.2)}
+  // Citizens keep their eyes on the horizon, so only their feet move.
+  const person=(x,h,dir,o)=>{const y=vy-4+h*.93;b.oval(x+h*.08,y,h*.24,h*.035,'#4a2c1e66');at2(x,y,h/200,()=>{
+   for(const e of [-13,13]){limb(g,[e,-84,e*1.1,-6],15,o.leg);b.oval(e*1.1-dir*-6,-3,12,5,'#3a2219')}
+   b.shape('M-34 -72Q-42 -130 -24 -160H24Q42 -130 36 -72Q0 -60 -34 -72Z',b.lin(-38,0,38,0,...o.coat));folds(b,['M-16 -154Q-22 -110 -20 -70','M0 -150V-66','M16 -154Q22 -110 20 -70'],o.coat[2],3);b.line('M-31 -112H31','#e7c25a',5)
+   limb(g,o.up?[dir*22,-150,dir*46,-128,dir*62,-158]:[dir*22,-150,dir*38,-122,dir*28,-96],15,o.coat);limb(g,[-dir*24,-150,-dir*36,-120,-dir*30,-92],15,o.coat);b.oval(o.up?dir*63:dir*27,o.up?-164:-92,7,7,flesh[1])
+   b.rect(-7,-172,14,16,flesh[2]);bust(b,0,-184,18,dir,{hair:o.hair});if(o.hat){b.oval(0,-198,25,9,o.hat);b.oval(-dir*3,-204,17,11,o.hat)}})}
+  const at2=(x,y,s,f)=>{g.save();g.translate(x,y);g.scale(s,s);f();g.restore()}
+  const red=['#f0705a','#c0352f','#7a1c20'],blu=['#6fa2d0','#2f5f9c','#1b376a'],grn=['#8fb77c','#4a7d50','#28503a'],och=['#f6d27a','#d59a35','#8e5d1e'],wh=['#fffaf0','#e3d3b8','#a58d70']
+  person(300,52,1,{coat:blu,leg:red});person(352,58,-1,{coat:och,leg:blu});person(262,96,1,{coat:grn,leg:wh,hat:'#a02c2c'});person(394,122,-1,{coat:red,leg:blu,hat:'#27304f'});person(196,196,1,{coat:red,leg:wh,up:1,hat:'#2f5f9c'});person(448,216,-1,{coat:blu,leg:red,up:1,hair:'#a5702e'})
+ })
+ brush(g).eye('#fff6de','#35628f','#4a2f20','#b04a34')
+}
+
+function rococo(g,R){
+ const at=study((h,b)=>{
+  b.rect(0,0,512,512,b.lin(0,0,300,512,'#bfe0e2','#e8efd6','#f6dfc9','#b9d3b0'))
+  b.oval(330,150,170,130,b.rad(330,150,170,'#fff8e2','#fbe7cfcc','#fbe7cf00'))
+  for(let k=0;k<34;k++){const x=R()*512,y=300+R()*212;b.oval(x,y,40+R()*40,24+R()*22,['#9cc3a0','#7fb096','#b9d2a2','#86b5a8'][k%4])}
+  // Leaning tree on the right only: the balance is never symmetrical.
+  b.shape('M512 512H410Q446 380 424 270Q410 170 452 60L512 0Z',b.lin(400,0,512,0,'#a98a76','#77604f','#5b4c45'));b.line('M440 150Q360 70 236 58','#80695a',18);b.line('M300 62Q240 40 180 62','#80695a',9)
+  for(let k=0;k<70;k++){const t=R(),x=140+t*380,y=30+R()*70-Math.sin(t*3)*18+t*20;b.oval(x,y,26+R()*24,15+R()*14,['#7fb79c','#9ccaa6','#5f9c8c','#c4dba8','#f3dbb4'][k%5])}
+  for(let k=0;k<24;k++)b.oval(440+R()*80,120+R()*210,22+R()*20,16+R()*12,['#6fa892','#8fc0a0','#b7d4a2'][k%3])
+  // Distant balustrade and urn.
+  b.rect(130,300,170,10,'#f2e6d2');for(let x=136;x<298;x+=16)b.oval(x,318,4.5,12,'#e7d6bf');b.rect(130,330,170,8,'#dcc8ae');b.shape('M158 300Q146 270 158 262H188Q200 270 188 300Z','#f7ecd9')
+ })
+ board(g,()=>{
+  const b=brush(g);b.rect(0,0,512,512,'#dbe6cf')
+  strokes(g,R,at,5200,{len:13,w:6,noise:26,spread:2.4,dir:(x,y)=>y<130?.6:-.5})
+  for(let k=0;k<900;k++){const x=130+R()*385,y=20+R()*105;dab(g,x,y,7,4,R()*3,['#e4f0c2','#5c9a88','#fff3cf','#a5d0ae'][k%4])}
+  // Swing: ropes, seat, and a figure flying forward in clouds of silk.
+  g.save();g.translate(368,58);g.rotate(.3);g.scale(1.12,1.12);g.translate(-326,-70)
+  b.line('M300 62L258 268M352 74L330 282','#f6e2b0',4.4);b.line('M301 62L259 268M353 74L331 282','#b98a5a',1.6)
+  b.mist('M170 380Q260 420 400 380Q300 450 170 380Z','#4f7f6e88',14)
+  b.shape('M240 266L346 284L344 296L238 278Z','#c79a5f')
+  limb(g,[250,304,212,322,176,306],10,['#fffdf6','#f7dfd0','#cfa28e']);b.shape('M180 300Q164 290 154 296Q156 310 180 314Z','#7fc0c4');limb(g,[262,320,226,346,194,344],10,['#fffdf6','#f7dfd0','#cfa28e']);b.shape('M198 338Q182 332 172 340Q176 352 198 352Z','#7fc0c4')
+  const silk=b.lin(180,230,380,360,'#fff4f2','#fbc4cd','#f08fa6','#c95f82')
+  b.shape('M282 228C258 246 232 262 214 288C202 312 226 332 250 322C262 348 298 350 314 332C334 358 372 354 384 330C412 330 426 300 408 280C388 254 340 238 306 228Z',silk)
+  folds(b,['M290 236C264 262 242 286 238 316','M296 238C284 276 282 306 290 336','M302 238C318 272 334 306 344 340','M308 236C346 258 378 284 396 312'],'#b95177',3.6);folds(b,['M294 240C272 270 258 296 258 324','M300 240C304 280 310 310 318 330','M306 238C336 266 360 296 372 330'],'#fffaf6',4)
+  for(const [x,y] of [[212,300],[230,322],[252,326],[270,340],[292,342],[312,334],[334,346],[358,346],[380,334],[402,318],[412,296]]){b.oval(x,y,12,8,'#fff7f0');b.oval(x+2,y+2,7,4,'#f6c3cf')}
+  b.shape('M280 232Q268 198 282 180Q300 172 314 184Q322 208 308 238Z',b.lin(270,0,318,0,'#ffe9ec','#f59db2','#cf6687'));for(let k=0;k<4;k++)b.shape(`M296 ${190+k*11}l-9 -4v8zM296 ${190+k*11}l9 -4v8z`,'#8fd0cf')
+  limb(g,[284,188,262,204,282,172],9,flesh);limb(g,[312,190,336,190,344,166],9,flesh);b.oval(268,200,9,7,'#fff7f0');b.oval(326,192,9,7,'#fff7f0')
+  b.rect(291,166,11,18,'#eebd98');bust(b,294,154,15,-1,{hair:'#d9b98a',skin:['#ffeedd','#f3c3a4','#c98c74']});b.oval(285,159,4,3,'#ef8f8f99');b.oval(300,137,14,10,'#e6cda2');b.oval(309,146,8,11,'#d9b98a');b.shape('M286 138Q268 122 306 122Q330 126 318 140Z','#8fd0cf');b.oval(304,128,6,5,'#f27f9b')
+  g.restore()
+  // Flowers climb one side in a long C-curve.
+  const bloom=(x,y,r,c)=>{for(let k=0;k<9;k++){const t=k*.7+R();b.oval(x+Math.cos(t)*r*(.75-k*.06),y+Math.sin(t)*r*(.7-k*.05),r*.5,r*.4,c[k%3],t)}b.oval(x,y,r*.28,r*.24,c[2])}
+  const pk=['#f9b8c6','#fff0ee','#e8718f'],cr=['#fff4d6','#fbdca0','#f0b25c'],lv=['#d8c8ea','#f3ecfa','#a88cc9']
+  for(let k=0;k<54;k++){const t=k/53,x=140+Math.pow(t,1.5)*350+(R()-.5)*34,y=424-Math.sin(t*3.1)*18+(t>.8?-(t-.8)*620:0)+(R()-.5)*44;b.shape(`M${x} ${y}q18 -20 34 -6q-14 16 -34 6Z`,['#5c9a7c','#8fbd8a'][k%2]);bloom(x,y,9+R()*13,[pk,cr,pk,lv][k%4])}
+  // Gilt rocaille scrolls.
+  const scroll=d=>{b.line(d,'#8a5f25',9);b.line(d,'#e9c266',6);b.line(d,'#fff3c4',2)}
+  scroll('M138 462C116 384 182 360 190 406C192 432 164 434 168 414');scroll('M190 406C214 462 290 470 330 440C354 420 336 398 322 412');scroll('M486 250C444 222 446 164 480 160C502 160 500 190 484 188');scroll('M486 250C516 280 512 330 480 338C462 340 462 316 476 316');scroll('M138 100C142 60 196 50 200 82C200 100 180 100 182 88')
+  for(let k=0;k<26;k++)b.oval(150+R()*340,130+R()*260,3.2,2.2,pk[k%3],R()*3)
+ })
+ brush(g).eye('#fffaf2','#7fc0c4','#8a5f5b','#d9718c')
+}
+
+function neoclassical(g,R){
+ board(g,()=>{
+  const b=brush(g)
+  b.rect(0,0,512,512,b.lin(0,0,0,430,'#8d8071','#b7a68f'))
+  // Three arches on plain columns, one for each group.
+  for(const x of [186,318,450]){b.shape(`M${x-52} 372V150A52 58 0 0 1 ${x+52} 150V372Z`,b.lin(x-52,0,x+52,0,'#1d1a1b','#38312e','#4b423b'));b.line(`M${x-52} 150A52 58 0 0 1 ${x+52} 150`,'#d8cab1',9);b.line(`M${x-46} 150A46 52 0 0 1 ${x+46} 150`,'#756959',2.5);b.shape(`M${x-9} 84H${x+9}L${x+6} 104H${x-6}Z`,'#e4d8c0')}
+  b.rect(120,60,392,8,'#d8cab1');b.rect(120,70,392,3,'#6d6153')
+  for(const x of [128,252,384,512]){b.rect(x-14,160,28,212,b.lin(x-14,0,x+14,0,'#8d7f6c','#efe5d0','#b9a98f','#665a4b'));for(const k of [-7,0,7])b.line(`M${x+k} 166V366`,'#6d615340',2);b.rect(x-19,146,38,14,b.lin(x-19,0,x+19,0,'#a69780','#f4ebd8','#7d705e'));b.rect(x-19,364,38,12,'#a89983')}
+  b.rect(0,376,512,136,b.lin(0,376,0,512,'#a5927a','#6d5c4b'));for(let k=-6;k<10;k++)b.line(`M${318+k*34} 376L${318+k*120} 512`,'#4b3e3366',2.4);for(const y of [392,418,458])b.line(`M0 ${y}H512`,'#4b3e3355',2.4)
+  b.mist('M120 60L330 60L512 512H250Z','#fff2d233',30)
+  const red=['#e8604a','#b52f28','#66161a'],white=['#fffaf0','#ddd2c0','#94887a'],blue=['#7f9fc0','#41648c','#223a58'],ochre=['#e9c47a','#b98a3c','#6f4c1c'],bronze=['#f0d08a','#a8792f','#4a3112']
+  // Warriors stride in step. One straight line runs from heel to hand.
+  const warrior=(x,y,s,o)=>{g.save();g.translate(x,y);g.scale(s,s)
+   b.oval(4,3,66,7,'#2b201988');limb(g,[-8,-104,-34,-56,-50,-4],17,flesh);limb(g,[10,-104,40,-60,38,-4],18,flesh);b.shape('M-62 -6H-38V3H-64Z','#5a3a22');b.shape('M28 -6H58V3H28Z','#5a3a22');for(const y of [-22,-34])b.line(`M31 ${y}L47 ${y+3}`,'#5a3a22',2.4)
+   if(o.cloak){b.shape('M-20 -196C-56 -172 -66 -110 -72 -48C-54 -60 -40 -58 -30 -72C-20 -110 -6 -150 6 -190Z',b.lin(-70,0,6,0,...o.cloak));folds(b,['M-22 -184C-46 -148 -52 -100 -58 -62','M-10 -184C-30 -142 -36 -106 -42 -68'],o.cloak[2],3)}
+   b.shape('M-27 -120Q-36 -92 -34 -76Q0 -62 34 -80Q34 -98 26 -120Z',b.lin(-34,0,34,0,...o.tunic));folds(b,['M-20 -114L-24 -76','M-7 -114L-8 -70','M7 -114L9 -72','M19 -114L23 -78'],o.tunic[2],2.6)
+   b.shape('M-24 -192Q-32 -156 -26 -116Q0 -108 26 -116Q32 -156 24 -192Q0 -202 -24 -192Z',b.lin(-28,0,30,0,...bronze));b.line('M-18 -166Q-8 -154 0 -164Q8 -154 18 -166M0 -164V-124M-12 -140H12','#5a3b12',2.4);b.line('M-26 -118Q0 -110 26 -118','#5a1a18',6)
+   limb(g,[-16,-184,-36,-154,-22,-130],13,flesh);limb(g,[16,-186,58,-200,100,-214],13,flesh);b.oval(106,-216,9,5,flesh[0],-.2)
+   b.rect(-6,-206,12,14,flesh[2]);bust(b,2,-220,16,1);b.shape('M-16 -218Q-18 -244 4 -244Q20 -242 20 -226L8 -228L4 -214L-4 -212L-6 -200L-14 -202Z',b.lin(-16,0,20,0,...bronze));b.shape('M-20 -214Q-34 -262 8 -258Q18 -256 16 -246Q-10 -248 -12 -214Z',o.crest);g.restore()}
+  warrior(230,420,.86,{tunic:white,cloak:blue,crest:'#8d2320'});warrior(198,434,.93,{tunic:ochre,crest:'#35507a'});warrior(166,450,1.02,{tunic:white,cloak:red,crest:'#a92a24'})
+  // The elder holds up the laurel wreath they swear on.
+  g.save();g.translate(392,444);g.scale(1.08,1.08);b.oval(4,3,50,7,'#2b201988')
+  b.shape('M-26 -188Q-44 -120 -36 -8Q-10 4 34 -4Q44 -110 26 -188Q0 -200 -26 -188Z',b.lin(-40,0,42,0,...white));b.shape('M-26 -188Q-6 -120 36 -86L38 -30Q-22 -72 -36 -140Z',b.lin(-36,0,38,0,...red));folds(b,['M-22 -170Q0 -110 36 -72','M-28 -150Q-6 -92 36 -50'],red[2],3.4);folds(b,['M-26 -90Q-30 -50 -26 -10','M-10 -74Q-12 -40 -8 -4','M8 -60Q8 -30 12 -4','M24 -46Q26 -20 28 -6'],white[2],3)
+  limb(g,[-18,-180,-44,-194,-62,-212],13,flesh);limb(g,[18,-180,40,-160,34,-134],13,flesh);b.rect(-6,-202,12,14,flesh[2]);bust(b,-1,-216,16,-1,{hair:'#cfc8bd',beard:'#ddd6ca'});g.restore()
+  for(let k=0;k<22;k++){const t=k*.2856,x=322+22*Math.cos(t),y=212+24*Math.sin(t);b.oval(x,y,8.5,3.6,k%2?'#7f9a4c':'#a9bd6a',t+1.9)}b.oval(322,236,4,4,'#d9a93f')
+  // Two mourning women close the scene with soft curves.
+  const seated=(x,y,s,c,v)=>{g.save();g.translate(x,y);g.scale(s,s);b.oval(6,4,56,7,'#2b201988');b.shape('M-20 -112C-46 -84 -54 -40 -50 0H54C58 -30 44 -54 20 -62C28 -84 22 -108 4 -118Z',b.lin(-50,0,54,0,...c));folds(b,['M-14 -100C-34 -66 -38 -30 -36 -4','M0 -96C-12 -60 -12 -30 -8 -4','M10 -66C26 -44 28 -20 26 -4','M18 -60C40 -44 44 -20 42 -4'],c[2],3);limb(g,[10,-104,26,-80,-4,-114],10,flesh);bust(b,-12,-124,14,-1,{hair:'#5a3a22'});b.shape('M-8 -140Q12 -138 12 -112Q8 -92 -2 -96Q4 -120 -10 -132Z',v);g.restore()}
+  seated(482,440,.94,ochre,'#efe6d4');seated(456,458,.86,white,'#7f9fc0')
+ })
+ brush(g).eye('#f7efdf','#41648c','#33291f','#7a4632')
+}
+
+function romanticism(g,R){
+ const at=study((h,b)=>{
+  b.rect(0,0,512,512,b.lin(120,0,512,300,'#59636c','#c79a5a','#f4cf82','#6b5c52'))
+  for(let k=0;k<44;k++){const x=R()*512,y=R()*330;b.oval(x,y,40+R()*56,22+R()*30,['#3e454f99','#8c7a6699','#e8c27e88','#59524f99','#2b303899'][k%5],-.5)}
+  b.oval(330,150,120,110,b.rad(330,150,120,'#ffeab0','#f9cf7acc','#f9cf7a00'))
+  b.shape('M0 512V452Q150 430 236 368Q330 300 396 306Q470 330 512 420V512Z',b.lin(0,300,0,512,'#6b4c30','#33241a','#17110e'))
+  for(let k=0;k<26;k++){const x=130+R()*390,y=390+R()*110;b.shape(`M${x} ${y}l${20+R()*36} ${-14-R()*14}l${14} ${12}l${-20-R()*30} ${16}Z`,['#7d5a38','#4a3322','#a07845','#241913'][k%4])}
+ })
+ board(g,()=>{
+  const b=brush(g);strokes(g,R,at,6500,{len:24,w:8,noise:30,spread:.8,dir:(x,y)=>y<330?-.55+.5*Math.sin(x*.012+y*.02):-.6})
+  const man=(x,y,s,o)=>{g.save();g.translate(x,y);g.rotate(o.tilt||0);g.scale(s,s);const c=o.coat
+   limb(g,[-6,-84,-26,-46,-38,-2],15,o.leg);limb(g,[8,-84,32,-52,26,-4],15,o.leg)
+   b.shape('M-22 -146Q-34 -108 -28 -76Q0 -66 28 -78Q34 -112 20 -146Q0 -156 -22 -146Z',b.lin(-30,0,30,0,...c));folds(b,['M-10 -140Q-16 -110 -14 -78','M8 -140Q14 -112 12 -78'],c[2],3)
+   if(o.sash)b.line('M-27 -88Q0 -76 28 -90','#b5302a',7)
+   limb(g,o.back||[-18,-138,-40,-116,-34,-90],12,c);limb(g,o.arm,12,c);const n=o.arm.length;b.oval(o.arm[n-2],o.arm[n-1],7,6,flesh[1])
+   b.rect(-5,-158,11,14,flesh[2]);bust(b,2,-170,14,o.dir??1,{hair:o.hair});if(o.hat){b.oval(1,-180,21,5,o.hat,-.15);b.rect(-11,-202,24,22,o.hat)}if(o.cap){b.shape('M-14 -174Q-16 -194 6 -192Q18 -190 16 -178Z',o.cap)}g.restore()}
+  const dark=['#8a7460','#4a3a30','#1f1714'],lin2=['#fff1cf','#d8b98a','#7e6040'],navy=['#6d86a0','#34475f','#161f30'],rust=['#d98a55','#8f4a2c','#3f1d14'],brown=['#a98058','#664629','#2b1c12']
+  // Crowd climbs from the shadow toward the flag.
+  for(const [x,y,s,c] of [[150,420,.8,dark],[176,404,.76,navy],[470,398,.78,dark],[494,420,.86,brown]])man(x,y,s,{coat:c,leg:c,arm:[16,-138,34,-160,44,-188],tilt:.12})
+  for(const [x,y,X,Y] of [[182,300,214,206],[152,320,164,214],[508,300,486,204]]){b.line(`M${x} ${y}L${X} ${Y}`,'#1b1512',5);b.line(`M${x-1} ${y}L${X-1} ${Y}`,'#cdb48a',1.6)}
+  b.mist('M130 330Q230 280 330 320T512 300V360Q330 380 130 372Z','#d9b27a55',24)
+  man(228,424,1.02,{coat:navy,leg:brown,arm:[16,-138,48,-156,74,-186],hat:'#1a1716',tilt:.2,sash:1});man(432,404,1,{coat:rust,leg:dark,arm:[16,-138,30,-168,18,-204],cap:'#b5302a',tilt:-.12,dir:-1})
+  // The leader: a teacher in a wind-torn cloak, lit from behind.
+  g.save();g.translate(330,376);g.rotate(.12);g.scale(1.14,1.14)
+  b.shape('M-18 -140C-70 -128 -96 -84 -120 -92C-104 -64 -72 -54 -46 -60C-60 -40 -80 -36 -92 -40C-68 -14 -30 -26 -14 -60Z',b.lin(-120,0,0,0,'#7a1d1b','#cf4a32','#f08a56'));folds(b,['M-22 -130C-60 -112 -80 -84 -104 -84','M-18 -110C-44 -84 -64 -66 -80 -44'],'#5a1414',3)
+  limb(g,[-6,-78,-20,-40,-44,-6],15,['#e9cf9a','#a5814f','#4d3621']);limb(g,[8,-78,32,-52,34,-8],16,['#e9cf9a','#a5814f','#4d3621'])
+  b.shape('M-22 -146Q-32 -104 -30 -62Q2 -46 34 -64Q34 -110 20 -146Q0 -156 -22 -146Z',b.lin(-30,0,34,0,...lin2));folds(b,['M-12 -140Q-18 -96 -16 -58','M2 -140Q0 -96 4 -54','M14 -140Q22 -100 22 -60'],lin2[2],3);b.line('M-28 -92Q2 -80 31 -94','#34475f',8)
+  limb(g,[-16,-138,-38,-112,-22,-90],12,lin2);limb(g,[16,-138,38,-166,42,-196],13,lin2);b.oval(43,-202,8,8,flesh[0]);b.rect(-5,-160,11,16,flesh[1]);bust(b,2,-172,15,1,{hair:'#4a2c1a'});b.shape('M-8 -186Q-34 -190 -44 -172Q-26 -176 -12 -164Z','#4a2c1a');g.restore()
+  // Tricolour rides the same diagonal above the smoke.
+  b.line('M372 196L424 24','#2a1b12',8);b.line('M370 194L422 24','#d0a566',3)
+  g.save();g.translate(0,0)
+  const cols=[['#16284e','#3a67a8','#1f3d72','#5b86bf'],['#cfc2a4','#fffaf0','#c9b997','#fff6e2'],['#7a1a1a','#d8402f','#9a2422','#ef6a4a']]
+  const flag=(q0,q1,c)=>{let d='';const f=(q,e)=>[418-q*210+e*-26,34+e*84+14*Math.sin(q*7)+q*(e?26:-4)];for(let k=0;k<=8;k++)d+=(d?'L':'M')+f(q0+(q1-q0)*k/8,0).join(' ');for(let k=8;k>=0;k--)d+='L'+f(q0+(q1-q0)*k/8,1).join(' ');b.shape(d+'Z',b.lin(418-q1*190-20,0,418-q0*190,0,...c))}
+  flag(0,.35,cols[0]);flag(.33,.68,cols[1]);flag(.66,1,cols[2]);g.restore()
+  // Last strokes: smoke across the feet, sparks, scratches of light.
+  for(let k=0;k<420;k++){const x=120+R()*400,y=330+(R()+R()-1)*46+Math.sin(x*.02)*14;dab(g,x,y,18+R()*26,5+R()*6,-.35+R()*.5,['#e8c88c33','#b79a7a30','#6e5c5038','#fff0c82a'][k%4])}
+  for(let k=0;k<130;k++)dab(g,130+R()*380,430+R()*80,14+R()*22,4+R()*4,-.6+R()*.3,['#14100dcc','#4a3322','#8a6238'][k%3])
+ })
+ brush(g).eye('#f3e3bd','#a9552c','#221713','#b5402c')
+}
+
+function realism(g,R){
+ const at=study((h,b)=>{
+  b.rect(0,0,512,512,b.lin(0,0,0,200,'#a9a99c','#c9c2a6','#d8cba2'))
+  for(let k=0;k<18;k++)b.oval(R()*512,20+R()*110,60+R()*50,10+R()*10,['#8f918a77','#e2d9b877','#b5b09a77'][k%3])
+  // Limestone bluff and ploughed field, seen at eye level.
+  b.shape('M0 196V150L70 142L150 150L214 176L300 186L370 160L392 138L512 130V200Z','#b9a987');b.shape('M0 150L70 142L150 150L150 172L0 176ZM392 138L512 130V176L400 180Z','#efe3bd');b.shape('M0 192Q250 174 512 190V240H0Z','#7d7a4e')
+  b.rect(0,214,512,300,b.lin(0,214,0,512,'#8f7443','#6e532f','#453220'))
+  for(let k=0;k<20;k++)b.line(`M${-300+k*62} 512Q${60+k*24} 330 ${150+k*13} 216`,k%2?'#5a4227':'#8a6b3e',k%2?7:4)
+ })
+ board(g,()=>{
+  const b=brush(g);b.rect(0,0,512,214,'#c6bf9f');b.rect(0,214,512,300,'#7d6a45')
+  strokes(g,R,at,6400,{len:17,w:8,noise:22,spread:.5,dir:(x,y)=>y<214?.05:-.9+(x-320)*.0012})
+  const wool=['#6f665a','#3f3a34','#1d1a18'],linen=['#e9dfc6','#bba98a','#6e5f49'],blue=['#8193a0','#4b5c6b','#252f3a'],earth=['#a98457','#6f5230','#352415'],rust=['#a86a4c','#6f3c2a','#341a13']
+  const shadow=(x,y,w)=>b.oval(x+w*.4,y,w,6,'#1f150d88')
+  const face=(x,y,r,d,o)=>bust(b,x,y,r,d,{skin:['#e9bd92','#b98058','#6d432b'],...o})
+  const skirt=(x,y,s,c,ap)=>{g.save();g.translate(x,y);g.scale(s,s);b.shape('M-22 -118Q-46 -60 -44 -6Q0 6 46 -6Q46 -62 22 -118Z',b.lin(-46,0,46,0,...c));folds(b,['M-14 -112Q-30 -60 -28 -6','M-2 -112Q-6 -60 -6 0','M12 -112Q24 -60 26 -4'],c[2],4);if(ap){b.shape('M-17 -116Q-28 -70 -24 -24Q0 -18 22 -26Q26 -74 16 -116Z',b.lin(-26,0,26,0,...ap));folds(b,['M-6 -112Q-12 -70 -10 -24','M8 -112Q14 -70 12 -26'],ap[2],2.4)}g.restore()}
+  const top=(x,y,s,c,arms,f)=>{g.save();g.translate(x,y);g.scale(s,s);b.shape('M-25 -182Q-34 -146 -26 -112Q0 -104 26 -112Q34 -148 25 -182Q0 -194 -25 -182Z',b.lin(-30,0,30,0,...c));folds(b,['M-10 -178Q-16 -146 -12 -112','M12 -178Q16 -146 12 -114'],c[2],3);for(const a of arms){limb(g,a,14,c);const n=a.length;b.oval(a[n-2],a[n-1],7,6.5,'#a9714b')}b.rect(-6,-198,12,16,'#7d4f34');f();g.restore()}
+  const legs=(x,y,s,c)=>{g.save();g.translate(x,y);g.scale(s,s);limb(g,[-10,-112,-14,-60,-16,-8],20,c);limb(g,[11,-112,15,-60,18,-8],20,c);for(const k of [-20,20])b.shape(`M${k-13} -8Q${k} -18 ${k+13} -6V3H${k-14}Z`,'#4a3220');g.restore()}
+  // Five neighbours of different height share one plain horizon.
+  shadow(166,436,34);skirt(166,438,1,wool,linen);top(166,438,1,rust,[[-20,-174,-32,-142,-8,-124],[20,-174,32,-142,8,-122]],()=>{face(0,-210,16,1);b.shape('M-18 -204Q-24 -236 2 -236Q20 -234 18 -220L4 -224L-6 -206L-10 -190Z',b.lin(-20,0,18,0,...linen))})
+  shadow(240,428,34);legs(240,430,1.12,earth);top(240,430,1.12,blue,[[-20,-174,-38,-146,-30,-116],[20,-174,40,-152,44,-128]],()=>{face(0,-210,16,1,{beard:'#5a4636'});b.oval(0,-222,27,6,'#3a2b1d');b.shape('M-16 -222Q-16 -244 0 -244Q17 -244 17 -222Z','#4d3a26')})
+  b.line('M294 150L284 440','#3a2616',7);b.line('M292 150L282 440','#a5794a',3);b.shape('M282 152Q312 128 330 150Q310 146 296 160Z','#6d6a62')
+  shadow(338,446,40);b.shape('M300 440Q296 398 330 384Q372 380 384 414Q388 440 376 446H306Z',b.lin(300,0,386,0,...wool));folds(b,['M330 392Q318 420 320 442','M350 390Q356 420 352 444'],wool[2],4)
+  b.shape('M318 392Q312 346 344 330Q376 334 378 372L370 398Q342 408 318 392Z',b.lin(312,0,380,0,...linen));limb(g,[328,350,306,376,300,408],13,linen);b.oval(299,414,7,7,'#a9714b');face(334,316,15,-1);b.shape('M322 304Q328 290 346 296Q358 312 350 334Q340 332 342 312Z',b.lin(320,0,356,0,...blue))
+  // Basket and potatoes.
+  b.shape('M252 420H308L300 456H260Z',b.lin(252,0,308,0,'#c49a5e','#8a6233','#4a3019'));for(let y=426;y<454;y+=7)b.line(`M256 ${y}H304`,'#4a301999',2);for(let k=0;k<13;k++)b.oval(256+R()*48,417-R()*9,7,5,['#c9a36a','#a07a46','#dcbc85'][k%3],R());for(let k=0;k<14;k++)b.oval(190+R()*230,462+R()*26,6,4,['#b48d57','#8f6c3e'][k%2],R())
+  shadow(420,432,34);skirt(420,434,1.06,earth);top(420,434,1.06,wool,[[-20,-174,-34,-144,-16,-120],[20,-174,36,-146,14,-120]],()=>{face(0,-210,16,-1,{hair:'#9b9184'});b.shape('M18 -200Q26 -238 0 -238Q-18 -236 -16 -222L-2 -226L8 -206L12 -186Z',b.lin(-18,0,20,0,...wool));b.shape('M-22 -186Q0 -164 24 -186L18 -150L0 -138L-18 -150Z',b.lin(-24,0,24,0,...blue))})
+  shadow(484,438,26);legs(484,440,.74,wool);top(484,440,.74,linen,[[-20,-174,-36,-146,-32,-118],[20,-174,34,-146,30,-118]],()=>{face(0,-210,18,-1,{hair:'#7a5230'})})
+  // Knife-like scrapes of dry earth in front.
+  for(let k=0;k<260;k++)dab(g,R()*512,456+R()*56,12+R()*20,3+R()*3,-.2+R()*.4,['#3a291877','#a9875288','#6e532f99'][k%3])
+ })
+ brush(g).eye('#e9dcc0','#6f5230','#241b14','#6f3c2a')
+}
+// Details of real Chinese paintings, never repainted and always credited.
+// [picture, title, artist, holder, licence, page, note]
+const masters={40:["art40.webp", "一號漢墓T形帛畫", "西漢・佚名", "湖南博物院", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:Mawangdui_painted_silk_funeral_banner.jpg"],
+41:["art41.webp", "女史箴圖（唐摹本）", "傳東晉・顧愷之", "大英博物館", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:Admonitions_Scroll_(center).jpg"],
+42:["art42.webp", "鹿王本生圖（莫高窟第257窟）", "北魏・佚名畫工", "敦煌莫高窟", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:鹿王本生故事畫.jpg"],
+43:["art43.webp", "搗練圖（宋摹本）", "傳宋徽宗摹唐・張萱", "波士頓美術館", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:Court_Ladies_Preparing_Newly_Woven_Silk_(cropped_to_show_the_ironing).jpg"],
+44:["art44.webp", "千里江山圖", "北宋・王希孟", "北京故宮博物院", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:1c_Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(51,3x1191,5cm)1113._(section)_Palace_museum,_Beijing.jpg"],
+45:["art45.webp", "層巖叢樹圖", "傳五代・巨然", "國立故宮博物院", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:Juran_-_Storied_Mountains_and_Dense_Forests.jpg"],
+46:["art46.webp", "谿山行旅圖", "北宋・范寬", "國立故宮博物院", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:谿山行旅图轴.溪山行旅图.宋.范宽.绢本浅设色.台北故宫博物院藏.jpg"],
+49:["art49.webp", "人馬圖", "元・趙孟頫（1296年）", "美國大都會藝術博物館", "CC0 公眾領域貢獻", "https://www.metmuseum.org/art/collection/search/40507", "和文字裡的〈五馬圖〉不同件；同樣是人牽馬的線描，另加淡彩。"],
+51:["art51.webp", "李白吟行圖", "南宋・梁楷", "東京國立博物館", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:Li_Bai_in_stroll.jpg"],
+52:["art52.webp", "富春山居圖（無用師卷）", "元・黃公望", "國立故宮博物院", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:富春山居圖(無用師卷).jpg"],
+53:["art53.webp", "許由休息溪邊（The Hermit Xu You Resting by a Stream）", "明・戴進", "美國克里夫蘭美術館", "CC0 公眾領域貢獻", "https://clevelandart.org/art/1974.45", "和文字裡的〈春遊晚歸〉不同件；同一位畫家的作品。"],
+54:["art54.webp", "廬山高", "明・沈周", "國立故宮博物院", "公有領域（維基共享資源標示）", "https://commons.wikimedia.org/wiki/File:庐山高图轴.明成化二年.沈周画.纸本浅设色.台北故宫博物院藏.tif"],
+55:["art55.webp", "康熙南巡圖（第三卷）", "清・王翬等", "美國大都會藝術博物館", "CC0 公眾領域貢獻", "https://www.metmuseum.org/art/collection/search/49156"]}
+const masterEye={40:["#f0d9a8","#c8402a","#2a1510","#e8c48c"],41:["#f4e6c4","#7a4a32","#2c1e16","#a8452f"],42:["#f3e6cc","#2f7f78","#3a1a12","#e9ddc4"],43:["#fbeed4","#8a4a34","#2c1a14","#c4452f"],44:["#f6e6bc","#2566a8","#173049","#a9452f"],45:["#f6ecd2","#5f6353","#262620","#5a4a3a"],46:["#efe0b8","#4a4232","#1c1812","#4a3426"],49:["#fbf4e2","#6a6052","#2b2621","#4a4038"],51:["#f7efdb","#6a665c","#1f1d1a","#3a352e"],52:["#f7eed6","#6a624c","#2c281f","#5a4a38"],53:["#f3e6c2","#4a4234","#15120e","#5a3426"],54:["#f7ecd0","#6a6a48","#26241a","#7a4a34"],55:["#f8efd6","#54809a","#28302f","#a8452f"]},masterPic={},masterLift=[45,46,51,53]
+const mastersReady=Promise.all(Object.keys(masters).map(async i=>{
+ const im=new Image();im.src=masters[i][0]
+ try{await im.decode();masterPic[i]=im}catch(e){console.error('展品圖載入失敗',i,e)}
+}))
+for(const i in masters)fineArt[i]=g=>{if(masterPic[i])g.drawImage(masterPic[i],0,0,1024,512);brush(g).eye(...masterEye[i])}
+function artCredit(i){
+ const m=masters[i];if(!m)return fineArt[i]?'<p class="redrawn">🖌 這件的圖案由 Claude 重新繪製</p>':''
+ return '<p class="redrawn">🖼 魚身圖案取自古畫實物照片的局部：〈'+m[1]+'〉，'+m[2]+'，'+m[3]+'藏。授權：'+m[4]+'。<a target="_blank" rel="noopener noreferrer" href="'+encodeURI(m[5])+'">圖檔來源 ↗</a>'+(m[6]?'<br>'+m[6]:'')+'<br>魚眼、魚嘴和魚臉旁的底色是另外加的'+(masterLift.includes(+i)?'；原畫年久色暗，已整體調亮，筆墨沒有改動':'')+'。</p>'
+}
 function historic(i){
 let c=document.createElement('canvas');c.width=c.height=1024
 let g=c.getContext('2d'),seed=178+i,R=()=> (seed=seed*16807%2147483647)/2147483647
@@ -864,33 +1170,13 @@ if(fineArt[i]){fineArt[i](g,R);g.restore();continue}
 let X=side?50:0
 switch(i){
 case 20:for(let j=0;j<11;j++){let x=j*98;for(let y of [32,385])line([x,y,x+72,y,x+72,y+68,x+28,y+68,x+28,y+32,x+53,y+32],K,12)}rect(560,112,470,253,K);for(let j=0;j<4;j++){let x=287+j*202,col=j<2?K:'#dd7541';oval(x,228,57,74,col);rect(x-28,146,56,37,col);rect(x-46,298,92,18,col);oval(x+50,206,33,39,col,10)}break
-case 21:for(let j=0;j<1200;j++)rect(R()*1024,R()*512,14,13,R()>.5?'#ffde67':'#a56821');for(let x of [350,720]){oval(x,250,178,171,B);for(let h=0;h<5;h++)oval(x,250,154-h*15,151-h*15,h%2?Y:A,9);wheel(x,250,80,10,W)}break
-case 22:for(let j=0;j<6;j++){let x=j*190;arch(x,430,84,286,'#6b4635',28);arch(x,430,66,258,W,12);for(let s of [-1,1])oval(x+s*21,280,52,17,G,0,s*.94);rect(x-98,406,196,40,'#794d30')}break
 case 23:for(let j=0;j<4;j++){let x=j*260+125;line([x-115,460,x-115,205,x,40,x+115,205,x+115,460],B,0);for(let k=0;k<8;k++){let t=k*.785;oval(x+57*Math.cos(t),237+57*Math.sin(t),43,22,k%2?A:Y,0,t)}wheel(x,237,95,8,K);oval(x,237,26,26,W);rect(x-83,353,166,72,A)}break
-case 24:rect(0,188,1024,340,'#b47545');for(let j=-5;j<14;j++)line([530,188,j*142,512],W,5);for(let j=0;j<8;j++)rect(0,188+j*j*6,1024,4,K);for(let j=0;j<8;j++)line([300+j*97,314,250+j*82,60],j%2?A:K,10);break
-case 29:g.beginPath();g.arc(532,-49,435,.5,2.65);finish(W,8);for(let j=0;j<55;j++){let x=260+R()*770;flower(x,414-((x-541)**2)/998+R()*81,R()*22+6,j%2?P:W)}line([502,0,647,362,780,0],G,5);break
-case 30:for(let x of [328,596,864]){arch(x,487,122,437,K,24);arch(x,487,102,418,W,9);line([x-84,345,596,173],Y,9)}break
-case 31:for(let j=0;j<14;j++)cloud(260+R()*620,150+R()*223,130,'#efe0c188');line([450,484,699,54],K,12);[B,W,A].forEach((col,j)=>line([678+j*98,60+j*16,772+j*98,77+j*16,733+j*98,208+j*16,640+j*98,192+j*16],col,0));hill(120,520,970,167,'#533b2a');break
-case 32:hill(0,389,1200,247,'#856448');for(let j=0;j<14;j++){let x=245+j*61,y=200+R()*60;oval(x,y,24,29,'#dca474');rect(x-25,y+22,52,155,K);rect(x-33,y-34,66,11,K)}break
 case 34:oval(633,259,230,205,Y);oval(718,200,214,214,'#343451');for(let j=0;j<22;j++)oval(651,252,337,23,'#b69651',3,j*.146);eye(g,624,233);break
 case 38:for(let j=0;j<8;j++){g.save();g.translate(249+R()*712,R()*498);g.rotate(R()-.5);rect(0,0,132,83,W);g.font='bold 70px serif';g.fillStyle=K;g.fillText('DADA!?01'[j],12,64);g.restore()}wheel(628,196,138,18,K);line([493,467,554,336,728,336,791,467],A,27);break
 case 39:for(let x=0;x<1080;x+=22){g.beginPath();for(let y=0;y<520;y+=3)g.lineTo(x+43*Math.sin(y*.019+x*.016),y);finish(K,9)}break
-case 40:rect(0,0,1024,512,'#9b3520');for(let y of [109,380])rect(0,y,1024,8,K);oval(356,60,42,42,Y);oval(840,56,37,37,W);wheel(611,246,105,4,Y);for(let s of [-1,1]){g.beginPath();g.moveTo(611+s*305,77);g.bezierCurveTo(611-s*183,200,611+s*480,392,611+s*123,490);finish('#172832',24)}break
-case 41:for(let j=0;j<4;j++){robe(304+j*201,241,.98,j%2?A:G);g.beginPath();g.moveTo(298+j*201,205);g.bezierCurveTo(165+j*201,336,502+j*201,302,455+j*201,429);finish(A,6)}break
-case 42:rect(0,0,1024,512,'#a7492c');hill(100,432,952,189,G);for(let x of [350,620,871]){oval(x,251,71,37,W);line([x+42,249,x+76,166],W,26);oval(x+84,164,30,16,W);for(let s of [-1,1]){line([x+s*49,255,x+s*84,328],W,10);line([x+77,158,x+62+s*29,96,x+60+s*41,84],Y,6)}}break
-case 43:for(let j=0;j<4;j++)robe(327+j*180,230+j%2*33,1.24,[P,B,A,Y][j]);line([352,263,568,298,871,235],W,32);break
-case 44:for(let j=0;j<10;j++){let x=R()*925,y=260+R()*247;hill(x-120,y,365,136+R()*200,j%2?'#157c83':'#23559a');line([x-109,y,x+57,y-156,x+163,y-89],Y,3)}break
-case 45:for(let j=0;j<4;j++){let x=295+j*175,y=101+R()*120;hill(x-160,405,441,410-y,'#90967b');for(let n=0;n<48;n++){g.beginPath();g.moveTo(x+n*2,y);g.quadraticCurveTo(x-R()*119,y+83,x+n*4,389);finish('#3b493755',2)}}cloud(322,366,515,'#efe4ca');break
-case 46:hill(256,392,674,419,'#4d564d',38);for(let j=0;j<86;j++){let x=497+R()*227;line([x,98+R()*110,x+R()*42,356],'#2b302a77',4)}line([758,185,766,388],W,6);hill(182,490,965,127,fog);for(let x of [573,608,647])robe(x,448,.13,K);break
 case 47:hill(696,280,459,79,'#c4c4b1');hill(20,529,610,189,G);tree(315,386,233);bird(775,165,.27,ink);for(let j=0;j<7;j++)rect(584+R()*328,321+R()*95,106,2,fog);break
 case 48:line([230,449,658,312,932,103],ink,12);bird(527,273,1.2,G);bird(766,140,.86,A);for(let j=0;j<8;j++)flower(288+j*81,422-j*34,12,P);break
-case 49:oval(644,234,189,80,K,4);line([766,188,824,86,941,174,903,202,848,166,806,279],K,5);for(let x of [499,530,733,767])line([x,304,x-38,424,x-17,429],K,5);robe(334,276,1.17,'#d8cfb5');line([373,248,572,293,913,183],K,3);break
 case 50:bamboo(395,508,38,456);bamboo(871,482,-26,395);hill(567,527,480,170,fog);break
-case 51:oval(594,302,145,194,'#878c80',0,.56);oval(659,116,54,61,ink);line([603,129,442,276,676,232,816,427],K,17);line([690,163,694,259],K,8);break
-case 52:for(let j=0;j<7;j++)hill(j*158,277,291,55+R()*138,'#a7a88e');for(let j=0;j<6;j++)tree(360+R()*220,393,70+R()*71);for(let j=0;j<42;j++)rect(306+R()*640,332+R()*138,58,1,fog);break
-case 53:for(let j=0;j<13;j++)line([520+j*31,48+R()*128,433+j*35,408,623+j*34,375],j%2?ink:fog,0);rect(327,332,138,124,A);line([302,333,388,280,486,333],K,0);tree(843,375,152);break
-case 54:for(let j=0;j<18;j++)hill(257+R()*532,161+j*19,320,131,'#7e8c6e');line([694,94,655,242,706,258,647,449],W,13);for(let j=0;j<7;j++)tree(416+R()*172,423,92);break
-case 55:for(let j=0;j<5;j++)hill(196+j*177,277,386,123+R()*126,G);line([325,523,708,373,410,304,721,277],Y,21);for(let x of [321,711,876]){rect(x,211,92,97,A);line([x-24,215,x+46,163,x+118,215],K,0);rect(x+31,268,28,40,K)}break
 case 56:hill(265,541,250,294,'#43483d');oval(822,157,89,46,ink,0,-.39);line([758,175,693,150,691,248],K,0);oval(873,124,18,16,W);oval(878,116,7,7,K);break
 case 57:bamboo(761,500,21,424);for(let j=0;j<18;j++){g.beginPath();g.moveTo(352,469);g.quadraticCurveTo(420+R()*58,86+R()*150,384+R()*340,176+R()*175);finish(G,2+R()*6)}flower(552,334,13,A);break
 case 58:line([191,440,557,260,964,160],ink,16);for(let j=0;j<18;j++){let x=300+R()*500;flower(x,456-.32*x+R()*131,11+R()*27,j%2?A:P)}bird(733,141,1.02,ink);break

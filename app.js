@@ -51,13 +51,15 @@ else if(p.startsWith('hall')||p==='time')browse(p)
 else if(p==='mix')mix()
 else if(names[i]){a.innerHTML='<div class="pair"><section class="case sticky"><h2>'+num(i)+'　'+names[i]+'</h2><div id="v"></div>'+capPanel()+'<div class="row" style="color:#123750">'+btn('← 上一件','go('+neighbor(i,-1)+')')+btn('下一件 →','go('+neighbor(i,1)+')')+(data[i].room===2?btn('混搭實驗室',"go('mix')",'hot'):btn('試畫這款',"tryStyle("+i+")",'hot'))+btn('回展廳',"backToHall("+data[i].room+")")+'</div>'+pdfPanel()+'</section><article class="card">'+more(i)+'</article></div>';exhibitCap=0;foldOnPhone('.printbox');let displayed=stage(i);bindCaps(()=>displayed,()=>exhibitCap,k=>exhibitCap=k,'展品原貌是透明原底，換一款比比看。','目前無法預覽 3D 尾蓋。')();bindPDF(()=>({view:displayed,i}));extra(i)}
 else studio(p)}
-onhashchange=route;
+let artLoaded=false;mastersReady.then(()=>artLoaded=true)
+const artFree=()=>/^(#p?(hall\d*|time)?)?$/.test(location.hash)
+onhashchange=()=>artLoaded||artFree()?route():mastersReady.then(route);
 let offline,utter
 const speech=window.speechSynthesis,tw=()=>speech?.getVoices().find(v=>v.localService&&/^zh[-_]TW$/i.test(v.lang))
 stop=()=>{if(offline){offline.pause();offline=null}if(utter){utter=null;speech.cancel()}}
 more=i=>{
 let d=data[i],w=d.works[0]
-return '<div class="label">'+d.category+'　／　'+d.enName+'</div><h2>'+d.period+' · '+d.place+'</h2>'+(fineArt[i]?'<p class="redrawn">🖌 這件的圖案由 Claude 重新繪製</p>':'')+d.history+'<div class="note"><b>找找看　</b>'+(d.room===2?'安全與做法　':'創作試試看　')+d.method+'<br>'+d.prompt+'</div><b>耳朵逛展覽</b><div id="state" aria-live="polite"></div><div class="row">'+['播放','暫停','繼續','重播'].map((t,j)=>btn(t,'play('+i+','+j+')',j?'':'hot')).join('')+'<select id="speed" aria-label="速度"><option value="1">正常</option><option value=".8">慢速 0.8×</option></select><label>音量<input type="range" min="0" max="1" step=".05" value=".9" id="vol"></label></div><details open><summary>全文字幕</summary>'+d.narrationText+'</details><hr><h3>'+(d.room===2?'材料與案例':i<6?'本館設計':'人物與作品')+'</h3>'+d.artists.join('、')+'<p>《'+w.title+'》 · '+w.artist+' · '+w.year+'</p>'+w.rights+'<div class="row">'+d.sourceLinks.map((u,j)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+(j&&i===19?'彩窗設計稿 ↗':new URL(u).hostname+' ↗')+'</a>').join('')+'</div>'+btn('和別款比較',"go(\'compare"+i+"\')") }
+return '<div class="label">'+d.category+'　／　'+d.enName+'</div><h2>'+d.period+' · '+d.place+'</h2>'+artCredit(i)+d.history+'<div class="note"><b>找找看　</b>'+(d.room===2?'安全與做法　':'創作試試看　')+d.method+'<br>'+d.prompt+'</div><b>耳朵逛展覽</b><div id="state" aria-live="polite"></div><div class="row">'+['播放','暫停','繼續','重播'].map((t,j)=>btn(t,'play('+i+','+j+')',j?'':'hot')).join('')+'<select id="speed" aria-label="速度"><option value="1">正常</option><option value=".8">慢速 0.8×</option></select><label>音量<input type="range" min="0" max="1" step=".05" value=".9" id="vol"></label></div><details open><summary>全文字幕</summary>'+d.narrationText+'</details><hr><h3>'+(d.room===2?'材料與案例':i<6?'本館設計':'人物與作品')+'</h3>'+d.artists.join('、')+'<p>《'+w.title+'》 · '+w.artist+' · '+w.year+'</p>'+w.rights+'<div class="row">'+d.sourceLinks.map((u,j)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+(j&&i===19?'彩窗設計稿 ↗':new URL(u).hostname+' ↗')+'</a>').join('')+'</div>'+btn('和別款比較',"go(\'compare"+i+"\')") }
 function play(i,k){
 let state=$('state'),speed=+$('speed').value,vol=+$('vol').value
 if(k===1){if(offline)offline.pause();else if(utter)speech.pause();else return;state.textContent='已暫停';return}
@@ -82,7 +84,7 @@ $('app').innerHTML='<h1>兩條魚，兩種眼光</h1><p>分別轉動。先選你
 for(let j of [0,1]){let s=$('sel'+j),old;s.onchange=()=>{if(old){old.dispose();views.splice(views.indexOf(old),1)}old=stage(+s.value,'side'+j);$('ask'+j).textContent=data[s.value].history+data[s.value].prompt};s.onchange()}}
 else workshop(p)}
 studio=gallery
-fetch('styles.json').then(r=>r.json()).then(d=>{data=d;d.forEach((obj,j)=>{names[j]=obj.zhName;tails[j]=obj.fish.tailMaterial});route()}).catch(e=>{console.error(e);$('app').innerHTML='展品資料載入失敗。請用 README 的本機網站入口開啟。'})
+fetch('styles.json').then(r=>r.json()).then(async d=>{if(!artFree())await mastersReady;return d}).then(d=>{data=d;d.forEach((obj,j)=>{names[j]=obj.zhName;tails[j]=obj.fish.tailMaterial});route()}).catch(e=>{console.error(e);$('app').innerHTML='展品資料載入失敗。請用 README 的本機網站入口開啟。'})
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let drafts=[],active=null
 try{drafts=JSON.parse(localStorage.getItem('koi-v1')||'[]')}catch{}
@@ -659,7 +661,7 @@ if(layouts[side]){
  samples();$('jewel').open=true;pickG(0)
 }
 if(saved?.ink){let im=new Image();im.onload=()=>{legacy=im;rebuild()};im.src=saved.ink}
-function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'2.0',source:data[i].sourceLinks,status:'本機草稿'}}
+function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'2.2',source:data[i].sourceLinks,status:'本機草稿'}}
 function record(){visible=true;refresh();paint();return {...snapshot(),image:preview.toDataURL('image/webp',.76)}}
 // Autosave compares a small signature after each action, so drawing code needs no hooks.
 const sign=()=>JSON.stringify([i,$('code').value,labels.map((l,j)=>$('line'+j).value),$('material').value,cap,$('ground').value,steps.length,steps.at(-1),future.length])
@@ -877,7 +879,7 @@ function bindPDF(getModel){
  lock.onchange=()=>{if(lock.checked)W.value?W.oninput():H.oninput();hint()}
  layout.onchange=hint;hint()
  button.onclick=async()=>{
-  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v2.0-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
+  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v2.2-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
   if(layout.value==='flat'){
    const demo=!W.value&&!H.value,margin=$('marginPDF').checked?1:0,w=demo?16:+W.value,h=demo?16:+H.value
    if(W.validity.badInput||H.validity.badInput||w<.01||h<.01){status.textContent='請填好寬與總高，單位為公分，兩欄都留空則用示意尺寸。';return}
