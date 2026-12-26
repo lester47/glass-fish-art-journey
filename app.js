@@ -142,6 +142,12 @@ ${pdfPanel()}<details><summary>動手前先看安全卡</summary><p class="note"
 <div id="palette">${colors.map((c,j)=>'<button style="background:'+c+'" aria-label="'+['墨藍','雪白','莓紅','橘色','金黃','草綠','青綠','天空藍','靛藍','紫色','粉紅','栗棕'][j]+'"></button>').join('')}</div>
 <div class="row"><label>自訂色 <input type="color" aria-label="顏色" id="color" value="#e92054"></label><label>粗細 <input id="width" type="range" min="4" max="90" value="24"></label></div>
 <div class="row"><button id="undo">↶ 復原</button><button id="redo">↷ 重做</button><button id="clear">清除筆畫</button></div>
+<details id="motifs" open style="background:#fff4d6;border-radius:16px;padding:12px;color:#123850;margin:8px 0">
+<summary style="cursor:pointer;font-weight:bold">▦　幾何打樣　·　${motifs.length} 種，點一下就套用</summary>
+<div class="row"><select id="motifHue" aria-label="打樣配色">${opts(motifHues.map(h=>'配色：'+h[0]),0)}</select><select id="motifCell" aria-label="圖案大小"><option value="96">大圖案</option><option value="64" selected>中圖案</option><option value="44">小圖案</option></select><label><input type="checkbox" id="motifFace" checked> 連魚臉一起換</label><button id="motifOff">移除打樣</button></div>
+<div id="motifList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px"></div>
+<small id="motifNote" role="status">打樣墊在你的筆畫下面。套用後可以繼續畫，也能用油漆桶替一格換色。</small>
+</details>
 <details id="jewel" style="background:#e3f4f6;border-radius:16px;padding:12px;color:#123850;margin:8px 0">
 <summary style="cursor:pointer;font-weight:bold">◇　琉璃魚鱗　·　點一片，換一色</summary>
 <div class="row"><select id="shape" aria-label="鱗片輪廓"><option>① 經典圓弧</option><option>② 深凹扣合</option><option>③ 長身流線</option><option selected>④ 飽滿扇弧瓦</option></select>
@@ -170,7 +176,7 @@ ${pdfPanel()}<details><summary>動手前先看安全卡</summary><p class="note"
 '<h2>03　我來解說</h2>請用作品編號，不填姓名或個資。<input id="code" maxlength="24" value="'+esc(saved?.alias||'魚-'+(drafts.length+1))+'">'+labels.map((l,j)=>'<label>'+l+'<textarea rows="1" maxlength="60" id="line'+j+'">'+esc(saved?.values[j]||'')+'</textarea></label>').join('')+'<div class="row">'+btn('儲存草稿','saveWork()','hot')+btn('下載魚學習單 PNG','outPNG()','hot')+btn('下載純加工圖 PNG','outPNG(true)')+btn('匯出 JSON','outJSON()')+'</div><label>開啟作品 JSON <input type="file" id="loadJSON" accept=".json"></label><div id="pngResult" role="status"></div><details id="pngPanel"><summary>預覽上下鏡射加工圖</summary><small>兩張 PNG 都取正面圖案。尺寸沿用加工 PDF 欄位。背面單獨畫的筆觸只保留在作品中。</small><canvas id="pngPreview" style="display:block;margin:12px auto;max-height:340px;max-width:100%;object-fit:contain"></canvas><small id="pngCaption"></small></details><div role="status" id="result"></div></section></div>'
 let paper=$('paper'),ctx=paper.getContext('2d'),id=saved?.id||Date.now(),base,view
 const layer=()=>{let c=document.createElement('canvas');c.width=1024;c.height=512;return c}
-const ink=[layer(),layer()],atlas=layer(),preview=layer()
+const ink=[layer(),layer()],motif=[layer(),layer()],atlas=layer(),preview=layer()
 atlas.height=1024;preview.height=1024
 let side=saved?.side||0,mirror=saved?.mirror??true,tool=0,steps=[...(saved?.steps||[])],future=[...(saved?.future||[])],key=[512,256],pointer=null,legacy=null,frame=0
 const forms=[[1,.28,.65],[1,.43,.85],[1.3,.30,.60],[.83,.40,.60]],jNames=['海藍','紅寶','翡翠','琥珀','紫晶','冰藍'],gems=[],gemLayer=[layer(),layer()]
@@ -396,6 +402,7 @@ $('loadJSON').onchange=async e=>{
   if(!num(d.i)||!data[d.i]||![0,1].includes(d.side)||!Array.isArray(d.values)||!Array.isArray(d.steps)||!Array.isArray(d.future)||d.ink&&!/^data:image\/(png|webp);base64,[a-zA-Z0-9+/=]+$/.test(d.ink))throw Error()
   for(const s of [...d.steps,...d.future]){
    if(s.clear)continue
+   if(s.tool===9){if(!num(s.pattern)||s.pattern< -1||s.pattern>=motifs.length||![0,1].includes(s.side)||![96,64,44].includes(s.cell)||!Array.isArray(s.hues)||s.hues.length!==5||!s.hues.every(c=>/^#[a-f0-9]{6}$/i.test(c)))throw Error();continue}
    if(s.tool===8){
     const m=s.layout||s
     if(m.trim!=null&&(typeof m.trim!=='string'||!/^#[a-f0-9]{6}$/i.test(m.trim)))throw Error()
@@ -440,8 +447,8 @@ function paint(){
  a.clearRect(0,0,1024,1024)
  if(!bg)a.drawImage(base,0,0)
  if(bg>1){a.fillStyle=bg===2?'#fff0c4':'#bde9f4';a.fillRect(0,0,1024,1024)}
- a.save();a.translate(0,1024);a.scale(1,-1);a.drawImage(ink[0],0,0);if(visible)a.drawImage(finish[0],0,0);a.drawImage(gemLayer[0],0,0);a.restore()
- a.save();a.translate(1024,0);a.scale(-1,1);a.drawImage(ink[1],0,0);if(visible)a.drawImage(finish[1],0,0);a.drawImage(gemLayer[1],0,0);a.restore()
+ a.save();a.translate(0,1024);a.scale(1,-1);a.drawImage(motif[0],0,0);a.drawImage(ink[0],0,0);if(visible)a.drawImage(finish[0],0,0);a.drawImage(gemLayer[0],0,0);a.restore()
+ a.save();a.translate(1024,0);a.scale(-1,1);a.drawImage(motif[1],0,0);a.drawImage(ink[1],0,0);if(visible)a.drawImage(finish[1],0,0);a.drawImage(gemLayer[1],0,0);a.restore()
  g.clearRect(0,0,1024,1024);g.save();g.translate(0,512);g.scale(1,-1);g.drawImage(atlas,0,512,1024,512,0,0,1024,512);g.restore()
  g.save();g.translate(1024,512);g.scale(-1,1);g.drawImage(atlas,0,0,1024,512,0,0,1024,512);g.restore()
  ctx.clearRect(0,0,1024,512);ctx.drawImage(preview,0,512*side,1024,512,0,0,1024,512)
@@ -502,6 +509,8 @@ function bucket([x,y]){
  }
  const mask=region(pixels,false)||(nearTip&&region(pixels,false,true))
  if(mask)return mask
+ const under=motif[side].getContext('2d').getImageData(0,0,W,H).data
+ if(pixels[start*4+3]<16&&under[start*4+3]>=128)return region(under,true)
  if(pixels[start*4+3]<16&&+$('ground').value===0)
   {
    // Inspect the underlying design even when the texture is visible.
@@ -514,6 +523,8 @@ function bucket([x,y]){
 
 function apply(s){
  if(s.tool===8)return replayG(s)
+ if(s.tool===9)return motifStep(s)
+ if(s.clear)wipeMotif([0,1])
  if(s.clear)layouts=[null,null]
  if(s.tool===7)return textureStep(s)
  if(s.clear)finish.forEach(c=>c.getContext('2d').clearRect(0,0,1024,512))
@@ -545,7 +556,33 @@ function apply(s){
  }
  g.restore()
  }}
+const wipeMotif=faces=>faces.forEach(j=>motif[j].getContext('2d').clearRect(0,0,1024,512))
+// A pattern step replaces the pattern on its side. The back is the front seen in a mirror.
+function motifStep(s){
+ const faces=s.mirror?[0,1]:[s.side];wipeMotif(faces)
+ if(s.pattern<0)return
+ for(const j of faces){const g=motif[j].getContext('2d');g.save();if(j){g.translate(1024,0);g.scale(-1,1)}drawMotif(g,s);g.restore()}
+}
+const motifNow=()=>{for(let k=steps.length-1;k>=0;k--){const s=steps[k];if(s.clear)return;if(s.tool===9&&(s.mirror||s.side===side))return s.pattern<0?undefined:s}}
+const motifLook=()=>({hues:motifHues[$('motifHue').selectedIndex][1],cell:+$('motifCell').value,face:$('motifFace').checked})
+function putMotif(pattern){
+ const s={tool:9,pattern,side,mirror,...motifLook()},last=steps.at(-1)
+ // Trying other colours or sizes of one pattern counts as a single step.
+ if(last?.tool===9&&last.pattern===pattern&&last.side===side&&last.mirror===mirror)steps.pop()
+ steps.push(s);future=[];motifStep(s);paint();refresh()
+ $('motifNote').textContent=pattern<0?'已移除打樣，筆畫還在。':'已套用「'+motifs[pattern][0]+'」'+(mirror?'，兩面都有。':'，只套這一面。')+'可以繼續畫，或換配色和大小。'
+}
+function motifThumbs(){
+ const look=motifLook();$('motifList').querySelectorAll('canvas').forEach((c,k)=>{const g=c.getContext('2d');g.setTransform(c.width/1024,0,0,c.height/512,0,0);drawMotif(g,{...look,face:true,pattern:k})})
+}
+$('motifList').innerHTML=motifs.map(([n],k)=>'<button id="motif'+k+'" style="padding:4px;border-radius:12px"><canvas width="170" height="160" aria-hidden="true" style="width:100%;display:block;border-radius:8px"></canvas><small>'+n+'</small></button>').join('')
+motifs.forEach((_,k)=>$('motif'+k).onclick=()=>putMotif(k))
+{const s=[...steps].reverse().find(s=>s.tool===9&&s.pattern>=0);if(s){$('motifHue').selectedIndex=Math.max(0,motifHues.findIndex(h=>h[1].join()===s.hues.join()));$('motifCell').value=s.cell;$('motifFace').checked=s.face}}
+for(const q of ['motifHue','motifCell','motifFace'])$(q).onchange=()=>{motifThumbs();const s=motifNow();if(s)putMotif(s.pattern)}
+$('motifOff').onclick=()=>{if(motifNow())putMotif(-1)}
+motifThumbs()
 function rebuild(){
+ wipeMotif([0,1])
  finish.forEach(c=>c.getContext('2d').clearRect(0,0,1024,512))
  ink.forEach((c,j)=>{let g=c.getContext('2d');g.clearRect(0,0,1024,512);if(legacy){g.save();if(j){g.translate(1024,0);g.scale(-1,1)}else{g.translate(0,512);g.scale(1,-1)}g.drawImage(legacy,0,j?0:512,1024,512,0,0,1024,512);g.restore()}})
  layouts=[null,null];steps.forEach(apply);trimUI();renderG();paint();refresh()
@@ -557,6 +594,7 @@ function refresh(){
  press($('strip'),tool===7&&fabric<0)
  tiles.forEach((_,j)=>press($('tile'+j),tool===7&&fabric===j))
  showTile()
+ {const s=motifNow();motifs.forEach((_,k)=>press($('motif'+k),s?.pattern===k));$('motifOff').disabled=!s}
  $('undo').disabled=!steps.length;$('redo').disabled=!future.length
  $('mirror').textContent=mirror?'↔ 對稱開啟':'只畫這面'
  $('guide').textContent=(side?'魚尾　←　背面　→　魚頭':'魚頭　←　正面　→　魚尾')+(mirror?'　·　另一面會跟著畫':'　·　另一面保持原樣')
@@ -572,13 +610,13 @@ const easel=$('easel'),pan=k=>{easel.scrollLeft=k*(easel.scrollWidth-easel.clien
 $('big').onclick=()=>{const on=easel.classList.toggle('big');$('big').setAttribute('aria-pressed',on);$('big').textContent=on?'🔍 縮回原大小':'🔍 放大畫';pan(on&&side?2:0)}
 document.querySelectorAll('#lens [data-pan]').forEach(b=>b.onclick=()=>pan(+b.dataset.pan))
 $('to3d').onclick=()=>$('fish3d').scrollIntoView({behavior:'smooth'});$('toPaper').onclick=()=>$('guide').scrollIntoView({behavior:'smooth'})
-foldOnPhone('#caps','#lampbox','.printbox')
-tools.forEach((_,j)=>$('tool'+j).onclick=()=>{tool=j;$('hint').textContent=j===6?'四邊和角落都可以當邊線。選好顏色，點一下圈內。':j===1?'橡皮擦只擦自己畫的線和顏色，底圖、材質和琉璃鱗片不會動。想從空白開始，請把「原作底圖」改成「透明玻璃」。':'';refresh()})
+foldOnPhone('#caps','#lampbox','.printbox','#motifs')
+tools.forEach((_,j)=>$('tool'+j).onclick=()=>{tool=j;$('hint').textContent=j===6?'四邊和角落都可以當邊線。選好顏色，點一下圈內。':j===1?'橡皮擦只擦自己畫的線和顏色，底圖、幾何打樣、材質和琉璃鱗片不會動。想從空白開始，請把「原作底圖」改成「透明玻璃」。':'';refresh()})
 Array.from($('palette').children).forEach((el,j)=>el.onclick=()=>{$('color').value=colors[j];if(tool===1)tool=0;refresh()})
 $('color').oninput=refresh;$('ground').onchange=paint
 $('undo').onclick=()=>{if(steps.length)future.push(steps.pop());rebuild()}
 $('redo').onclick=()=>{if(future.length)steps.push(future.pop());rebuild()}
-$('clear').onclick=()=>{if(confirm('清除兩面所有筆畫、材質與琉璃鱗片？底圖會保留。')){steps.push({clear:true,mirror:true});future=[];rebuild()}}
+$('clear').onclick=()=>{if(confirm('清除兩面所有筆畫、幾何打樣、材質與琉璃鱗片？底圖會保留。')){steps.push({clear:true,mirror:true});future=[];rebuild()}}
 function begin(point){
  if(tool===8){changeG(point);return {tool:8}}
  let s={mirror,side,tool,color:$('color').value,size:+$('width').value,points:[point]}
@@ -621,7 +659,7 @@ if(layouts[side]){
  samples();$('jewel').open=true;pickG(0)
 }
 if(saved?.ink){let im=new Image();im.onload=()=>{legacy=im;rebuild()};im.src=saved.ink}
-function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.9',source:data[i].sourceLinks,status:'本機草稿'}}
+function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'2.0',source:data[i].sourceLinks,status:'本機草稿'}}
 function record(){visible=true;refresh();paint();return {...snapshot(),image:preview.toDataURL('image/webp',.76)}}
 // Autosave compares a small signature after each action, so drawing code needs no hooks.
 const sign=()=>JSON.stringify([i,$('code').value,labels.map((l,j)=>$('line'+j).value),$('material').value,cap,$('ground').value,steps.length,steps.at(-1),future.length])
@@ -839,7 +877,7 @@ function bindPDF(getModel){
  lock.onchange=()=>{if(lock.checked)W.value?W.oninput():H.oninput();hint()}
  layout.onchange=hint;hint()
  button.onclick=async()=>{
-  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v1.9-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
+  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v2.0-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
   if(layout.value==='flat'){
    const demo=!W.value&&!H.value,margin=$('marginPDF').checked?1:0,w=demo?16:+W.value,h=demo?16:+H.value
    if(W.validity.badInput||H.validity.badInput||w<.01||h<.01){status.textContent='請填好寬與總高，單位為公分，兩欄都留空則用示意尺寸。';return}

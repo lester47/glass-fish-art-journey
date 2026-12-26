@@ -900,6 +900,47 @@ if(i>=40){rect(942,390,39,52,A);line([950,402,972,402,952,427,971,427],W,3)}
 for(let j=0;j<2200;j++)rect(R()*1024,R()*512,R()*6+1,2,j%2?'#ffffff20':'#00000014')
 eye(g,134,209);g.restore()}
 return c}
+// Geometric patterns for the studio, drawn on the 512 by 512 board. Each one
+// gets the brush b, five colours c (c[0] is the ground) and a cell size u.
+const motifHues=[['糖果','#fff3dc #e92054 #ffc936 #009f89 #4842bf'],['海洋','#e6f7f6 #0b4f8a #19a7c9 #ffb84d #ff6b5e'],['夕陽','#fff0c9 #d1335b #ff8a3c #6a2c70 #ffcf43'],['森林','#f4f1d8 #1f6b4a #8dbf3f #e2572b #f2b632'],['黑白紅','#ffffff #17171a #e2231a #17171a #f3c321'],['霓虹','#17173a #ff3d9a #25e0c5 #ffe83d #8f5bff'],['大地','#f6e7cd #8a3f24 #d9923b #35606a #c9553a'],['粉彩','#fffaf2 #f58fa8 #8fcfd6 #f7cf6b #a58fd8']].map(([n,c])=>[n,c.split(' ')])
+const grid=(u,v,f)=>{for(let y=0,r=0;y<512+v;y+=v,r++)for(let x=122,q=0;x<512+u;x+=u,q++)f(x,y,q,r)}
+const motifs=[
+['直條紋',(b,c,u)=>{for(let x=122,k=0;x<512;x+=u*.5,k++)b.rect(x,0,u*.5+.5,512,c[[1,0,2,0,3,0,4,0][k%8]])}],
+['橫條紋',(b,c,u)=>{for(let y=0,k=0;y<512;y+=u*.5,k++)b.rect(122,y,390,u*.5+.5,c[[1,2,0,3,4,0][k%6]])}],
+['斜條紋',(b,c,u)=>{for(let k=0,x=-400;x<540;x+=u*.6,k++)b.shape(`M${x} 512L${x+512} 0H${x+512+u*.6+1}L${x+u*.6+1} 512Z`,c[[1,0,2,3,0,4][k%6]])}],
+['人字紋',(b,c,u)=>{for(let y=-u,k=0;y<512+u;y+=u*.5,k++)for(let x=122;x<512;x+=u*2)b.shape(`M${x} ${y+u}l${u} ${-u}l${u} ${u}v${u*.5+1}l${-u} ${-u}l${-u} ${u}Z`,c[[1,0,2,0,3,0,4,0][(k+8)%8]])}],
+['鋸齒山形',(b,c,u)=>{for(let y=0,k=0;y<512+u;y+=u,k++){b.rect(122,y,390,u+.5,c[[1,3][k%2]]);for(let x=122;x<512;x+=u*.5){b.shape(`M${x} ${y+u}l${u*.25} ${-u*.8}l${u*.25} ${u*.8}Z`,c[[2,0][k%2]])}b.rect(122,y-u*.05,390,u*.1,c[4])}}],
+['波浪紋',(b,c,u)=>{for(let y=-u,k=0;y<512+u;y+=u*.5,k++){let d=`M${122-u} ${y}`;for(let x=122-u;x<540;x+=u)d+=`q${u*.25} ${-u*.5} ${u*.5} 0t${u*.5} 0`;b.line(d,c[[1,2,3,4][k%4]],u*.24)}}],
+['棋盤格',(b,c,u)=>grid(u*.6,u*.6,(x,y,q,r)=>{if((q+r)%2)b.rect(x,y,u*.6+.4,u*.6+.4,c[r%4<2?1:3])})],
+['菱格紋',(b,c,u)=>grid(u,u*1.4,(x,y,q,r)=>{const h=u*.7;for(const [X,Y,k] of [[x,y,q%2?1:2],[x+u*.5,y+h,r%2?3:4]]){b.shape(`M${X} ${Y-h}l${u*.5} ${h}l${-u*.5} ${h}l${-u*.5} ${-h}Z`,c[k]);b.oval(X,Y,u*.09,u*.09,c[0])}})],
+['三角拼貼',(b,c,u)=>grid(u,u*.86,(x,y,q,r)=>{const s=r%2*u*.5,h=u*.86;b.shape(`M${x-s} ${y+h}l${u*.5} ${-h}l${u*.5} ${h}Z`,c[1+(q+r)%4]);b.shape(`M${x-s+u*.36} ${y+h*.82}l${u*.14} ${-h*.3}l${u*.14} ${h*.3}Z`,c[0])})],
+['大圓點',(b,c,u)=>{b.rect(122,0,390,512,c[1]);grid(u,u*.5,(x,y,q,r)=>b.oval(x+r%2*u*.5,y,u*.2,u*.2,c[[0,2,0,4][(q+r)%4]]))}],
+['漸大圓點',(b,c,u)=>grid(u*.5,u*.5,(x,y,q,r)=>{const t=Math.min(1,(x-122)/390);b.oval(x+u*.25,y+u*.25,u*(.05+.2*t),u*(.05+.2*t),c[1+(q+2*r)%4])})],
+['同心圓',(b,c,u)=>grid(u*1.5,u*1.5,(x,y,q,r)=>{const X=x+u*.75,Y=y+u*.75;b.rect(x,y,u*1.5+.5,u*1.5+.5,c[(q+r)%2?0:2]);[.68,.54,.4,.26,.12].forEach((s,k)=>b.oval(X,Y,u*s,u*s,c[[1,0,3,4,1][k]]))})],
+['半圓鱗片',(b,c,u)=>{for(let r=Math.ceil(800/u)+1;r>=0;r--)for(let y=-1;y<512/u+1;y++){const X=122+r*u*.5,Y=(y+r%2*.5)*u;[.52,.38,.24,.1].forEach((s,k)=>b.oval(X,Y,u*s,u*s,k%2?c[0]:c[1+(r+k)%4]))}}],
+['花朵圓點',(b,c,u)=>{grid(u*1.2,u*.6,(x,y,q,r)=>{const X=x+r%2*u*.6,k=1+(q+r)%4;for(let j=0;j<8;j++){const t=j*Math.PI/4;b.oval(X+u*.23*Math.cos(t),y+u*.23*Math.sin(t),u*.085,u*.085,c[k])}b.oval(X,y,u*.13,u*.13,c[1+(k+1)%4])})}],
+['色帶串珠',(b,c,u)=>{for(let y=0,k=0;y<512;y+=u*.7,k++){b.rect(122,y,390,u*.7+.5,c[1+k%4]);b.rect(122,y,390,u*.08,c[0]);for(let x=122+u*.2;x<520;x+=u*.36)b.oval(x+k%2*u*.18,y+u*.39,u*.11,u*.11,c[0])}}],
+['彩段色帶',(b,c,u)=>{for(let y=0,r=0;y<512;y+=u*.75,r++){for(let x=122-u,q=0;x<520;x+=u*.7,q++)b.shape(`M${x+u*.22} ${y+u*.1}h${u*.7}l${-u*.22} ${u*.5}h${-u*.7}Z`,c[1+(q+r*2)%4])}}],
+['方中方',(b,c,u)=>grid(u,u,(x,y,q,r)=>[1,.74,.48,.22].forEach((s,k)=>b.rect(x+u*(1-s)/2,y+u*(1-s)/2,u*s+(k?0:.5),u*s+(k?0:.5),c[k%2?0:1+(q+r+k)%4])))],
+['扇形拼圓',(b,c,u)=>grid(u,u,(x,y,q,r)=>{const t=(q+r)%2,k=1+(q*3+r)%4;b.rect(x,y,u+.5,u+.5,c[t?k:0]);for(const [s,h] of [[1,t?0:k],[.62,t?k:0],[.28,t?0:k]])b.shape(t?`M${x} ${y}h${u*s}a${u*s} ${u*s} 0 0 1 ${-u*s} ${u*s}Z`:`M${x+u} ${y+u}h${-u*s}a${u*s} ${u*s} 0 0 1 ${u*s} ${-u*s}Z`,c[h])})],
+['十字格',(b,c,u)=>grid(u*.8,u*.8,(x,y,q,r)=>{const s=u*.8,k=1+(q+r*2)%4;b.rect(x+s*.36,y+s*.1,s*.28,s*.8,c[k]);b.rect(x+s*.1,y+s*.36,s*.8,s*.28,c[k]);b.rect(x+s*.4,y+s*.4,s*.2,s*.2,c[0]);b.oval(x,y,s*.08,s*.08,c[1+k%4])})],
+['蜂巢六角',(b,c,u)=>{const a=u*.5,h=a*.866,hex=(X,Y,s,k)=>b.shape(`M${X-a*s} ${Y}l${a*s*.5} ${-h*s}h${a*s}l${a*s*.5} ${h*s}l${-a*s*.5} ${h*s}h${-a*s}Z`,c[k]);for(let q=0;122+q*a*1.5<540;q++)for(let r=-1;r*h*2<540;r++){const X=122+q*a*1.5,Y=r*h*2+q%2*h,k=1+(q+((r%3)+3)*2)%4;hex(X,Y,.92,k);hex(X,Y,.52,0);hex(X,Y,.26,k)}}],
+['風車',(b,c,u)=>grid(u,u,(x,y,q,r)=>{const h=u/2,X=x+h,Y=y+h;b.rect(x,y,u+.5,u+.5,c[(q+r)%2?0:2]);const A=c[1],B=c[(q+r)%2?3:0];b.shape(`M${X} ${Y}V${y}H${x+u}Z`,A);b.shape(`M${X} ${Y}H${x+u}V${y+u}Z`,B);b.shape(`M${X} ${Y}V${y+u}H${x}Z`,A);b.shape(`M${X} ${Y}H${x}V${y}Z`,B);b.oval(X,Y,u*.1,u*.1,c[4])})],
+['階梯方塊',(b,c,u)=>{const s=u*.3;for(let k=0,x=-512;x<560;x+=s*3,k++)for(let j=0;j<Math.ceil(512/s);j++)b.rect(x+j*s,512-(j+1)*s,s*2+.5,s+.5,c[1+(k+4)%4])}],
+['放射光芒',(b,c,u)=>{const n=Math.round(2200/u/2)*2;for(let k=0;k<n;k++){const t=k/n*6.2832,e=(k+1)/n*6.2832;b.shape(`M317 256L${317+500*Math.cos(t)} ${256+500*Math.sin(t)}L${317+500*Math.cos(e)} ${256+500*Math.sin(e)}Z`,c[k%2?0:1+k/2%4])}[1.15,.95,.7,.5,.24].forEach((s,k)=>b.oval(317,256,64*s,64*s,c[[0,1,0,2,4][k]]))}],
+['點線輪廓',(b,c,u)=>{for(let k=0,s=1.25;s>.06;s-=u/430,k++){const X=250*s,Y=300*s;b.oval(317,256,X,Y,c[[1,0,2,0,3,0,4,0][k%8]]);if(k%2){const n=Math.max(6,Math.round((X+Y)*3.1416/(u*.34)));for(let j=0;j<n;j++){const t=j/n*6.2832;b.oval(317+(X-u*.12)*Math.cos(t),256+(Y-u*.14)*Math.sin(t),u*.055,u*.055,c[1+(k>>1)%4])}}}}]
+]
+function drawMotif(g,s){
+ board(g,()=>{
+  const b=brush(g),c=s.hues,dark='#17202b'
+  g.save();g.beginPath();g.rect(122,0,390,512);g.clip();b.rect(122,0,390,512,c[0]);motifs[s.pattern][1](b,c,s.cell);g.restore()
+  if(!s.face)return
+  // Matching face: plain head, ringed eye and a beaded gill band.
+  b.rect(0,0,122,512,c[2]);b.rect(108,0,17,512,dark);for(let y=8;y<512;y+=16)b.oval(116.5,y,4.6,4.6,'#ffffff')
+  ;[[46,dark],[42,'#ffffff'],[33,c[1]],[25,c[4]],[17,dark]].forEach(([r,k])=>b.oval(56,212,r,r*1.12,k));b.oval(49,203,5.5,6.5,'#ffffff')
+  b.line('M26 290Q56 322 88 288',dark,8)
+ })
+}
 // Original fabric samples, generated at run time, never fetched.
 function swatch(k){
  const c=document.createElement('canvas');c.width=c.height=128

@@ -28,7 +28,7 @@ main button:not(.case){color:#103951}.card img{max-width:100%}.stage{height:clam
 @media(max-width:600px){#book ol{grid-template-columns:1fr}#book li b{display:inline;margin-right:10px}#book{font-size:16px}#book section{padding:14px}#book details{padding:0 10px}}
 </style>
 <dialog id="book" aria-labelledby="booktitle">
-<header><b id="booktitle">𓆝　使用手冊 v1.9</b><button autofocus onclick="this.closest('dialog').close()">回到原頁 ×</button></header>
+<header><b id="booktitle">𓆝　使用手冊 v2.0</b><button autofocus onclick="this.closest('dialog').close()">回到原頁 ×</button></header>
 <section>
 <h2>三步做出我的玻璃魚</h2>
 <ol><li><b>① 👀 看一看</b>逛展館，找一條最喜歡的魚。</li><li><b>② 🎨 動手做</b>選「我的創作」，畫線、填色或加上琉璃鱗片。</li><li><b>③ 💬 說一說</b>寫下配色的理由，按「儲存草稿」。</li></ol>
@@ -47,6 +47,7 @@ main button:not(.case){color:#103951}.card img{max-width:100%}.stage{height:clam
 <p>按「播放」聽導覽，聽不清楚可以放慢、暫停或重播。沒聲音時，讀下方字幕。選「比較」，左右各選一條魚，找出兩種不同的線條。</p></details>
 <details><summary>↔　畫正面、看背面</summary><p>按「我的創作」，選風格、尾材和底色。想從空白開始就選「透明玻璃」。</p><p>「對稱開啟」時，畫一面，另一面會像照鏡子。按「畫背面」看看。想只改一面？按對稱鈕切成「只畫這面」。切換只影響接下來的操作。</p></details>
 <details><summary>🖌️　畫線、選色、用油漆桶</summary><p>選「畫筆」，挑顏色、調粗細，畫一個圈。再選另一色，按「油漆桶」，輕點圈內。</p><p>上、下、左、右四邊都能當牆。試著從上邊畫一個 U，再接回上邊。角落也可以！框線不會印出來。若沒填色，看看線頭有沒有接好。畫錯可用橡皮擦或「復原」。橡皮擦只擦自己畫的線和顏色，不會擦掉底圖。想從空白開始，底色請選「透明玻璃」。</p><p>想畫細一點，按「放大畫」，再用「左邊」「中間」「右邊」移動畫面。</p></details>
+<details><summary>▦　套用幾何打樣</summary><p>① 在「我的創作」打開「幾何打樣」，裡面有 24 種圖案：條紋、圓點、棋盤格、三角、花朵、蜂巢等等。<br>② 點一張小圖，魚身馬上換上去。不喜歡就點另一張，或按「復原」。<br>③ 換「配色」和「圖案大小」，魚身會跟著變。</p><p>想留住原來的魚臉，取消勾選「連魚臉一起換」。想讓正面和背面不一樣，先切成「只畫這面」再套。</p><p>打樣會墊在你的筆畫下面。套好以後可以畫線、蓋印章，也能用油漆桶點一格換色，還能再加材質和琉璃鱗片。按「移除打樣」，自己畫的還在。</p><p>想一想：同一種圖案換了大小或顏色，感覺有什麼不一樣？</p></details>
 <details><summary>🧵　替色塊加上材質</summary><p>先填一格底色。打開「材質層」，從 12 種圖案挑一種，調整大小、方向、透明度，再點色塊。更改設定後再點一次。</p><p>「只看底色」可暫時藏起紋理。選「移除材質」再點一格，底色和線條都還在。</p></details>
 <details><summary>💎　讓一顆琉璃變成一枚鱗片</summary><p>打開「琉璃魚鱗」，先試④飽滿扇弧瓦。小鱗片排得更密。選大小後按「套用排列」，確認才會重排。底下的畫會保留。</p><p>先選琉璃顏色，再點一枚換色。「移除一片」後，選顏色點空位就能補回。</p><p>魚鰓旁可選半片、漸小、弧形鰓緣或純色飾帶。後兩種可以換飾帶色。半片只裁切畫面，請勿切玻璃。</p></details>
 <details><summary>🐟　替瓶底裝上尾蓋</summary><p>展館和創作區都能試。在 3D 魚下方選一款「尾部收尾配件」。按「斜看尾蓋」，再選「右・尾部」看完整圓面。上方的尾材可另外搭配。創作區的草稿與 JSON 會記得你的選擇，魚身加工圖不會多印一個圓蓋。「3D 作品單」會多印一張尾部的圖。實作請由大人協助，不拆改玻璃瓶。</p></details><details><summary>💡　點亮玻璃瓶</summary><p>按「瓶內點燈」，拉動亮度，換暖白、冷白或自訂彩色。轉到背面看光怎麼變。這是模擬效果，加工 PDF 和平面 PNG 不會印出燈光。</p></details>
@@ -55,4 +56,4 @@ main button:not(.case){color:#103951}.card img{max-width:100%}.stage{height:clam
 <footer>🛟　只裝飾瓶子外面。玻璃有裂痕就停用，請大人幫忙。不切、不鑽、不磨玻璃。完成後只供展示，不用來裝飲料。</footer>
 </section></dialog>
 <main id="app"></main>
-<script src="three.min.js"></script><script src="model.js?v=1.9"></script><script src="app.js?v=1.9"></script></html>
+<script src="three.min.js"></script><script src="model.js?v=2.0"></script><script src="app.js?v=2.0"></script></html>
