@@ -1,0 +1,3672 @@
+[
+ {
+  "id": "01",
+  "zhName": "童趣鯉魚",
+  "enName": "Playful Koi",
+  "period": "當代",
+  "place": "本館設計練習",
+  "category": "現代創作主題",
+  "history": "把回收瓶當作一張彎曲的畫紙，用孩子熟悉的笑臉打招呼。",
+  "visualFeatures": [
+   "橘黃圓鱗",
+   "藍色大眼",
+   "弧線笑嘴"
+  ],
+  "artists": [
+   "無單一創始者"
+  ],
+  "works": [
+   {
+    "title": "童趣鯉魚",
+    "artist": "無單一創始者",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館原創設計示意",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "橘黃圓鱗、藍色大眼、弧線笑嘴",
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-0",
+   "posterUrl": "0-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，童趣鯉魚。試著想像，你就是這條魚的設計師。把回收瓶當作一張彎曲的畫紙，用孩子熟悉的笑臉打招呼。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到橘黃圓鱗了嗎？接著看看藍色大眼和弧線笑嘴，還有用布藝做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。把嘴角往下移，牠還像在歡迎你嗎？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "0.mp3",
+  "prompt": "把嘴角往下移，牠還像在歡迎你嗎？",
+  "sourceLinks": [],
+  "room": 3,
+  "rank": 0,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排橘黃圓鱗、藍色大眼、弧線笑嘴"
+ },
+ {
+  "id": "02",
+  "zhName": "海洋繪本",
+  "enName": "Ocean Storybook",
+  "period": "當代",
+  "place": "本館設計練習",
+  "category": "現代創作主題",
+  "history": "繪本用連續的畫面說故事，轉一圈就像翻過一頁。",
+  "visualFeatures": [
+   "深藍波浪",
+   "大小氣泡",
+   "透明尾翼"
+  ],
+  "artists": [
+   "無單一創始者"
+  ],
+  "works": [
+   {
+    "title": "海洋繪本",
+    "artist": "無單一創始者",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館原創設計示意",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "深藍波浪、大小氣泡、透明尾翼",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-1",
+   "posterUrl": "1-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，海洋繪本。試著想像，你就是這條魚的設計師。繪本用連續的畫面說故事，轉一圈就像翻過一頁。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到深藍波浪了嗎？接著看看大小氣泡和透明尾翼，還有用再生塑膠做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。選一顆泡泡當主角，牠下一站會去哪裡？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "1.mp3",
+  "prompt": "選一顆泡泡當主角，牠下一站會去哪裡？",
+  "sourceLinks": [],
+  "room": 3,
+  "rank": 1,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排深藍波浪、大小氣泡、透明尾翼"
+ },
+ {
+  "id": "03",
+  "zhName": "卡通怪獸",
+  "enName": "Cartoon Monster",
+  "period": "當代",
+  "place": "本館設計練習",
+  "category": "現代創作主題",
+  "history": "漫畫家會放大一個特點，讓觀眾一眼就認得角色。",
+  "visualFeatures": [
+   "成雙大眼",
+   "紫綠對比",
+   "白色大嘴"
+  ],
+  "artists": [
+   "無單一創始者"
+  ],
+  "works": [
+   {
+    "title": "卡通怪獸",
+    "artist": "無單一創始者",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館原創設計示意",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "成雙大眼、紫綠對比、白色大嘴",
+   "tailMaterial": "不織布藝",
+   "modelUrl": "model.js#viewer-2",
+   "posterUrl": "2-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，卡通怪獸。試著想像，你就是這條魚的設計師。漫畫家會放大一個特點，讓觀眾一眼就認得角色。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到成雙大眼了嗎？接著看看紫綠對比和白色大嘴，還有用不織布藝做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。遮住其中一隻眼睛，牠看來更害羞還是更勇敢？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "2.mp3",
+  "prompt": "遮住其中一隻眼睛，牠看來更害羞還是更勇敢？",
+  "sourceLinks": [],
+  "room": 3,
+  "rank": 2,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排成雙大眼、紫綠對比、白色大嘴"
+ },
+ {
+  "id": "04",
+  "zhName": "童話糖果",
+  "enName": "Candy Dreams",
+  "period": "當代",
+  "place": "本館設計練習",
+  "category": "現代創作主題",
+  "history": "用糖果包裝常見的粉嫩顏色，試著把味覺變成看得見的圖案。",
+  "visualFeatures": [
+   "粉紅底色",
+   "同心圓糖果",
+   "明暗層次"
+  ],
+  "artists": [
+   "無單一創始者"
+  ],
+  "works": [
+   {
+    "title": "童話糖果",
+    "artist": "無單一創始者",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館原創設計示意",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "粉紅底色、同心圓糖果、明暗層次",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-3",
+   "posterUrl": "3-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，童話糖果。試著想像，你就是這條魚的設計師。用糖果包裝常見的粉嫩顏色，試著把味覺變成看得見的圖案。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到粉紅底色了嗎？接著看看同心圓糖果和明暗層次，還有用再生塑膠做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。想讓糖果變酸，你想換掉哪個顏色？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "3.mp3",
+  "prompt": "想讓糖果變酸，你想換掉哪個顏色？",
+  "sourceLinks": [],
+  "room": 3,
+  "rank": 3,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排粉紅底色、同心圓糖果、明暗層次"
+ },
+ {
+  "id": "05",
+  "zhName": "彩虹拼貼",
+  "enName": "Rainbow Collage",
+  "period": "當代",
+  "place": "本館設計練習",
+  "category": "現代創作主題",
+  "history": "把像紙片的形狀疊在一起，先畫和後畫會改變遠近的感覺。",
+  "visualFeatures": [
+   "彩色弧片",
+   "交疊邊界",
+   "金色尾紋"
+  ],
+  "artists": [
+   "無單一創始者"
+  ],
+  "works": [
+   {
+    "title": "彩虹拼貼",
+    "artist": "無單一創始者",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館原創設計示意",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "彩色弧片、交疊邊界、金色尾紋",
+   "tailMaterial": "鏤空竹雕",
+   "modelUrl": "model.js#viewer-4",
+   "posterUrl": "4-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，彩虹拼貼。試著想像，你就是這條魚的設計師。把像紙片的形狀疊在一起，先畫和後畫會改變遠近的感覺。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到彩色弧片了嗎？接著看看交疊邊界和金色尾紋，還有用鏤空竹雕做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。哪片最像貼在上面，你看見了哪一道邊？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "4.mp3",
+  "prompt": "哪片最像貼在上面，你看見了哪一道邊？",
+  "sourceLinks": [],
+  "room": 3,
+  "rank": 4,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排彩色弧片、交疊邊界、金色尾紋"
+ },
+ {
+  "id": "06",
+  "zhName": "療癒極簡",
+  "enName": "Quiet Design",
+  "period": "當代",
+  "place": "本館設計練習",
+  "category": "現代創作主題",
+  "history": "試著減少裝飾，讓眼睛有休息的空間。這是今天的生活設計練習。",
+  "visualFeatures": [
+   "自然綠",
+   "少量曲線",
+   "大面留白"
+  ],
+  "artists": [
+   "無單一創始者"
+  ],
+  "works": [
+   {
+    "title": "療癒極簡",
+    "artist": "無單一創始者",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館原創設計示意",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "自然綠、少量曲線、大面留白",
+   "tailMaterial": "原竹雕刻",
+   "modelUrl": "model.js#viewer-5",
+   "posterUrl": "5-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，療癒極簡。試著想像，你就是這條魚的設計師。試著減少裝飾，讓眼睛有休息的空間。這是今天的生活設計練習。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到自然綠了嗎？接著看看少量曲線和大面留白，還有用原竹雕刻做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。如果只能再加一筆，你會把它畫在哪裡？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "5.mp3",
+  "prompt": "如果只能再加一筆，你會把它畫在哪裡？",
+  "sourceLinks": [],
+  "room": 3,
+  "rank": 5,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排自然綠、少量曲線、大面留白"
+ },
+ {
+  "id": "07",
+  "zhName": "立體派",
+  "enName": "Cubism",
+  "period": "1907年前後",
+  "place": "巴黎",
+  "category": "歷史藝術流派",
+  "history": "以前許多畫家像從一扇窗看世界。這群畫家想把從不同方向看到的部分拆開，再放進同一幅畫。",
+  "visualFeatures": [
+   "三角切面",
+   "深色輪廓",
+   "重組色塊"
+  ],
+  "artists": [
+   "畢卡索",
+   "布拉克",
+   "胡安・葛利斯"
+  ],
+  "works": [
+   {
+    "title": "亞維農少女（先聲）",
+    "artist": "畢卡索",
+    "year": "1907",
+    "sourceUrl": "https://www.moma.org/calendar/galleries/5135",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "三角切面、深色輪廓、重組色塊",
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-6",
+   "posterUrl": "6-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，立體派。在巴黎，我們來認識畢卡索。以前許多畫家像從一扇窗看世界。這群畫家想把從不同方向看到的部分拆開，再放進同一幅畫。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到三角切面了嗎？接著看看深色輪廓和重組色塊，還有用竹雕做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。哪兩個色塊讓你覺得同時看見魚背和側身？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "6.mp3",
+  "prompt": "哪兩個色塊讓你覺得同時看見魚背和側身？",
+  "sourceLinks": [
+   "https://www.moma.org/calendar/galleries/5135"
+  ],
+  "room": 0,
+  "rank": 21,
+  "era": "20世紀",
+  "method": "把魚頭的正面與側面拆成三角形，再放回同一側"
+ },
+ {
+  "id": "08",
+  "zhName": "野獸派",
+  "enName": "Fauvism",
+  "period": "1905年前後",
+  "place": "法國",
+  "category": "歷史藝術流派",
+  "history": "在秋季沙龍裡，大膽的顏色讓觀眾吃了一驚。畫家讓顏色說出感受，就算跟眼前景物不同也沒關係。",
+  "visualFeatures": [
+   "桃紅與亮藍",
+   "寬筆觸",
+   "橘色衝撞"
+  ],
+  "artists": [
+   "馬諦斯",
+   "德朗"
+  ],
+  "works": [
+   {
+    "title": "科利烏爾的開窗",
+    "artist": "馬諦斯",
+    "year": "1905",
+    "sourceUrl": "https://www.nga.gov/artworks/106384-open-window-collioure",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "桃紅與亮藍、寬筆觸、橘色衝撞",
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-7",
+   "posterUrl": "7-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，野獸派。在法國，我們來認識馬諦斯。在秋季沙龍裡，大膽的顏色讓觀眾吃了一驚。畫家讓顏色說出感受，就算跟眼前景物不同也沒關係。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到桃紅與亮藍了嗎？接著看看寬筆觸和橘色衝撞，還有用布藝做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。如果把亮藍換成灰色，牠還有這麼大的力氣嗎？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "7.mp3",
+  "prompt": "如果把亮藍換成灰色，牠還有這麼大的力氣嗎？",
+  "sourceLinks": [
+   "https://www.nga.gov/artworks/106384-open-window-collioure"
+  ],
+  "room": 0,
+  "rank": 19,
+  "era": "20世紀",
+  "method": "用兩種對比強烈的顏色畫同一片水，試試哪一種更有力"
+ },
+ {
+  "id": "09",
+  "zhName": "印象派",
+  "enName": "Impressionism",
+  "period": "1870年代",
+  "place": "法國",
+  "category": "歷史藝術流派",
+  "history": "一群畫家在一八七四年自己辦展覽。他們關心日常風景，也想留下陽光在短時間裡的變化。",
+  "visualFeatures": [
+   "短筆觸",
+   "粉橘光點",
+   "朦朧藍影"
+  ],
+  "artists": [
+   "莫內",
+   "雷諾瓦",
+   "莫里索"
+  ],
+  "works": [
+   {
+    "title": "乾草堆（雪與陽光的效果）",
+    "artist": "莫內",
+    "year": "1891",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437122",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "短筆觸、粉橘光點、朦朧藍影",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-8",
+   "posterUrl": "8-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，印象派。在法國，我們來認識莫內。一群畫家在一八七四年自己辦展覽。他們關心日常風景，也想留下陽光在短時間裡的變化。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到短筆觸了嗎？接著看看粉橘光點和朦朧藍影，還有用再生塑膠做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。哪一小筆像水上的陽光，你猜現在是清晨還是傍晚？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "8.mp3",
+  "prompt": "哪一小筆像水上的陽光，你猜現在是清晨還是傍晚？",
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/437122"
+  ],
+  "room": 0,
+  "rank": 14,
+  "era": "19世紀",
+  "method": "選一個時刻，用短筆觸並排亮面與陰影"
+ },
+ {
+  "id": "10",
+  "zhName": "普普藝術",
+  "enName": "Pop Art",
+  "period": "1950至60年代",
+  "place": "英國與美國",
+  "category": "歷史藝術流派",
+  "history": "商店和廣告充滿生活，藝術家也把商品和漫畫帶進展場，請觀眾重新想想什麼能成為藝術。",
+  "visualFeatures": [
+   "印刷網點",
+   "爆炸星形",
+   "紅黃對比"
+  ],
+  "artists": [
+   "安迪・沃荷",
+   "李奇登斯坦"
+  ],
+  "works": [
+   {
+    "title": "金寶湯罐頭",
+    "artist": "安迪・沃荷",
+    "year": "1962",
+    "sourceUrl": "https://www.moma.org/frog/collection/works/79809",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "印刷網點、爆炸星形、紅黃對比",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-9",
+   "posterUrl": "9-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，普普藝術。在英國與美國，我們來認識安迪・沃荷。商店和廣告充滿生活，藝術家也把商品和漫畫帶進展場，請觀眾重新想想什麼能成為藝術。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到印刷網點了嗎？接著看看爆炸星形和紅黃對比，還有用再生塑膠做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。哪個符號最像廣告，你會替它配什麼聲音？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "9.mp3",
+  "prompt": "哪個符號最像廣告，你會替它配什麼聲音？",
+  "sourceLinks": [
+   "https://www.moma.org/frog/collection/works/79809"
+  ],
+  "room": 0,
+  "rank": 28,
+  "era": "20世紀",
+  "method": "重複一個日用品符號，配上網點和醒目的輪廓"
+ },
+ {
+  "id": "11",
+  "zhName": "新印象派與點描",
+  "enName": "Pointillism",
+  "period": "1880年代",
+  "place": "法國",
+  "category": "歷史藝術技法",
+  "history": "新印象派畫家研究眼睛怎麼看顏色。點描是其中一種技法，把不同顏色的小點排在一起，退遠看就像混出新色。",
+  "visualFeatures": [
+   "密集小點",
+   "冷暖並置",
+   "遠看混色"
+  ],
+  "artists": [
+   "秀拉",
+   "席涅克"
+  ],
+  "works": [
+   {
+    "title": "大碗島的星期日下午（習作）",
+    "artist": "秀拉",
+    "year": "1884",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437658",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "密集小點、冷暖並置、遠看混色",
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-10",
+   "posterUrl": "10-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，點描技法。在法國，我們來認識秀拉。新印象派畫家研究眼睛怎麼看顏色。點描是其中一種技法，把不同顏色的小點排在一起，退遠看就像混出新色。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到密集小點了嗎？接著看看冷暖並置和遠看混色，還有用布藝做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。靠近再退遠，哪一區的顏色改變最多？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "10.mp3",
+  "prompt": "靠近再退遠，哪一區的顏色改變最多？",
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/437658"
+  ],
+  "room": 0,
+  "rank": 15,
+  "era": "19世紀",
+  "method": "把兩種小色點交錯排在一起，退遠看混色"
+ },
+ {
+  "id": "12",
+  "zhName": "超現實主義",
+  "enName": "Surrealism",
+  "period": "1924年宣言",
+  "place": "巴黎",
+  "category": "歷史藝術流派",
+  "history": "一九二四年的宣言鼓勵人們探索夢和藏在心裡的念頭。把熟悉的東西放錯地方，也能打開想像力。",
+  "visualFeatures": [
+   "漂浮雲朵",
+   "奇異細線",
+   "意外組合"
+  ],
+  "artists": [
+   "達利",
+   "馬格利特",
+   "米羅"
+  ],
+  "works": [
+   {
+    "title": "記憶的堅持",
+    "artist": "達利",
+    "year": "1931",
+    "sourceUrl": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/salvador-dali-the-persistence-of-memory-1931/",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "漂浮雲朵、奇異細線、意外組合",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-11",
+   "posterUrl": "11-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，超現實主義。在巴黎，我們來認識達利。一九二四年的宣言鼓勵人們探索夢和藏在心裡的念頭。把熟悉的東西放錯地方，也能打開想像力。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到漂浮雲朵了嗎？接著看看奇異細線和意外組合，還有用再生塑膠做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。如果魚把天空帶進海裡，雲會變成什麼？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "11.mp3",
+  "prompt": "如果魚把天空帶進海裡，雲會變成什麼？",
+  "sourceLinks": [
+   "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/salvador-dali-the-persistence-of-memory-1931/"
+  ],
+  "room": 0,
+  "rank": 26,
+  "era": "20世紀",
+  "method": "讓一朵雲在水裡下雨，替它想一個原因"
+ },
+ {
+  "id": "13",
+  "zhName": "抽象表現主義",
+  "enName": "Abstract Expressionism",
+  "period": "1940至50年代",
+  "place": "美國",
+  "category": "歷史藝術流派",
+  "history": "戰後紐約的藝術家嘗試用整個身體作畫，有人留下揮灑痕跡，也有人用大面積色彩讓觀眾感受情緒。",
+  "visualFeatures": [
+   "交錯線條",
+   "粗細變化",
+   "深色底"
+  ],
+  "artists": [
+   "波洛克",
+   "羅斯科",
+   "李・克拉斯納"
+  ],
+  "works": [
+   {
+    "title": "一號：第31號，1950",
+    "artist": "波洛克",
+    "year": "1950",
+    "sourceUrl": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/jackson-pollock-one-number-31-1950-1950/",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "交錯線條、粗細變化、深色底",
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-12",
+   "posterUrl": "12-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，抽象表現主義。在美國，我們來認識波洛克。戰後紐約的藝術家嘗試用整個身體作畫，有人留下揮灑痕跡，也有人用大面積色彩讓觀眾感受情緒。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到交錯線條了嗎？接著看看粗細變化和深色底，還有用布藝做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。哪條線看起來畫得最快，手臂可能怎麼移動？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "12.mp3",
+  "prompt": "哪條線看起來畫得最快，手臂可能怎麼移動？",
+  "sourceLinks": [
+   "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/jackson-pollock-one-number-31-1950-1950/"
+  ],
+  "room": 0,
+  "rank": 27,
+  "era": "20世紀",
+  "method": "先在紙上用手臂畫出不同速度的長線，再挑一組移到瓶上"
+ },
+ {
+  "id": "14",
+  "zhName": "新藝術",
+  "enName": "Art Nouveau",
+  "period": "約1890至1910年",
+  "place": "歐美",
+  "category": "歷史藝術流派",
+  "history": "工業製品越來越多，設計者從花草尋找新的裝飾線條，把藝術帶進窗戶、家具和海報。",
+  "visualFeatures": [
+   "金色長線",
+   "葉片",
+   "連續曲線"
+  ],
+  "artists": [
+   "慕夏",
+   "蒂芙尼",
+   "加萊"
+  ],
+  "works": [
+   {
+    "title": "紫藤花架下的女子窗稿（可能出自蒂芙尼）",
+    "artist": "可能為蒂芙尼",
+    "year": "1910–1911",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/17122",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "金色長線、葉片、連續曲線",
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-13",
+   "posterUrl": "13-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，新藝術。在歐美，我們來認識慕夏。工業製品越來越多，設計者從花草尋找新的裝飾線條，把藝術帶進窗戶、家具和海報。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到金色長線了嗎？接著看看葉片和連續曲線，還有用竹雕做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。用指尖沿著金線走，哪裡像新芽彎了腰？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "13.mp3",
+  "prompt": "用指尖沿著金線走，哪裡像新芽彎了腰？",
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/17122"
+  ],
+  "room": 0,
+  "rank": 18,
+  "era": "19世紀",
+  "method": "從一片真葉子找出彎曲的主脈，沿著它延伸裝飾線"
+ },
+ {
+  "id": "15",
+  "zhName": "包浩斯",
+  "enName": "Bauhaus",
+  "period": "1919至1933年",
+  "place": "德國",
+  "category": "設計教育",
+  "history": "這所學校讓學生走進工坊，親手試材料。設計茶具時，要想形狀好不好看，也要想手指怎麼拿。",
+  "visualFeatures": [
+   "基本形狀",
+   "原色",
+   "規律排列"
+  ],
+  "artists": [
+   "葛羅培斯",
+   "克利",
+   "克里斯蒂安・戴爾"
+  ],
+  "works": [
+   {
+    "title": "泡茶器",
+    "artist": "克里斯蒂安・戴爾",
+    "year": "約1924",
+    "sourceUrl": "https://www.moma.org/collection/works/1553",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "基本形狀、原色、規律排列",
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-14",
+   "posterUrl": "14-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，包浩斯。在德國，我們來認識葛羅培斯。這所學校讓學生走進工坊，親手試材料。設計茶具時，要想形狀好不好看，也要想手指怎麼拿。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到基本形狀了嗎？接著看看原色和規律排列，還有用竹雕做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。把尾巴當把手，你會怎麼改它的形狀？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "14.mp3",
+  "prompt": "把尾巴當把手，你會怎麼改它的形狀？",
+  "sourceLinks": [
+   "https://www.moma.org/collection/works/1553"
+  ],
+  "room": 0,
+  "rank": 25,
+  "era": "20世紀",
+  "method": "用圓形和方形設計一個好拿的瓶座，說出它的功能"
+ },
+ {
+  "id": "16",
+  "zhName": "台灣花布",
+  "enName": "Floral cloth",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "包覆",
+  "history": "印花把花朵一組組排到布面上。日常布料也能用在供桌前，讓空間有節慶的感覺。把舊花布的大花和小花錯開，讓花瓣跨過布邊再接起來。",
+  "visualFeatures": [
+   "拆掉舊別針",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "彩色印花布桌裙",
+    "artist": "未署名",
+    "year": "未詳",
+    "sourceUrl": "https://collections.culture.tw/Object?RNO=MjAxOS4wMDQuMDAxMg%3D%3D&SYSUID=11",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-15",
+   "posterUrl": "15-0.webp",
+   "status": "AI 設計示意",
+   "paint": "印花把花朵一組組排到布面上。日常布料也能用在供桌前，讓空間有節慶的感覺。把舊花布的大花和小花錯開，讓花瓣跨過布邊再接起來。"
+  },
+  "narrationText": "歡迎來到鯉藝時光館，這一站是台灣花布。先看這件材料實驗。印花把花朵一組組排到布面上。日常布料也能用在供桌前，讓空間有節慶的感覺。把舊花布的大花和小花錯開，讓花瓣跨過布邊再接起來。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，拆掉舊別針，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？",
+  "audioUrl": "15.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "sourceLinks": [
+   "https://collections.culture.tw/Object?RNO=MjAxOS4wMDQuMDAxMg%3D%3D&SYSUID=11"
+  ],
+  "method": "拆掉舊別針，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "material": 7,
+  "room": 2,
+  "rank": 7,
+  "era": "單材質"
+ },
+ {
+  "id": "17",
+  "zhName": "青花瓷",
+  "enName": "Blue and White Porcelain",
+  "period": "元明以來",
+  "place": "中國與海外貿易地區",
+  "category": "文化工藝",
+  "history": "工匠用含鈷的顏料在瓷胎上畫畫，罩上透明釉再燒成，貿易讓青花傳到遠方。玻璃魚只借用它的配色。",
+  "visualFeatures": [
+   "鈷藍細線",
+   "花卉",
+   "白地"
+  ],
+  "artists": [
+   "窯工",
+   "繪瓷職人"
+  ],
+  "works": [
+   {
+    "title": "青花花卉紋碗",
+    "artist": "窯場工匠",
+    "year": "見故宮編目",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/24109?dep=U",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "鈷藍細線、花卉、白地",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-16",
+   "posterUrl": "16-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，青花瓷。想一想，這些材料在生活中還能怎麼用？工匠用含鈷的顏料在瓷胎上畫畫，罩上透明釉再燒成，貿易讓青花傳到遠方。玻璃魚只借用它的配色。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到鈷藍細線了嗎？接著看看花卉和白地，還有用再生塑膠做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。白色的地方像水還是空氣，為什麼？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "16.mp3",
+  "prompt": "白色的地方像水還是空氣，為什麼？",
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail/24109?dep=U"
+  ],
+  "room": 3,
+  "rank": 6,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排鈷藍細線、花卉、白地"
+ },
+ {
+  "id": "18",
+  "zhName": "水墨留白練習",
+  "enName": "Ink Painting",
+  "period": "明代等多個時期",
+  "place": "東亞",
+  "category": "文化工藝",
+  "history": "在紙或絹上，用水調整墨色深淺，山水畫家也會把空白留給霧和遠方，讓觀眾在心裡補出景物。",
+  "visualFeatures": [
+   "灰黑層次",
+   "細線",
+   "留白"
+  ],
+  "artists": [
+   "沈周",
+   "山水畫家群體"
+  ],
+  "works": [
+   {
+    "title": "亭柳山水（傳沈周）",
+    "artist": "傳沈周",
+    "year": "明或清",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/53601",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "灰黑層次、細線、留白",
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-17",
+   "posterUrl": "17-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館。今天我們一起看，水墨風。想一想，這些材料在生活中還能怎麼用？在紙或絹上，用水調整墨色深淺，山水畫家也會把空白留給霧和遠方，讓觀眾在心裡補出景物。先看瓶口，再讓眼睛慢慢往魚尾移動。你找到灰黑層次了嗎？接著看看細線和留白，還有用布藝做的尾巴。現在，轉到背面，看看同一個圖案遇到圓弧，有沒有變寬或變窄。你會把小船放在哪一處空白，讓它看來很遠？先別急著回答。請指著一個細節，告訴身邊的同學，我看到什麼，所以有什麼感覺。最後，如果換你來畫，你想留下哪一部分，又想改變哪一部分呢？",
+  "audioUrl": "17.mp3",
+  "prompt": "你會把小船放在哪一處空白，讓它看來很遠？",
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/53601"
+  ],
+  "room": 3,
+  "rank": 7,
+  "era": "自由練習",
+  "method": "試著選一種新顏色，重新安排灰黑層次、細線、留白"
+ },
+ {
+  "id": "19",
+  "zhName": "竹編",
+  "enName": "Bamboo weave",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "編織",
+  "history": "竹山職人把竹子剖成薄篾，交錯編成用品。竹編靠穿插，竹雕靠刀具去掉材料，兩者做法不同。以回收竹墊的柔韌竹篾交替挑壓，寬條經緯形成棋格。",
+  "visualFeatures": [
+   "成人磨平竹刺",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "桂竹編織護照套",
+    "artist": "拾竹創意",
+    "year": "未詳",
+    "sourceUrl": "https://twc.ntcri.gov.tw/WorksInfo.aspx?n=47&workssn=2193",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-18",
+   "posterUrl": "18-0.webp",
+   "status": "AI 設計示意",
+   "paint": "竹山職人把竹子剖成薄篾，交錯編成用品。竹編靠穿插，竹雕靠刀具去掉材料，兩者做法不同。以回收竹墊的柔韌竹篾交替挑壓，寬條經緯形成棋格。"
+  },
+  "narrationText": "歡迎來到鯉藝時光館，這一站是竹編。先看這件材料實驗。竹山職人把竹子剖成薄篾，交錯編成用品。竹編靠穿插，竹雕靠刀具去掉材料，兩者做法不同。以回收竹墊的柔韌竹篾交替挑壓，寬條經緯形成棋格。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人磨平竹刺，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？",
+  "audioUrl": "18.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "sourceLinks": [
+   "https://twc.ntcri.gov.tw/WorksInfo.aspx?n=47&workssn=2193"
+  ],
+  "method": "成人磨平竹刺，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "material": 0,
+  "room": 2,
+  "rank": 0,
+  "era": "單材質"
+ },
+ {
+  "id": "20",
+  "zhName": "古羅馬馬賽克",
+  "enName": "Roman mosaic",
+  "period": "約西元130至150年",
+  "place": "羅馬帝國",
+  "category": "地坪拼嵌",
+  "history": "古代工匠把小塊材料拼成地面圖案。彩色玻璃窗則能讓光穿過玻璃。這條魚借用兩種效果，做法各有不同。",
+  "visualFeatures": [
+   "深色分隔線",
+   "彩色碎片",
+   "透光尾巴"
+  ],
+  "artists": [
+   "羅馬拼嵌工匠",
+   "蒂芙尼"
+  ],
+  "works": [
+   {
+    "title": "埃及風場景馬賽克地坪",
+    "artist": "羅馬拼嵌工匠",
+    "year": "約西元130至150年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/254535",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "fish": {
+   "paint": "深色分隔線、彩色碎片、透光尾巴",
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-19",
+   "posterUrl": "19-0.webp",
+   "status": "AI 設計示意"
+  },
+  "narrationText": "歡迎來到鯉藝時光館，這一站是古羅馬馬賽克。這次我們來到約西元130至150年的羅馬帝國。可以對照羅馬拼嵌工匠的作品，埃及風場景馬賽克地坪。古代工匠把小塊材料拼成地面圖案。彩色玻璃窗則能讓光穿過玻璃。這條魚借用兩種效果，做法各有不同。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，試著選一種新顏色，重新安排深色分隔線、彩色碎片、透光尾巴。如果把「試著選一種新顏色」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？",
+  "audioUrl": "19.mp3",
+  "prompt": "如果把「試著選一種新顏色」這一步拿掉，你覺得畫面會有什麼改變？",
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/254535",
+   "https://www.metmuseum.org/art/collection/search/17057"
+  ],
+  "room": 0,
+  "rank": 1,
+  "era": "古代",
+  "method": "先在紙上排出小色片，留下固定寬度的縫，再把節奏畫到魚身"
+ },
+ {
+  "zhName": "古希臘陶器黑繪與紅繪",
+  "enName": "Greek vase painting",
+  "period": "前7至前4世紀",
+  "place": "雅典",
+  "category": "陶繪技法",
+  "history": "陶器用來盛物也傳故事。黑繪留下深色人形，紅繪反過來保留陶土色。",
+  "artists": [
+   "古希臘陶工"
+  ],
+  "works": [
+   {
+    "title": "雙耳罐頸部殘片",
+    "artist": "古希臘陶工",
+    "year": "西元前6世紀末",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/745442",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/745442"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-20",
+   "posterUrl": "20-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把陶紅剪影和黑色底互換，沿瓶肩排回紋"
+  },
+  "method": "把陶紅剪影和黑色底互換，沿瓶肩排回紋",
+  "visualFeatures": [
+   "把陶紅剪影和黑色底互換",
+   "沿瓶肩排回紋"
+  ],
+  "id": "21",
+  "room": 0,
+  "rank": 0,
+  "era": "古代",
+  "audioUrl": "20.mp3",
+  "prompt": "如果把「把陶紅剪影和黑色底互換」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是古希臘陶器黑繪與紅繪。這次我們來到前7至前4世紀的雅典。可以對照古希臘陶工的作品，雙耳罐頸部殘片。陶器用來盛物也傳故事。黑繪留下深色人形，紅繪反過來保留陶土色。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，把陶紅剪影和黑色底互換，沿瓶肩排回紋。如果把「把陶紅剪影和黑色底互換」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "拜占庭",
+  "enName": "Byzantine art",
+  "period": "4至15世紀",
+  "place": "東地中海",
+  "category": "歷史傳統",
+  "history": "敬禮用的聖像以光澤引導目光，琺瑯能將小片色彩留在金屬間。",
+  "artists": [
+   "拜占庭金工匠"
+  ],
+  "works": [
+   {
+    "title": "聖像框上的基督圓飾",
+    "artist": "拜占庭金工匠",
+    "year": "約1100年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/464551",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/464551"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-21",
+   "posterUrl": "21-0.webp",
+   "status": "AI 設計示意",
+   "paint": "在金色網格裡排出同心圓光環"
+  },
+  "method": "在金色網格裡排出同心圓光環",
+  "visualFeatures": [
+   "在金色網格裡排出同心圓光環"
+  ],
+  "id": "22",
+  "room": 0,
+  "rank": 2,
+  "era": "中古",
+  "audioUrl": "21.mp3",
+  "prompt": "如果把「在金色網格裡排出同心圓光環」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是拜占庭。這次我們來到4至15世紀的東地中海。可以對照拜占庭金工匠的作品，聖像框上的基督圓飾。敬禮用的聖像以光澤引導目光，琺瑯能將小片色彩留在金屬間。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，在金色網格裡排出同心圓光環。如果把「在金色網格裡排出同心圓光環」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "羅馬式藝術",
+  "enName": "Romanesque",
+  "period": "11至12世紀",
+  "place": "歐洲",
+  "category": "建築雕刻",
+  "history": "修院迴廊讓人邊走邊看，柱頭的動植物要順著石塊轉角延展。",
+  "artists": [
+   "加泰隆尼亞石匠"
+  ],
+  "works": [
+   {
+    "title": "迴廊柱頭",
+    "artist": "加泰隆尼亞石匠",
+    "year": "12世紀中葉",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/470782",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/470782"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-22",
+   "posterUrl": "22-0.webp",
+   "status": "AI 設計示意",
+   "paint": "重複半圓拱，用葉紋填兩拱間的空位"
+  },
+  "method": "重複半圓拱，用葉紋填兩拱間的空位",
+  "visualFeatures": [
+   "重複半圓拱",
+   "用葉紋填兩拱間的空位"
+  ],
+  "id": "23",
+  "room": 0,
+  "rank": 3,
+  "era": "中古",
+  "audioUrl": "22.mp3",
+  "prompt": "如果把「重複半圓拱」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是羅馬式藝術。這次我們來到11至12世紀的歐洲。可以對照加泰隆尼亞石匠的作品，迴廊柱頭。修院迴廊讓人邊走邊看，柱頭的動植物要順著石塊轉角延展。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，重複半圓拱，用葉紋填兩拱間的空位。如果把「重複半圓拱」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "哥德式",
+  "enName": "Gothic",
+  "period": "12至15世紀",
+  "place": "歐洲",
+  "category": "建築彩窗",
+  "history": "教堂的大窗讓光線帶著顏色照進室內，深色框線也能把故事分段。",
+  "artists": [
+   "奧地利彩窗工匠"
+  ],
+  "works": [
+   {
+    "title": "基督受洗",
+    "artist": "奧地利彩窗工匠",
+    "year": "約1390年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/472157",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/472157"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-23",
+   "posterUrl": "23-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用尖拱圈住寶石色窗格，再加圓花窗"
+  },
+  "method": "用尖拱圈住寶石色窗格，再加圓花窗",
+  "visualFeatures": [
+   "用尖拱圈住寶石色窗格",
+   "再加圓花窗"
+  ],
+  "id": "24",
+  "room": 0,
+  "rank": 4,
+  "era": "中古",
+  "audioUrl": "23.mp3",
+  "prompt": "如果把「用尖拱圈住寶石色窗格」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是哥德式。這次我們來到12至15世紀的歐洲。可以對照奧地利彩窗工匠的作品，基督受洗。教堂的大窗讓光線帶著顏色照進室內，深色框線也能把故事分段。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用尖拱圈住寶石色窗格，再加圓花窗。如果把「用尖拱圈住寶石色窗格」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "早期文藝復興",
+  "enName": "Early Renaissance",
+  "period": "15世紀",
+  "place": "義大利",
+  "category": "歷史時期",
+  "history": "畫家研究近大遠小的規律，連散落的長矛也能提示空間深度。",
+  "artists": [
+   "烏切洛"
+  ],
+  "works": [
+   {
+    "title": "聖羅馬諾之戰",
+    "artist": "烏切洛",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.nationalgallery.org.uk/paintings/paolo-uccello-the-battle-of-san-romano",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.nationalgallery.org.uk/paintings/paolo-uccello-the-battle-of-san-romano"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-24",
+   "posterUrl": "24-0.webp",
+   "status": "AI 設計示意",
+   "paint": "先定一個遠方交點，讓地磚線向它集中"
+  },
+  "method": "先定一個遠方交點，讓地磚線向它集中",
+  "visualFeatures": [
+   "先定一個遠方交點",
+   "讓地磚線向它集中"
+  ],
+  "id": "25",
+  "room": 0,
+  "rank": 5,
+  "era": "文藝復興",
+  "audioUrl": "24.mp3",
+  "prompt": "如果把「先定一個遠方交點」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是早期文藝復興。這次我們來到15世紀的義大利。可以對照烏切洛的作品，聖羅馬諾之戰。畫家研究近大遠小的規律，連散落的長矛也能提示空間深度。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，先定一個遠方交點，讓地磚線向它集中。如果把「先定一個遠方交點」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "盛期文藝復興",
+  "enName": "High Renaissance",
+  "period": "約1490至1520年",
+  "place": "義大利",
+  "category": "歷史時期",
+  "history": "畫家觀察光線如何繞過人的臉，柔和的邊界讓平面有了體積。",
+  "artists": [
+   "達文西"
+  ],
+  "works": [
+   {
+    "title": "蒙娜麗莎",
+    "artist": "達文西",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.louvre.fr/decouvrir/les-parcours-de-visite/sur-les-pas-de-beyonce-et-de-jay-z/la-joconde-0",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.louvre.fr/decouvrir/les-parcours-de-visite/sur-les-pas-de-beyonce-et-de-jay-z/la-joconde-0"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-25",
+   "posterUrl": "25-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把遠山逐層調淡，用漸層做出球體亮面"
+  },
+  "method": "把遠山逐層調淡，用漸層做出球體亮面",
+  "visualFeatures": [
+   "把遠山逐層調淡",
+   "用漸層做出球體亮面"
+  ],
+  "id": "26",
+  "room": 0,
+  "rank": 6,
+  "era": "文藝復興",
+  "audioUrl": "25.mp3",
+  "prompt": "如果把「把遠山逐層調淡」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是盛期文藝復興。這次我們來到約1490至1520年的義大利。可以對照達文西的作品，蒙娜麗莎。畫家觀察光線如何繞過人的臉，柔和的邊界讓平面有了體積。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，把遠山逐層調淡，用漸層做出球體亮面。如果把「把遠山逐層調淡」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "北方文藝復興",
+  "enName": "Northern Renaissance",
+  "period": "15至16世紀",
+  "place": "尼德蘭等地",
+  "category": "地域傳統",
+  "history": "富裕家庭委託肖像，油彩薄層讓鏡面、木頭和布料各有光澤。",
+  "artists": [
+   "揚・范艾克"
+  ],
+  "works": [
+   {
+    "title": "阿諾菲尼夫婦像",
+    "artist": "揚・范艾克",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.nationalgallery.org.uk/painting-items/jan-van-eyck-the-arnolfini-portrait"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-26",
+   "posterUrl": "26-0.webp",
+   "status": "AI 設計示意",
+   "paint": "在窗格旁畫一面凸鏡，把窗光縮到鏡心"
+  },
+  "method": "在窗格旁畫一面凸鏡，把窗光縮到鏡心",
+  "visualFeatures": [
+   "在窗格旁畫一面凸鏡",
+   "把窗光縮到鏡心"
+  ],
+  "id": "27",
+  "room": 0,
+  "rank": 7,
+  "era": "文藝復興",
+  "audioUrl": "26.mp3",
+  "prompt": "如果把「在窗格旁畫一面凸鏡」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是北方文藝復興。這次我們來到15至16世紀的尼德蘭等地。可以對照揚・范艾克的作品，阿諾菲尼夫婦像。富裕家庭委託肖像，油彩薄層讓鏡面、木頭和布料各有光澤。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，在窗格旁畫一面凸鏡，把窗光縮到鏡心。如果把「在窗格旁畫一面凸鏡」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "矯飾主義",
+  "enName": "Mannerism",
+  "period": "16世紀",
+  "place": "義大利",
+  "category": "風格",
+  "history": "熟悉古典比例後，畫家故意拉長形體，讓姿勢既優雅又不尋常。",
+  "artists": [
+   "帕米賈尼諾"
+  ],
+  "works": [
+   {
+    "title": "長頸聖母",
+    "artist": "帕米賈尼諾",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-27",
+   "posterUrl": "27-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把水滴拉長，讓輪廓像絲帶扭轉"
+  },
+  "method": "把水滴拉長，讓輪廓像絲帶扭轉",
+  "visualFeatures": [
+   "把水滴拉長",
+   "讓輪廓像絲帶扭轉"
+  ],
+  "id": "28",
+  "room": 0,
+  "rank": 8,
+  "era": "文藝復興",
+  "audioUrl": "27.mp3",
+  "prompt": "如果把「把水滴拉長」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是矯飾主義。這次我們來到16世紀的義大利。可以對照帕米賈尼諾的作品，長頸聖母。熟悉古典比例後，畫家故意拉長形體，讓姿勢既優雅又不尋常。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，把水滴拉長，讓輪廓像絲帶扭轉。如果把「把水滴拉長」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "巴洛克",
+  "enName": "Baroque",
+  "period": "17世紀",
+  "place": "歐洲",
+  "category": "風格",
+  "history": "城市民兵的團體畫也能像舞台，亮光讓我們先看見正在行動的人。",
+  "artists": [
+   "林布蘭"
+  ],
+  "works": [
+   {
+    "title": "夜巡",
+    "artist": "林布蘭",
+    "year": "1642年",
+    "sourceUrl": "https://www.rijksmuseum.nl/en/story/night-watch-video-tour",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.rijksmuseum.nl/en/story/night-watch-video-tour"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-28",
+   "posterUrl": "28-0.webp",
+   "status": "AI 設計示意",
+   "paint": "鋪深褐底，從斜上方打入一道金光"
+  },
+  "method": "鋪深褐底，從斜上方打入一道金光",
+  "visualFeatures": [
+   "鋪深褐底",
+   "從斜上方打入一道金光"
+  ],
+  "id": "29",
+  "room": 0,
+  "rank": 9,
+  "era": "近世",
+  "audioUrl": "28.mp3",
+  "prompt": "如果把「鋪深褐底」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是巴洛克。這次我們來到17世紀的歐洲。可以對照林布蘭的作品，夜巡。城市民兵的團體畫也能像舞台，亮光讓我們先看見正在行動的人。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，鋪深褐底，從斜上方打入一道金光。如果把「鋪深褐底」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "洛可可",
+  "enName": "Rococo",
+  "period": "18世紀",
+  "place": "法國",
+  "category": "風格",
+  "history": "私家庭園與室內裝飾流行輕快情景，衣裙與枝葉都在帶動視線。",
+  "artists": [
+   "弗拉戈納爾"
+  ],
+  "works": [
+   {
+    "title": "鞦韆",
+    "artist": "弗拉戈納爾",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.wallacecollection.org/explore/collection/search-the-collection/les-hazards-heureux-de-lescarpolette-swing/",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.wallacecollection.org/explore/collection/search-the-collection/les-hazards-heureux-de-lescarpolette-swing/"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-29",
+   "posterUrl": "29-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓鞦韆弧線穿過一簇簇粉色花瓣"
+  },
+  "method": "讓鞦韆弧線穿過一簇簇粉色花瓣",
+  "visualFeatures": [
+   "讓鞦韆弧線穿過一簇簇粉色花瓣"
+  ],
+  "id": "30",
+  "room": 0,
+  "rank": 10,
+  "era": "近世",
+  "audioUrl": "29.mp3",
+  "prompt": "如果把「讓鞦韆弧線穿過一簇簇粉色花瓣」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是洛可可。這次我們來到18世紀的法國。可以對照弗拉戈納爾的作品，鞦韆。私家庭園與室內裝飾流行輕快情景，衣裙與枝葉都在帶動視線。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓鞦韆弧線穿過一簇簇粉色花瓣。如果把「讓鞦韆弧線穿過一簇簇粉色花瓣」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "新古典主義",
+  "enName": "Neoclassicism",
+  "period": "18世紀末",
+  "place": "法國",
+  "category": "流派",
+  "history": "古羅馬故事讓畫家討論責任與選擇，整齊分區有如舞台布景。",
+  "artists": [
+   "大衛"
+  ],
+  "works": [
+   {
+    "title": "荷拉斯兄弟之誓",
+    "artist": "大衛",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.louvre.fr/en/explore/visitor-trails/beyonce-and-jay-z-s-louvre-highlights/the-oath-of-the-horatii",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.louvre.fr/en/explore/visitor-trails/beyonce-and-jay-z-s-louvre-highlights/the-oath-of-the-horatii"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-30",
+   "posterUrl": "30-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用三個石拱分組，將直線集中到宣誓處"
+  },
+  "method": "用三個石拱分組，將直線集中到宣誓處",
+  "visualFeatures": [
+   "用三個石拱分組",
+   "將直線集中到宣誓處"
+  ],
+  "id": "31",
+  "room": 0,
+  "rank": 11,
+  "era": "近世",
+  "audioUrl": "30.mp3",
+  "prompt": "如果把「用三個石拱分組」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是新古典主義。這次我們來到18世紀末的法國。可以對照大衛的作品，荷拉斯兄弟之誓。古羅馬故事讓畫家討論責任與選擇，整齊分區有如舞台布景。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用三個石拱分組，將直線集中到宣誓處。如果把「用三個石拱分組」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "浪漫主義",
+  "enName": "Romanticism",
+  "period": "19世紀上半",
+  "place": "法國",
+  "category": "流派",
+  "history": "街頭事件成了畫題，旗幟與斜線把群眾的情緒往上推。",
+  "artists": [
+   "德拉克洛瓦"
+  ],
+  "works": [
+   {
+    "title": "自由引導人民",
+    "artist": "德拉克洛瓦",
+    "year": "1830年",
+    "sourceUrl": "https://collections.louvre.fr/en/ark%3A/53355/cl010065872",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://collections.louvre.fr/en/ark%3A/53355/cl010065872"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-31",
+   "posterUrl": "31-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓三色旗在煙霧上方起伏，留一道斜坡"
+  },
+  "method": "讓三色旗在煙霧上方起伏，留一道斜坡",
+  "visualFeatures": [
+   "讓三色旗在煙霧上方起伏",
+   "留一道斜坡"
+  ],
+  "id": "32",
+  "room": 0,
+  "rank": 12,
+  "era": "19世紀",
+  "audioUrl": "31.mp3",
+  "prompt": "如果把「讓三色旗在煙霧上方起伏」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是浪漫主義。這次我們來到19世紀上半的法國。可以對照德拉克洛瓦的作品，自由引導人民。街頭事件成了畫題，旗幟與斜線把群眾的情緒往上推。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓三色旗在煙霧上方起伏，留一道斜坡。如果把「讓三色旗在煙霧上方起伏」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "寫實主義",
+  "enName": "Realism",
+  "period": "19世紀中葉",
+  "place": "法國",
+  "category": "流派",
+  "history": "畫家把家鄉普通人的聚會放在巨大畫布上，挑戰只有英雄才配當主角的想法。",
+  "artists": [
+   "庫爾貝"
+  ],
+  "works": [
+   {
+    "title": "奧爾南的葬禮",
+    "artist": "庫爾貝",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.musee-orsay.fr/fr/oeuvres/un-enterrement-ornans-924",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.musee-orsay.fr/fr/oeuvres/un-enterrement-ornans-924",
+   "https://www.metmuseum.org/essays/gustave-courbet-1819-1877"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-32",
+   "posterUrl": "32-0.webp",
+   "status": "AI 設計示意",
+   "paint": "沿著土色地平線排列高矮不同的身影"
+  },
+  "method": "沿著土色地平線排列高矮不同的身影",
+  "visualFeatures": [
+   "沿著土色地平線排列高矮不同的身影"
+  ],
+  "id": "33",
+  "room": 0,
+  "rank": 13,
+  "era": "19世紀",
+  "audioUrl": "32.mp3",
+  "prompt": "如果把「沿著土色地平線排列高矮不同的身影」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是寫實主義。這次我們來到19世紀中葉的法國。可以對照庫爾貝的作品，奧爾南的葬禮。畫家把家鄉普通人的聚會放在巨大畫布上，挑戰只有英雄才配當主角的想法。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，沿著土色地平線排列高矮不同的身影。如果把「沿著土色地平線排列高矮不同的身影」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "後印象派",
+  "enName": "Post-Impressionism",
+  "period": "19世紀末",
+  "place": "法國",
+  "category": "多元探索",
+  "history": "有些畫家從觀察光色出發，又讓筆觸帶著自己的感受，後人用同一名稱概括多種探索。",
+  "artists": [
+   "梵谷"
+  ],
+  "works": [
+   {
+    "title": "星夜",
+    "artist": "梵谷",
+    "year": "1889年",
+    "sourceUrl": "https://www.moma.org/collection/works/79802",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.moma.org/collection/works/79802"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-33",
+   "posterUrl": "33-0.webp",
+   "status": "AI 設計示意",
+   "paint": "以短弧線圍繞星點，讓夜空捲成渦流"
+  },
+  "method": "以短弧線圍繞星點，讓夜空捲成渦流",
+  "visualFeatures": [
+   "以短弧線圍繞星點",
+   "讓夜空捲成渦流"
+  ],
+  "id": "34",
+  "room": 0,
+  "rank": 16,
+  "era": "19世紀",
+  "audioUrl": "33.mp3",
+  "prompt": "如果把「以短弧線圍繞星點」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是後印象派。這次我們來到19世紀末的法國。可以對照梵谷的作品，星夜。有些畫家從觀察光色出發，又讓筆觸帶著自己的感受，後人用同一名稱概括多種探索。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，以短弧線圍繞星點，讓夜空捲成渦流。如果把「以短弧線圍繞星點」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "象徵主義",
+  "enName": "Symbolism",
+  "period": "19世紀後期",
+  "place": "法國",
+  "category": "流派",
+  "history": "神話裡的謎題給畫家一個機會，把害怕或好奇變成看得見的符號。",
+  "artists": [
+   "莫羅"
+  ],
+  "works": [
+   {
+    "title": "伊底帕斯與斯芬克斯",
+    "artist": "莫羅",
+    "year": "1864年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/437153",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/437153"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-34",
+   "posterUrl": "34-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓一隻眼藏在月牙與羽毛間，為它想個謎"
+  },
+  "method": "讓一隻眼藏在月牙與羽毛間，為它想個謎",
+  "visualFeatures": [
+   "讓一隻眼藏在月牙與羽毛間",
+   "為它想個謎"
+  ],
+  "id": "35",
+  "room": 0,
+  "rank": 17,
+  "era": "19世紀",
+  "audioUrl": "34.mp3",
+  "prompt": "如果把「讓一隻眼藏在月牙與羽毛間」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是象徵主義。這次我們來到19世紀後期的法國。可以對照莫羅的作品，伊底帕斯與斯芬克斯。神話裡的謎題給畫家一個機會，把害怕或好奇變成看得見的符號。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓一隻眼藏在月牙與羽毛間，為它想個謎。如果把「讓一隻眼藏在月牙與羽毛間」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "表現主義",
+  "enName": "Expressionism",
+  "period": "20世紀初",
+  "place": "德國",
+  "category": "流派",
+  "history": "都市人群令人興奮也可能令人緊張，尖角和傾斜街景能傳達壓力。",
+  "artists": [
+   "基希納"
+  ],
+  "works": [
+   {
+    "title": "柏林街道",
+    "artist": "基希納",
+    "year": "1913年",
+    "sourceUrl": "https://www.moma.org/s/ge/collection_ge/object/object_objid-79354.html",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.moma.org/s/ge/collection_ge/object/object_objid-79354.html"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-35",
+   "posterUrl": "35-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用鋸齒屋頂和歪斜窗戶畫出擁擠感"
+  },
+  "method": "用鋸齒屋頂和歪斜窗戶畫出擁擠感",
+  "visualFeatures": [
+   "用鋸齒屋頂和歪斜窗戶畫出擁擠感"
+  ],
+  "id": "36",
+  "room": 0,
+  "rank": 20,
+  "era": "20世紀",
+  "audioUrl": "35.mp3",
+  "prompt": "如果把「用鋸齒屋頂和歪斜窗戶畫出擁擠感」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是表現主義。這次我們來到20世紀初的德國。可以對照基希納的作品，柏林街道。都市人群令人興奮也可能令人緊張，尖角和傾斜街景能傳達壓力。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用鋸齒屋頂和歪斜窗戶畫出擁擠感。如果把「用鋸齒屋頂和歪斜窗戶畫出擁擠感」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "未來主義",
+  "enName": "Futurism",
+  "period": "20世紀初",
+  "place": "義大利",
+  "category": "流派",
+  "history": "機器和交通改變城市，雕塑家讓人體的輪廓像被風往後推。",
+  "artists": [
+   "波丘尼"
+  ],
+  "works": [
+   {
+    "title": "空間中連續性的獨特形體",
+    "artist": "波丘尼",
+    "year": "1913年原型，後鑄",
+    "sourceUrl": "https://www.moma.org/collection/works/81179?art_term_slug=modern-art&sov_referrer=art_term",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.moma.org/collection/works/81179?art_term_slug=modern-art&sov_referrer=art_term"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-36",
+   "posterUrl": "36-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把同一片魚鰭向後錯開五次，畫出速度"
+  },
+  "method": "把同一片魚鰭向後錯開五次，畫出速度",
+  "visualFeatures": [
+   "把同一片魚鰭向後錯開五次",
+   "畫出速度"
+  ],
+  "id": "37",
+  "room": 0,
+  "rank": 22,
+  "era": "20世紀",
+  "audioUrl": "36.mp3",
+  "prompt": "如果把「把同一片魚鰭向後錯開五次」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是未來主義。這次我們來到20世紀初的義大利。可以對照波丘尼的作品，空間中連續性的獨特形體。機器和交通改變城市，雕塑家讓人體的輪廓像被風往後推。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，把同一片魚鰭向後錯開五次，畫出速度。如果把「把同一片魚鰭向後錯開五次」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "抽象藝術",
+  "enName": "Abstract art",
+  "period": "20世紀",
+  "place": "歐美",
+  "category": "藝術方向",
+  "history": "紐約街道與音樂的節奏可以用方塊和停頓表達，無須畫出每一輛車。",
+  "artists": [
+   "蒙德里安"
+  ],
+  "works": [
+   {
+    "title": "百老匯爵士樂",
+    "artist": "蒙德里安",
+    "year": "1942–43年",
+    "sourceUrl": "https://www.moma.org/collection/works/78682?locale=en",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.moma.org/collection/works/78682?locale=en"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-37",
+   "posterUrl": "37-0.webp",
+   "status": "AI 設計示意",
+   "paint": "交織黃線，讓紅藍小方塊像節拍跳動"
+  },
+  "method": "交織黃線，讓紅藍小方塊像節拍跳動",
+  "visualFeatures": [
+   "交織黃線",
+   "讓紅藍小方塊像節拍跳動"
+  ],
+  "id": "38",
+  "room": 0,
+  "rank": 23,
+  "era": "20世紀",
+  "audioUrl": "37.mp3",
+  "prompt": "如果把「交織黃線」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是抽象藝術。這次我們來到20世紀的歐美。可以對照蒙德里安的作品，百老匯爵士樂。紐約街道與音樂的節奏可以用方塊和停頓表達，無須畫出每一輛車。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，交織黃線，讓紅藍小方塊像節拍跳動。如果把「交織黃線」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "達達",
+  "enName": "Dada",
+  "period": "一戰時期起",
+  "place": "歐美",
+  "category": "藝術運動",
+  "history": "藝術家質疑既有規則。日用品換個位置，也能讓人重想藝術的定義。",
+  "artists": [
+   "杜象"
+  ],
+  "works": [
+   {
+    "title": "自行車輪（1951年重製版）",
+    "artist": "杜象",
+    "year": "1951年重製",
+    "sourceUrl": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/marcel-duchamp-bicycle-wheel-new-york-1951-third-version-after-lost-original-of-1913/",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/marcel-duchamp-bicycle-wheel-new-york-1951-third-version-after-lost-original-of-1913/"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-38",
+   "posterUrl": "38-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把輪子接到不會跑的凳子上，加入剪貼文字"
+  },
+  "method": "把輪子接到不會跑的凳子上，加入剪貼文字",
+  "visualFeatures": [
+   "把輪子接到不會跑的凳子上",
+   "加入剪貼文字"
+  ],
+  "id": "39",
+  "room": 0,
+  "rank": 24,
+  "era": "20世紀",
+  "audioUrl": "38.mp3",
+  "prompt": "如果把「把輪子接到不會跑的凳子上」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是達達。這次我們來到一戰時期起的歐美。可以對照杜象的作品，自行車輪（1951年重製版）。藝術家質疑既有規則。日用品換個位置，也能讓人重想藝術的定義。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，把輪子接到不會跑的凳子上，加入剪貼文字。如果把「把輪子接到不會跑的凳子上」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "歐普藝術",
+  "enName": "Op art",
+  "period": "1960年代",
+  "place": "歐美",
+  "category": "視覺探索",
+  "history": "藝術家用重複的線研究視覺錯覺，靜止的畫面也會像水在震動。",
+  "artists": [
+   "布里奇特・萊利"
+  ],
+  "works": [
+   {
+    "title": "流動",
+    "artist": "布里奇特・萊利",
+    "year": "1964年",
+    "sourceUrl": "https://www.moma.org/collection/works/79998?package_id=MW&page=1&sov_referrer=package",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.moma.org/collection/works/79998?package_id=MW&page=1&sov_referrer=package"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-39",
+   "posterUrl": "39-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓黑白平行線一起彎曲，再慢慢縮小間距"
+  },
+  "method": "讓黑白平行線一起彎曲，再慢慢縮小間距",
+  "visualFeatures": [
+   "讓黑白平行線一起彎曲",
+   "再慢慢縮小間距"
+  ],
+  "id": "40",
+  "room": 0,
+  "rank": 29,
+  "era": "20世紀",
+  "audioUrl": "39.mp3",
+  "prompt": "如果把「讓黑白平行線一起彎曲」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是歐普藝術。這次我們來到1960年代的歐美。可以對照布里奇特・萊利的作品，流動。藝術家用重複的線研究視覺錯覺，靜止的畫面也會像水在震動。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓黑白平行線一起彎曲，再慢慢縮小間距。如果把「讓黑白平行線一起彎曲」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "漢代帛畫",
+  "enName": "Han silk painting",
+  "period": "西漢",
+  "place": "長沙",
+  "category": "墓葬繪畫",
+  "history": "絲帛隨墓主人下葬，日月和神獸等圖像讓人思考漢人如何想像天地。",
+  "artists": [
+   "馬王堆工匠"
+  ],
+  "works": [
+   {
+    "title": "一號漢墓T形帛畫",
+    "artist": "馬王堆工匠",
+    "year": "西漢",
+    "sourceUrl": "https://wwj.baoji.gov.cn/zzzb/wbwy/202509/t20250926_1214798.html",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://wwj.baoji.gov.cn/zzzb/wbwy/202509/t20250926_1214798.html"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-40",
+   "posterUrl": "40-0.webp",
+   "status": "AI 設計示意",
+   "paint": "沿瓶身分出天上、人間與地下，讓雙龍穿過圓環"
+  },
+  "method": "沿瓶身分出天上、人間與地下，讓雙龍穿過圓環",
+  "visualFeatures": [
+   "沿瓶身分出天上、人間與地下",
+   "讓雙龍穿過圓環"
+  ],
+  "id": "41",
+  "room": 1,
+  "rank": 0,
+  "era": "漢至唐",
+  "audioUrl": "40.mp3",
+  "prompt": "如果把「沿瓶身分出天上、人間與地下」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是漢代帛畫。這次我們來到西漢的長沙。可以對照馬王堆工匠的作品，一號漢墓T形帛畫。絲帛隨墓主人下葬，日月和神獸等圖像讓人思考漢人如何想像天地。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，沿瓶身分出天上、人間與地下，讓雙龍穿過圓環。如果把「沿瓶身分出天上、人間與地下」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "魏晉人物畫",
+  "enName": "Early figure painting",
+  "period": "東晉傳統",
+  "place": "中國",
+  "category": "人物傳統",
+  "history": "長卷一段段展開，觀眾跟著人物的眼神與衣帶讀故事。現存本不能確定是顧愷之親筆。",
+  "artists": [
+   "傳顧愷之"
+  ],
+  "works": [
+   {
+    "title": "女史箴圖（現存本年代較晚）",
+    "artist": "傳顧愷之",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.britishmuseum.org/sites/default/files/2024-10/British_Museum_confirms_two_major_exhibitions_for_spring_2025.pdf#page=6",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.britishmuseum.org/sites/default/files/2024-10/British_Museum_confirms_two_major_exhibitions_for_spring_2025.pdf#page=6",
+   "https://www.dpm.org.cn/collection/paint/231643.html"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-41",
+   "posterUrl": "41-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用細長衣帶把兩個人物的動作接起來"
+  },
+  "method": "用細長衣帶把兩個人物的動作接起來",
+  "visualFeatures": [
+   "用細長衣帶把兩個人物的動作接起來"
+  ],
+  "id": "42",
+  "room": 1,
+  "rank": 1,
+  "era": "漢至唐",
+  "audioUrl": "41.mp3",
+  "prompt": "如果把「用細長衣帶把兩個人物的動作接起來」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是魏晉人物畫。這次我們來到東晉傳統的中國。可以對照傳顧愷之的作品，女史箴圖（現存本年代較晚）。長卷一段段展開，觀眾跟著人物的眼神與衣帶讀故事。現存本不能確定是顧愷之親筆。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用細長衣帶把兩個人物的動作接起來。如果把「用細長衣帶把兩個人物的動作接起來」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "敦煌佛教壁畫",
+  "enName": "Dunhuang murals",
+  "period": "北魏",
+  "place": "敦煌",
+  "category": "壁畫",
+  "history": "絲路往來讓不同圖樣在石窟相遇，同一隻鹿可以在連續故事中多次出現。",
+  "artists": [
+   "莫高窟畫工"
+  ],
+  "works": [
+   {
+    "title": "第257窟鹿王本生圖",
+    "artist": "莫高窟畫工",
+    "year": "北魏",
+    "sourceUrl": "https://www.dha.ac.cn/info/1425/3548.htm",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.dha.ac.cn/info/1425/3548.htm"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-42",
+   "posterUrl": "42-0.webp",
+   "status": "AI 設計示意",
+   "paint": "沿赭紅岩壁畫一列白鹿，用角的方向表示移動"
+  },
+  "method": "沿赭紅岩壁畫一列白鹿，用角的方向表示移動",
+  "visualFeatures": [
+   "沿赭紅岩壁畫一列白鹿",
+   "用角的方向表示移動"
+  ],
+  "id": "43",
+  "room": 1,
+  "rank": 2,
+  "era": "漢至唐",
+  "audioUrl": "42.mp3",
+  "prompt": "如果把「沿赭紅岩壁畫一列白鹿」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是敦煌佛教壁畫。這次我們來到北魏的敦煌。可以對照莫高窟畫工的作品，第257窟鹿王本生圖。絲路往來讓不同圖樣在石窟相遇，同一隻鹿可以在連續故事中多次出現。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，沿赭紅岩壁畫一列白鹿，用角的方向表示移動。如果把「沿赭紅岩壁畫一列白鹿」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "唐代仕女人物",
+  "enName": "Tang court figures",
+  "period": "唐代",
+  "place": "宮廷",
+  "category": "人物畫",
+  "history": "宮廷人物畫也記錄勞作，女子分組整理絲織物，手勢讓觀眾看出先後。",
+  "artists": [
+   "張萱",
+   "周昉"
+  ],
+  "works": [
+   {
+    "title": "搗練圖（傳宋摹張萱）",
+    "artist": "傳宋人摹張萱",
+    "year": "傳宋摹本",
+    "sourceUrl": "https://www.mfa.org/news/court-ladies-or-pin-up-girls",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.mfa.org/news/court-ladies-or-pin-up-girls"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-43",
+   "posterUrl": "43-0.webp",
+   "status": "AI 設計示意",
+   "paint": "畫出高髻和寬袖，用白布把人物串成一組"
+  },
+  "method": "畫出高髻和寬袖，用白布把人物串成一組",
+  "visualFeatures": [
+   "畫出高髻和寬袖",
+   "用白布把人物串成一組"
+  ],
+  "id": "44",
+  "room": 1,
+  "rank": 3,
+  "era": "漢至唐",
+  "audioUrl": "43.mp3",
+  "prompt": "如果把「畫出高髻和寬袖」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是唐代仕女人物。這次我們來到唐代的宮廷。可以對照張萱的作品，搗練圖（傳宋摹張萱）。宮廷人物畫也記錄勞作，女子分組整理絲織物，手勢讓觀眾看出先後。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，畫出高髻和寬袖，用白布把人物串成一組。如果把「畫出高髻和寬袖」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "青綠山水",
+  "enName": "Blue-green landscape",
+  "period": "唐至北宋",
+  "place": "中國",
+  "category": "設色技法",
+  "history": "宮廷畫家把礦物色一層層鋪在山上，長卷能讓人想像一路旅行。",
+  "artists": [
+   "李思訓",
+   "王希孟"
+  ],
+  "works": [
+   {
+    "title": "千里江山圖",
+    "artist": "王希孟",
+    "year": "北宋",
+    "sourceUrl": "https://www.dpm.org.cn/collection/paint/228354.html",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.dpm.org.cn/collection/paint/228354.html",
+   "https://www.dpm.org.cn/subject_rivsmounts/qljs/245995.html"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-44",
+   "posterUrl": "44-0.webp",
+   "status": "AI 設計示意",
+   "paint": "先勾高低山峰，再填石青、石綠和金色山脊"
+  },
+  "method": "先勾高低山峰，再填石青、石綠和金色山脊",
+  "visualFeatures": [
+   "先勾高低山峰",
+   "再填石青、石綠和金色山脊"
+  ],
+  "id": "45",
+  "room": 1,
+  "rank": 4,
+  "era": "五代與宋",
+  "audioUrl": "44.mp3",
+  "prompt": "如果把「先勾高低山峰」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是青綠山水。這次我們來到唐至北宋的中國。可以對照王希孟的作品，千里江山圖。宮廷畫家把礦物色一層層鋪在山上，長卷能讓人想像一路旅行。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，先勾高低山峰，再填石青、石綠和金色山脊。如果把「先勾高低山峰」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "江南山水",
+  "enName": "Jiangnan landscape",
+  "period": "五代至北宋",
+  "place": "江南",
+  "category": "地域傳統",
+  "history": "江南山勢濕潤，畫家用像麻絲的長筆觸讓觀眾感到土坡和草木相連。",
+  "artists": [
+   "董源",
+   "巨然"
+  ],
+  "works": [
+   {
+    "title": "層巖叢樹圖（傳巨然）",
+    "artist": "傳巨然",
+    "year": "見館方編目",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=14441",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=14441"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-45",
+   "posterUrl": "45-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用長短披麻線順著圓坡下行，留出霧帶"
+  },
+  "method": "用長短披麻線順著圓坡下行，留出霧帶",
+  "visualFeatures": [
+   "用長短披麻線順著圓坡下行",
+   "留出霧帶"
+  ],
+  "id": "46",
+  "room": 1,
+  "rank": 5,
+  "era": "五代與宋",
+  "audioUrl": "45.mp3",
+  "prompt": "如果把「用長短披麻線順著圓坡下行」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是江南山水。這次我們來到五代至北宋的江南。可以對照董源的作品，層巖叢樹圖（傳巨然）。江南山勢濕潤，畫家用像麻絲的長筆觸讓觀眾感到土坡和草木相連。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用長短披麻線順著圓坡下行，留出霧帶。如果把「用長短披麻線順著圓坡下行」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "北宋巨碑式山水",
+  "enName": "Monumental landscape",
+  "period": "北宋",
+  "place": "中國北方",
+  "category": "山水構圖",
+  "history": "畫家把雄偉山峰放在中央，細小旅人讓觀眾在一張畫裡感到距離和高度。",
+  "artists": [
+   "范寬",
+   "郭熙"
+  ],
+  "works": [
+   {
+    "title": "谿山行旅圖",
+    "artist": "范寬",
+    "year": "北宋",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/1195?dep=P",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail/1195?dep=P"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-46",
+   "posterUrl": "46-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓一座主峰占大半魚身，在山腳點幾個旅人"
+  },
+  "method": "讓一座主峰占大半魚身，在山腳點幾個旅人",
+  "visualFeatures": [
+   "讓一座主峰占大半魚身",
+   "在山腳點幾個旅人"
+  ],
+  "id": "47",
+  "room": 1,
+  "rank": 6,
+  "era": "五代與宋",
+  "audioUrl": "46.mp3",
+  "prompt": "如果把「讓一座主峰占大半魚身」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是北宋巨碑式山水。這次我們來到北宋的中國北方。可以對照范寬的作品，谿山行旅圖。畫家把雄偉山峰放在中央，細小旅人讓觀眾在一張畫裡感到距離和高度。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓一座主峰占大半魚身，在山腳點幾個旅人。如果把「讓一座主峰占大半魚身」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "南宋院體山水",
+  "enName": "Southern Song court landscape",
+  "period": "南宋",
+  "place": "臨安",
+  "category": "宮廷山水",
+  "history": "宮廷小景常用少量線索引出詩意，近樹集中一角，遠方的空白留給想像。",
+  "artists": [
+   "馬遠",
+   "夏珪"
+  ],
+  "works": [
+   {
+    "title": "山徑春行",
+    "artist": "馬遠",
+    "year": "南宋",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/14633?dep=P",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail/14633?dep=P"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-47",
+   "posterUrl": "47-0.webp",
+   "status": "AI 設計示意",
+   "paint": "只在左下角伸出樹枝，其餘留給遠山和水"
+  },
+  "method": "只在左下角伸出樹枝，其餘留給遠山和水",
+  "visualFeatures": [
+   "只在左下角伸出樹枝",
+   "其餘留給遠山和水"
+  ],
+  "id": "48",
+  "room": 1,
+  "rank": 7,
+  "era": "五代與宋",
+  "audioUrl": "47.mp3",
+  "prompt": "如果把「只在左下角伸出樹枝」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是南宋院體山水。這次我們來到南宋的臨安。可以對照馬遠的作品，山徑春行。宮廷小景常用少量線索引出詩意，近樹集中一角，遠方的空白留給想像。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，只在左下角伸出樹枝，其餘留給遠山和水。如果把「只在左下角伸出樹枝」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "工筆花鳥",
+  "enName": "Meticulous birds and flowers",
+  "period": "五代至北宋",
+  "place": "宮廷",
+  "category": "花鳥技法",
+  "history": "宮廷畫師細看動物的羽毛和姿態，累積可供學習的圖樣。",
+  "artists": [
+   "黃筌",
+   "宋徽宗"
+  ],
+  "works": [
+   {
+    "title": "寫生珍禽圖",
+    "artist": "黃筌",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.dpm.org.cn/collection/paint/228361.html",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.dpm.org.cn/collection/paint/228361.html"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-48",
+   "posterUrl": "48-0.webp",
+   "status": "AI 設計示意",
+   "paint": "先用細線勾鳥喙和翅膀，再分層填羽色"
+  },
+  "method": "先用細線勾鳥喙和翅膀，再分層填羽色",
+  "visualFeatures": [
+   "先用細線勾鳥喙和翅膀",
+   "再分層填羽色"
+  ],
+  "id": "49",
+  "room": 1,
+  "rank": 8,
+  "era": "五代與宋",
+  "audioUrl": "48.mp3",
+  "prompt": "如果把「先用細線勾鳥喙和翅膀」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是工筆花鳥。這次我們來到五代至北宋的宮廷。可以對照黃筌的作品，寫生珍禽圖。宮廷畫師細看動物的羽毛和姿態，累積可供學習的圖樣。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，先用細線勾鳥喙和翅膀，再分層填羽色。如果把「先用細線勾鳥喙和翅膀」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "白描人物",
+  "enName": "Line drawing",
+  "period": "北宋",
+  "place": "中國",
+  "category": "線描技法",
+  "history": "畫家描繪人與馬的不同姿勢，只靠線的輕重也能分出衣褶與肌肉。",
+  "artists": [
+   "傳李公麟"
+  ],
+  "works": [
+   {
+    "title": "五馬圖（傳本）",
+    "artist": "傳李公麟",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.tnm.jp/modules/rblog/index.php/1/2022/10/14/",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.tnm.jp/modules/rblog/index.php/1/2022/10/14/"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-49",
+   "posterUrl": "49-0.webp",
+   "status": "AI 設計示意",
+   "paint": "以一根長線勾馬背，再用短線畫牽馬人的衣紋"
+  },
+  "method": "以一根長線勾馬背，再用短線畫牽馬人的衣紋",
+  "visualFeatures": [
+   "以一根長線勾馬背",
+   "再用短線畫牽馬人的衣紋"
+  ],
+  "id": "50",
+  "room": 1,
+  "rank": 9,
+  "era": "五代與宋",
+  "audioUrl": "49.mp3",
+  "prompt": "如果把「以一根長線勾馬背」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是白描人物。這次我們來到北宋的中國。可以對照傳李公麟的作品，五馬圖（傳本）。畫家描繪人與馬的不同姿勢，只靠線的輕重也能分出衣褶與肌肉。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，以一根長線勾馬背，再用短線畫牽馬人的衣紋。如果把「以一根長線勾馬背」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "水墨竹石",
+  "enName": "Ink bamboo",
+  "period": "北宋",
+  "place": "中國",
+  "category": "文人題材",
+  "history": "朋友互贈詩畫，竹子的節與彈性也讓人聯想到品格。運筆講究落筆前先觀察。",
+  "artists": [
+   "文同",
+   "蘇軾"
+  ],
+  "works": [
+   {
+    "title": "墨竹（傳文同）",
+    "artist": "傳文同",
+    "year": "見館方編目",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/49?dep=P",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail/49?dep=P"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-50",
+   "posterUrl": "50-0.webp",
+   "status": "AI 設計示意",
+   "paint": "分段畫出竹節，每一節伸出三片尖葉"
+  },
+  "method": "分段畫出竹節，每一節伸出三片尖葉",
+  "visualFeatures": [
+   "分段畫出竹節",
+   "每一節伸出三片尖葉"
+  ],
+  "id": "51",
+  "room": 1,
+  "rank": 10,
+  "era": "五代與宋",
+  "audioUrl": "50.mp3",
+  "prompt": "如果把「分段畫出竹節」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是水墨竹石。這次我們來到北宋的中國。可以對照文同的作品，墨竹（傳文同）。朋友互贈詩畫，竹子的節與彈性也讓人聯想到品格。運筆講究落筆前先觀察。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，分段畫出竹節，每一節伸出三片尖葉。如果把「分段畫出竹節」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "禪意水墨",
+  "enName": "Chan ink painting",
+  "period": "南宋",
+  "place": "中國",
+  "category": "簡筆表現",
+  "history": "一些畫家省去繁密細節，用幾筆濃淡墨跡留下人物的神情和動勢。",
+  "artists": [
+   "梁楷",
+   "牧谿"
+  ],
+  "works": [
+   {
+    "title": "李白吟行圖",
+    "artist": "梁楷",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.tnm.jp/modules/r_collection/index.php?colid=TA164&controller=dtl&id=11&t=type",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.tnm.jp/modules/r_collection/index.php?colid=TA164&controller=dtl&id=11&t=type"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-51",
+   "posterUrl": "51-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用大片淡墨作袍子，只用幾筆濃墨添頭和腳"
+  },
+  "method": "用大片淡墨作袍子，只用幾筆濃墨添頭和腳",
+  "visualFeatures": [
+   "用大片淡墨作袍子",
+   "只用幾筆濃墨添頭和腳"
+  ],
+  "id": "52",
+  "room": 1,
+  "rank": 11,
+  "era": "五代與宋",
+  "audioUrl": "51.mp3",
+  "prompt": "如果把「用大片淡墨作袍子」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是禪意水墨。這次我們來到南宋的中國。可以對照梁楷的作品，李白吟行圖。一些畫家省去繁密細節，用幾筆濃淡墨跡留下人物的神情和動勢。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用大片淡墨作袍子，只用幾筆濃墨添頭和腳。如果把「用大片淡墨作袍子」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "元代文人山水",
+  "enName": "Yuan literati landscape",
+  "period": "元代",
+  "place": "富春江等地",
+  "category": "文人山水",
+  "history": "元四家各有筆性，長卷把沿江不同時刻的所見串在一起，像一篇漫遊日記。",
+  "artists": [
+   "黃公望",
+   "倪瓚",
+   "王蒙",
+   "吳鎮"
+  ],
+  "works": [
+   {
+    "title": "富春山居圖（無用師卷）",
+    "artist": "黃公望",
+    "year": "見館方編目",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/1193?dep=P",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail/1193?dep=P"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-52",
+   "posterUrl": "52-0.webp",
+   "status": "AI 設計示意",
+   "paint": "沿著水面安排一段密林、一段空岸，再畫低山"
+  },
+  "method": "沿著水面安排一段密林、一段空岸，再畫低山",
+  "visualFeatures": [
+   "沿著水面安排一段密林、一段空岸",
+   "再畫低山"
+  ],
+  "id": "53",
+  "room": 1,
+  "rank": 12,
+  "era": "元明",
+  "audioUrl": "52.mp3",
+  "prompt": "如果把「沿著水面安排一段密林、一段空岸」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是元代文人山水。這次我們來到元代的富春江等地。可以對照黃公望的作品，富春山居圖（無用師卷）。元四家各有筆性，長卷把沿江不同時刻的所見串在一起，像一篇漫遊日記。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，沿著水面安排一段密林、一段空岸，再畫低山。如果把「沿著水面安排一段密林、一段空岸」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "明代浙派",
+  "enName": "Zhe school",
+  "period": "明代",
+  "place": "杭州等地",
+  "category": "畫派",
+  "history": "職業畫家延續南宋山水傳統，俐落墨筆能同時交代山石和人物歸家的情景。",
+  "artists": [
+   "戴進",
+   "吳偉"
+  ],
+  "works": [
+   {
+    "title": "春遊晚歸",
+    "artist": "戴進",
+    "year": "見館方編目",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=3204",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=3204"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-53",
+   "posterUrl": "53-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用斧削般的斜面畫岩壁，在下面添一扇小門"
+  },
+  "method": "用斧削般的斜面畫岩壁，在下面添一扇小門",
+  "visualFeatures": [
+   "用斧削般的斜面畫岩壁",
+   "在下面添一扇小門"
+  ],
+  "id": "54",
+  "room": 1,
+  "rank": 13,
+  "era": "元明",
+  "audioUrl": "53.mp3",
+  "prompt": "如果把「用斧削般的斜面畫岩壁」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是明代浙派。這次我們來到明代的杭州等地。可以對照戴進的作品，春遊晚歸。職業畫家延續南宋山水傳統，俐落墨筆能同時交代山石和人物歸家的情景。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用斧削般的斜面畫岩壁，在下面添一扇小門。如果把「用斧削般的斜面畫岩壁」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "明代吳派",
+  "enName": "Wu school",
+  "period": "明代",
+  "place": "蘇州",
+  "category": "畫派",
+  "history": "蘇州文人透過詩書畫交往，沈周借高山表達對老師的敬意。",
+  "artists": [
+   "沈周",
+   "文徵明"
+  ],
+  "works": [
+   {
+    "title": "廬山高",
+    "artist": "沈周",
+    "year": "明代",
+    "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/3593?dep=P",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://digitalarchive.npm.gov.tw/Collection/Detail/3593?dep=P"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-54",
+   "posterUrl": "54-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用一層層短皴堆高山，留一條細白瀑布"
+  },
+  "method": "用一層層短皴堆高山，留一條細白瀑布",
+  "visualFeatures": [
+   "用一層層短皴堆高山",
+   "留一條細白瀑布"
+  ],
+  "id": "55",
+  "room": 1,
+  "rank": 14,
+  "era": "元明",
+  "audioUrl": "54.mp3",
+  "prompt": "如果把「用一層層短皴堆高山」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是明代吳派。這次我們來到明代的蘇州。可以對照沈周的作品，廬山高。蘇州文人透過詩書畫交往，沈周借高山表達對老師的敬意。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用一層層短皴堆高山，留一條細白瀑布。如果把「用一層層短皴堆高山」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "清初正統派",
+  "enName": "Orthodox school",
+  "period": "清初",
+  "place": "江南與宮廷",
+  "category": "畫派",
+  "history": "四王重視研究前人筆法，王翬也主持大型宮廷畫卷，讓不同畫家共同交代路程。",
+  "artists": [
+   "王時敏",
+   "王鑑",
+   "王翬",
+   "王原祁"
+  ],
+  "works": [
+   {
+    "title": "康熙南巡圖（王翬主持）",
+    "artist": "王翬主持",
+    "year": "見館方編目",
+    "sourceUrl": "https://www.metmuseum.org/essays/wang-hui-1632-1717",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/essays/wang-hui-1632-1717"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-55",
+   "posterUrl": "55-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用層層山勢和曲折道路串起城樓與河流"
+  },
+  "method": "用層層山勢和曲折道路串起城樓與河流",
+  "visualFeatures": [
+   "用層層山勢和曲折道路串起城樓與河流"
+  ],
+  "id": "56",
+  "room": 1,
+  "rank": 15,
+  "era": "清代",
+  "audioUrl": "55.mp3",
+  "prompt": "如果把「用層層山勢和曲折道路串起城樓與河流」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是清初正統派。這次我們來到清初的江南與宮廷。可以對照王翬主持的作品，康熙南巡圖（王翬主持）。四王重視研究前人筆法，王翬也主持大型宮廷畫卷，讓不同畫家共同交代路程。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用層層山勢和曲折道路串起城樓與河流。如果把「用層層山勢和曲折道路串起城樓與河流」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "清初個性派",
+  "enName": "Individualists",
+  "period": "清初",
+  "place": "中國",
+  "category": "多元個人風格",
+  "history": "時代更替之際，有些畫家借奇特的構圖和眼神表現自己的處境，彼此畫法不同。",
+  "artists": [
+   "八大山人",
+   "石濤"
+  ],
+  "works": [
+   {
+    "title": "魚石圖",
+    "artist": "八大山人",
+    "year": "1699年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/41491?amp=&sortBy=Relevance",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/41491?amp=&sortBy=Relevance"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-56",
+   "posterUrl": "56-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓孤魚往上看，在相反角落放一塊大石"
+  },
+  "method": "讓孤魚往上看，在相反角落放一塊大石",
+  "visualFeatures": [
+   "讓孤魚往上看",
+   "在相反角落放一塊大石"
+  ],
+  "id": "57",
+  "room": 1,
+  "rank": 16,
+  "era": "清代",
+  "audioUrl": "56.mp3",
+  "prompt": "如果把「讓孤魚往上看」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是清初個性派。這次我們來到清初的中國。可以對照八大山人的作品，魚石圖。時代更替之際，有些畫家借奇特的構圖和眼神表現自己的處境，彼此畫法不同。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓孤魚往上看，在相反角落放一塊大石。如果把「讓孤魚往上看」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "揚州八怪",
+  "enName": "Yangzhou eccentrics",
+  "period": "清代",
+  "place": "揚州",
+  "category": "地方畫家群",
+  "history": "商業城市吸引畫家賣畫，鮮明的筆性和題字容易讓觀眾認出作者。",
+  "artists": [
+   "鄭板橋",
+   "金農"
+  ],
+  "works": [
+   {
+    "title": "蘭竹圖",
+    "artist": "鄭板橋",
+    "year": "1742年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/49244",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/49244"
+  ],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-57",
+   "posterUrl": "57-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓蘭葉像長弧線穿過直竹，試試疏密對比"
+  },
+  "method": "讓蘭葉像長弧線穿過直竹，試試疏密對比",
+  "visualFeatures": [
+   "讓蘭葉像長弧線穿過直竹",
+   "試試疏密對比"
+  ],
+  "id": "58",
+  "room": 1,
+  "rank": 17,
+  "era": "清代",
+  "audioUrl": "57.mp3",
+  "prompt": "如果把「讓蘭葉像長弧線穿過直竹」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是揚州八怪。這次我們來到清代的揚州。可以對照鄭板橋的作品，蘭竹圖。商業城市吸引畫家賣畫，鮮明的筆性和題字容易讓觀眾認出作者。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，讓蘭葉像長弧線穿過直竹，試試疏密對比。如果把「讓蘭葉像長弧線穿過直竹」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "晚清海上畫派",
+  "enName": "Shanghai school",
+  "period": "晚清",
+  "place": "上海",
+  "category": "城市畫派",
+  "history": "上海開埠後觀眾與買家增加，鮮亮花色和有力墨線讓花鳥更有生氣。",
+  "artists": [
+   "任伯年",
+   "吳昌碩"
+  ],
+  "works": [
+   {
+    "title": "花鳥（任伯年）",
+    "artist": "任伯年",
+    "year": "19世紀",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/36144",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/36144"
+  ],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-58",
+   "posterUrl": "58-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用胭脂點出花團，在枝頭安排一隻回頭鳥"
+  },
+  "method": "用胭脂點出花團，在枝頭安排一隻回頭鳥",
+  "visualFeatures": [
+   "用胭脂點出花團",
+   "在枝頭安排一隻回頭鳥"
+  ],
+  "id": "59",
+  "room": 1,
+  "rank": 18,
+  "era": "清代",
+  "audioUrl": "58.mp3",
+  "prompt": "如果把「用胭脂點出花團」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是晚清海上畫派。這次我們來到晚清的上海。可以對照任伯年的作品，花鳥（任伯年）。上海開埠後觀眾與買家增加，鮮亮花色和有力墨線讓花鳥更有生氣。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用胭脂點出花團，在枝頭安排一隻回頭鳥。如果把「用胭脂點出花團」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "近現代水墨創新",
+  "enName": "Modern ink",
+  "period": "20世紀",
+  "place": "中國及海外",
+  "category": "水墨實驗",
+  "history": "藝術家在旅行與交流中重新試驗墨與色，有人從生活取材，有人讓顏料自然流動。",
+  "artists": [
+   "齊白石",
+   "張大千"
+  ],
+  "works": [
+   {
+    "title": "潑墨山水（張大千）",
+    "artist": "張大千",
+    "year": "1968年",
+    "sourceUrl": "https://www.metmuseum.org/art/collection/search/919562",
+    "rights": "僅連結官方資料，未重製圖像",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [
+   "https://www.metmuseum.org/art/collection/search/919562"
+  ],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-59",
+   "posterUrl": "59-0.webp",
+   "status": "AI 設計示意",
+   "paint": "先畫不規則的藍綠色團，再從邊緣找出山形"
+  },
+  "method": "先畫不規則的藍綠色團，再從邊緣找出山形",
+  "visualFeatures": [
+   "先畫不規則的藍綠色團",
+   "再從邊緣找出山形"
+  ],
+  "id": "60",
+  "room": 1,
+  "rank": 19,
+  "era": "近現代",
+  "audioUrl": "59.mp3",
+  "prompt": "如果把「先畫不規則的藍綠色團」這一步拿掉，你覺得畫面會有什麼改變？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是近現代水墨創新。這次我們來到20世紀的中國及海外。可以對照張大千的作品，潑墨山水（張大千）。藝術家在旅行與交流中重新試驗墨與色，有人從生活取材，有人讓顏料自然流動。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，先畫不規則的藍綠色團，再從邊緣找出山形。如果把「先畫不規則的藍綠色團」這一步拿掉，你覺得畫面會有什麼改變？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "藤編",
+  "enName": "Rattan",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "編織",
+  "history": "用舊藤籃的圓藤繞出斜向網眼，讓玻璃從縫裡透光。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "藤編玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-60",
+   "posterUrl": "60-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用舊藤籃的圓藤繞出斜向網眼，讓玻璃從縫裡透光。"
+  },
+  "method": "成人包住藤端，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人包住藤端",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 1,
+  "id": "61",
+  "room": 2,
+  "rank": 1,
+  "era": "單材質",
+  "audioUrl": "60.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是藤編。先看這件材料實驗。用舊藤籃的圓藤繞出斜向網眼，讓玻璃從縫裡透光。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人包住藤端，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "麻線",
+  "enName": "Hemp",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "纏繞",
+  "history": "再用包裝麻繩，粗捻線逐圈貼緊，留下自然毛邊。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "麻線玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-61",
+   "posterUrl": "61-0.webp",
+   "status": "AI 設計示意",
+   "paint": "再用包裝麻繩，粗捻線逐圈貼緊，留下自然毛邊。"
+  },
+  "method": "剪短線頭避免纏手，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "剪短線頭避免纏手",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 2,
+  "id": "62",
+  "room": 2,
+  "rank": 2,
+  "era": "單材質",
+  "audioUrl": "61.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是麻線。先看這件材料實驗。再用包裝麻繩，粗捻線逐圈貼緊，留下自然毛邊。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，剪短線頭避免纏手，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "棉線",
+  "enName": "Cotton",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "纏繞",
+  "history": "把剩餘的柔軟棉線分色繞圈，數一數色帶節奏。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "棉線玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-62",
+   "posterUrl": "62-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把剩餘的柔軟棉線分色繞圈，數一數色帶節奏。"
+  },
+  "method": "使用短線段，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "使用短線段",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 3,
+  "id": "63",
+  "room": 2,
+  "rank": 3,
+  "era": "單材質",
+  "audioUrl": "62.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是棉線。先看這件材料實驗。把剩餘的柔軟棉線分色繞圈，數一數色帶節奏。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，使用短線段，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "羊毛線",
+  "enName": "Wool",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "纏繞",
+  "history": "利用編織剩線捲出蓬鬆線圈，堆成彩色絨球鱗。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "羊毛線玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-63",
+   "posterUrl": "63-0.webp",
+   "status": "AI 設計示意",
+   "paint": "利用編織剩線捲出蓬鬆線圈，堆成彩色絨球鱗。"
+  },
+  "method": "敏感者改用棉線，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "敏感者改用棉線",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 4,
+  "id": "64",
+  "room": 2,
+  "rank": 4,
+  "era": "單材質",
+  "audioUrl": "63.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是羊毛線。先看這件材料實驗。利用編織剩線捲出蓬鬆線圈，堆成彩色絨球鱗。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，敏感者改用棉線，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "蕾絲",
+  "enName": "Lace",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "包覆",
+  "history": "將舊窗簾花邊繞成透空花環，讓底下的玻璃也成為圖案。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "蕾絲玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-64",
+   "posterUrl": "64-0.webp",
+   "status": "AI 設計示意",
+   "paint": "將舊窗簾花邊繞成透空花環，讓底下的玻璃也成為圖案。"
+  },
+  "method": "避免長帶纏繞，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "避免長帶纏繞",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 5,
+  "id": "65",
+  "room": 2,
+  "rank": 5,
+  "era": "單材質",
+  "audioUrl": "64.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是蕾絲。先看這件材料實驗。將舊窗簾花邊繞成透空花環，讓底下的玻璃也成為圖案。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，避免長帶纏繞，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "不織布",
+  "enName": "Felt",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼貼",
+  "history": "把裁縫餘料剪成厚實弧片，像屋瓦一樣前後壓疊。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "不織布玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-65",
+   "posterUrl": "65-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把裁縫餘料剪成厚實弧片，像屋瓦一樣前後壓疊。"
+  },
+  "method": "由成人協助剪裁，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "由成人協助剪裁",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 6,
+  "id": "66",
+  "room": 2,
+  "rank": 6,
+  "era": "單材質",
+  "audioUrl": "65.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是不織布。先看這件材料實驗。把裁縫餘料剪成厚實弧片，像屋瓦一樣前後壓疊。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，由成人協助剪裁，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "丹寧",
+  "enName": "Denim",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "包覆",
+  "history": "再用舊牛仔褲保留斜紋與金黃車線，讓口袋縫成為構圖。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "丹寧玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-66",
+   "posterUrl": "66-0.webp",
+   "status": "AI 設計示意",
+   "paint": "再用舊牛仔褲保留斜紋與金黃車線，讓口袋縫成為構圖。"
+  },
+  "method": "成人拆除鉚釘，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人拆除鉚釘",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 8,
+  "id": "67",
+  "room": 2,
+  "rank": 8,
+  "era": "單材質",
+  "audioUrl": "66.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是丹寧。先看這件材料實驗。再用舊牛仔褲保留斜紋與金黃車線，讓口袋縫成為構圖。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人拆除鉚釘，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "布片拼貼",
+  "enName": "Patchwork",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼貼",
+  "history": "把剩布分成大小不同的方塊，交替放入條紋與圓點。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "布片拼貼玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-67",
+   "posterUrl": "67-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把剩布分成大小不同的方塊，交替放入條紋與圓點。"
+  },
+  "method": "不用尖針固定，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "不用尖針固定",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 9,
+  "id": "68",
+  "room": 2,
+  "rank": 9,
+  "era": "單材質",
+  "audioUrl": "67.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是布片拼貼。先看這件材料實驗。把剩布分成大小不同的方塊，交替放入條紋與圓點。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，不用尖針固定，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "圓滑馬賽克",
+  "enName": "Rounded mosaic",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼嵌",
+  "history": "用圓角塑膠小片留出等寬縫隙，讓每塊亮面各自反光。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "圓滑馬賽克玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-68",
+   "posterUrl": "68-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用圓角塑膠小片留出等寬縫隙，讓每塊亮面各自反光。"
+  },
+  "method": "不用碎玻璃，成人檢查邊角，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "不用碎玻璃",
+   "成人檢查邊角",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 10,
+  "id": "69",
+  "room": 2,
+  "rank": 10,
+  "era": "單材質",
+  "audioUrl": "68.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是圓滑馬賽克。先看這件材料實驗。用圓角塑膠小片留出等寬縫隙，讓每塊亮面各自反光。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，不用碎玻璃，成人檢查邊角，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "布料馬賽克",
+  "enName": "Textile mosaic",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼嵌",
+  "history": "把軟布碎料折成細小單元，故意留出深色底縫。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "布料馬賽克玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-69",
+   "posterUrl": "69-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把軟布碎料折成細小單元，故意留出深色底縫。"
+  },
+  "method": "用大塊布練習避免誤食，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "用大塊布練習避免誤食",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 11,
+  "id": "70",
+  "room": 2,
+  "rank": 11,
+  "era": "單材質",
+  "audioUrl": "69.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是布料馬賽克。先看這件材料實驗。把軟布碎料折成細小單元，故意留出深色底縫。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，用大塊布練習避免誤食，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "紙編",
+  "enName": "Paper weave",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "編織",
+  "history": "用舊海報長條上下穿插，把原來的印刷色拆成小格子。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "紙編玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-70",
+   "posterUrl": "70-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用舊海報長條上下穿插，把原來的印刷色拆成小格子。"
+  },
+  "method": "成人協助裁紙，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人協助裁紙",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 12,
+  "id": "71",
+  "room": 2,
+  "rank": 12,
+  "era": "單材質",
+  "audioUrl": "70.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是紙編。先看這件材料實驗。用舊海報長條上下穿插，把原來的印刷色拆成小格子。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人協助裁紙，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "PET 鱗片",
+  "enName": "PET scales",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼貼",
+  "history": "選乾淨透明回收塑膠的圓邊片，重疊出透光的水色。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "PET 鱗片玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-71",
+   "posterUrl": "71-0.webp",
+   "status": "AI 設計示意",
+   "paint": "選乾淨透明回收塑膠的圓邊片，重疊出透光的水色。"
+  },
+  "method": "成人預製軟圓角片，不加熱，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人預製軟圓角片",
+   "不加熱",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 13,
+  "id": "72",
+  "room": 2,
+  "rank": 13,
+  "era": "單材質",
+  "audioUrl": "71.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是PET 鱗片。先看這件材料實驗。選乾淨透明回收塑膠的圓邊片，重疊出透光的水色。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人預製軟圓角片，不加熱，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "鈕扣與瓶蓋",
+  "enName": "Buttons and caps",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "組裝",
+  "history": "把洗淨瓶蓋與舊鈕扣依直徑排列，大圓裡套小圓。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "鈕扣與瓶蓋玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-72",
+   "posterUrl": "72-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把洗淨瓶蓋與舊鈕扣依直徑排列，大圓裡套小圓。"
+  },
+  "method": "拆除金屬件，防止誤吞，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "拆除金屬件",
+   "防止誤吞",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 14,
+  "id": "73",
+  "room": 2,
+  "rank": 14,
+  "era": "單材質",
+  "audioUrl": "72.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是鈕扣與瓶蓋。先看這件材料實驗。把洗淨瓶蓋與舊鈕扣依直徑排列，大圓裡套小圓。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，拆除金屬件，防止誤吞，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "軟木",
+  "enName": "Cork",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼貼",
+  "history": "用剩餘軟木墊的褐色顆粒面拼成厚片，觀察細小孔洞。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "軟木玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-73",
+   "posterUrl": "73-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用剩餘軟木墊的褐色顆粒面拼成厚片，觀察細小孔洞。"
+  },
+  "method": "成人預切，避免碎屑飛散，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人預切",
+   "避免碎屑飛散",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 15,
+  "id": "74",
+  "room": 2,
+  "rank": 15,
+  "era": "單材質",
+  "audioUrl": "73.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是軟木。先看這件材料實驗。用剩餘軟木墊的褐色顆粒面拼成厚片，觀察細小孔洞。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人預切，避免碎屑飛散，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "竹片魚鱗",
+  "enName": "Bamboo scales",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "拼貼",
+  "history": "把剩竹片做成圓頭小瓦，讓竹紋順著魚尾方向疊合。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "竹片魚鱗玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-74",
+   "posterUrl": "74-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把剩竹片做成圓頭小瓦，讓竹紋順著魚尾方向疊合。"
+  },
+  "method": "成人去刺並封邊，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人去刺並封邊",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 16,
+  "id": "75",
+  "room": 2,
+  "rank": 16,
+  "era": "單材質",
+  "audioUrl": "74.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是竹片魚鱗。先看這件材料實驗。把剩竹片做成圓頭小瓦，讓竹紋順著魚尾方向疊合。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人去刺並封邊，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "樹皮紋紙",
+  "enName": "Bark paper",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "包覆",
+  "history": "把回收牛皮紙揉皺再攤開，保留像樹皮的長裂紋。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "樹皮紋紙玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-75",
+   "posterUrl": "75-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把回收牛皮紙揉皺再攤開，保留像樹皮的長裂紋。"
+  },
+  "method": "不剝活樹皮，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "不剝活樹皮",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 17,
+  "id": "76",
+  "room": 2,
+  "rank": 17,
+  "era": "單材質",
+  "audioUrl": "75.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是樹皮紋紙。先看這件材料實驗。把回收牛皮紙揉皺再攤開，保留像樹皮的長裂紋。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，不剝活樹皮，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "鋁箔壓紋",
+  "enName": "Embossed foil",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "壓紋",
+  "history": "用乾淨包裝箔包在軟墊上，以圓頭工具壓出反光凸紋。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "鋁箔壓紋玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-76",
+   "posterUrl": "76-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用乾淨包裝箔包在軟墊上，以圓頭工具壓出反光凸紋。"
+  },
+  "method": "成人折包所有箔邊，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人折包所有箔邊",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 18,
+  "id": "77",
+  "room": 2,
+  "rank": 18,
+  "era": "單材質",
+  "audioUrl": "76.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是鋁箔壓紋。先看這件材料實驗。用乾淨包裝箔包在軟墊上，以圓頭工具壓出反光凸紋。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人折包所有箔邊，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "金屬色紙編",
+  "enName": "Metallic paper",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "編織",
+  "history": "讓剩餘金銀包裝紙交錯翻面，明暗格會跟著角度改變。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "金屬色紙編玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-77",
+   "posterUrl": "77-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓剩餘金銀包裝紙交錯翻面，明暗格會跟著角度改變。"
+  },
+  "method": "使用軟紙，禁用金屬條，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "使用軟紙",
+   "禁用金屬條",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 19,
+  "id": "78",
+  "room": 2,
+  "rank": 19,
+  "era": "單材質",
+  "audioUrl": "77.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是金屬色紙編。先看這件材料實驗。讓剩餘金銀包裝紙交錯翻面，明暗格會跟著角度改變。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，使用軟紙，禁用金屬條，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "竹編＋藍白花布",
+  "enName": "Bamboo and cloth",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "混搭",
+  "history": "讓竹篾棋格接上藍白花布，利用舊布包覆粗硬的竹邊。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "竹編＋藍白花布玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-78",
+   "posterUrl": "78-0.webp",
+   "status": "AI 設計示意",
+   "paint": "讓竹篾棋格接上藍白花布，利用舊布包覆粗硬的竹邊。"
+  },
+  "method": "成人處理竹刺，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人處理竹刺",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 20,
+  "id": "79",
+  "room": 2,
+  "rank": 20,
+  "era": "混搭",
+  "audioUrl": "78.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是竹編＋藍白花布。先看這件材料實驗。讓竹篾棋格接上藍白花布，利用舊布包覆粗硬的竹邊。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人處理竹刺，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "麻線＋蕾絲",
+  "enName": "Hemp and lace",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "混搭",
+  "history": "用舊麻繩緊密繞底，讓透空花邊從粗糙線圈上浮出來。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "麻線＋蕾絲玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "布藝",
+   "modelUrl": "model.js#viewer-79",
+   "posterUrl": "79-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用舊麻繩緊密繞底，讓透空花邊從粗糙線圈上浮出來。"
+  },
+  "method": "短線收尾，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "短線收尾",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 21,
+  "id": "80",
+  "room": 2,
+  "rank": 21,
+  "era": "混搭",
+  "audioUrl": "79.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是麻線＋蕾絲。先看這件材料實驗。用舊麻繩緊密繞底，讓透空花邊從粗糙線圈上浮出來。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，短線收尾，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "馬賽克＋丹寧",
+  "enName": "Mosaic and denim",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "混搭",
+  "history": "把剩餘圓角亮片接上舊牛仔布，沿車線比較亮面和霧面。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "馬賽克＋丹寧玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-80",
+   "posterUrl": "80-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把剩餘圓角亮片接上舊牛仔布，沿車線比較亮面和霧面。"
+  },
+  "method": "不用碎玻璃，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "不用碎玻璃",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 22,
+  "id": "81",
+  "room": 2,
+  "rank": 22,
+  "era": "混搭",
+  "audioUrl": "80.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是馬賽克＋丹寧。先看這件材料實驗。把剩餘圓角亮片接上舊牛仔布，沿車線比較亮面和霧面。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，不用碎玻璃，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "棉線＋竹雕",
+  "enName": "Cotton and bamboo",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "混搭",
+  "history": "用剩棉線繞出彩帶，再接上有放射刻紋的竹尾。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "棉線＋竹雕玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "竹雕",
+   "modelUrl": "model.js#viewer-81",
+   "posterUrl": "81-0.webp",
+   "status": "AI 設計示意",
+   "paint": "用剩棉線繞出彩帶，再接上有放射刻紋的竹尾。"
+  },
+  "method": "竹雕只用成人預製件，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "竹雕只用成人預製件",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 23,
+  "id": "82",
+  "room": 2,
+  "rank": 23,
+  "era": "混搭",
+  "audioUrl": "81.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是棉線＋竹雕。先看這件材料實驗。用剩棉線繞出彩帶，再接上有放射刻紋的竹尾。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，竹雕只用成人預製件，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ },
+ {
+  "zhName": "羊毛＋PET",
+  "enName": "Wool and PET",
+  "period": "當代",
+  "place": "再生工坊",
+  "category": "混搭",
+  "history": "把餘毛線的蓬鬆球與洗淨的透明鱗片分區，讓厚薄互相襯托。",
+  "artists": [
+   "本館材料實驗"
+  ],
+  "works": [
+   {
+    "title": "羊毛＋PET玻璃魚",
+    "artist": "本館材料實驗",
+    "year": "本期",
+    "sourceUrl": "",
+    "rights": "本館 AI 設計示意",
+    "thumbnail": null
+   }
+  ],
+  "sourceLinks": [],
+  "fish": {
+   "tailMaterial": "再生塑膠",
+   "modelUrl": "model.js#viewer-82",
+   "posterUrl": "82-0.webp",
+   "status": "AI 設計示意",
+   "paint": "把餘毛線的蓬鬆球與洗淨的透明鱗片分區，讓厚薄互相襯托。"
+  },
+  "method": "成人預製鈍邊軟片，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾",
+  "visualFeatures": [
+   "成人預製鈍邊軟片",
+   "固定瓶身",
+   "成人協助黏著。禁切、鑽、磨玻璃",
+   "不用尖銳材料",
+   "只供裝飾"
+  ],
+  "material": 24,
+  "id": "83",
+  "room": 2,
+  "rank": 24,
+  "era": "混搭",
+  "audioUrl": "82.mp3",
+  "prompt": "把魚轉向光，哪條接縫或哪種表面最引起你的注意？",
+  "narrationText": "歡迎來到鯉藝時光館，這一站是羊毛＋PET。先看這件材料實驗。把餘毛線的蓬鬆球與洗淨的透明鱗片分區，讓厚薄互相襯托。現在，從厚厚的玻璃瓶口慢慢轉向尾巴，找找表面明暗改變的地方。輪到你設計時，成人預製鈍邊軟片，固定瓶身，成人協助黏著。禁切、鑽、磨玻璃，不用尖銳材料，只供裝飾。把魚轉向光，哪條接縫或哪種表面最引起你的注意？先想一下，指著一個地方，用自己的話說說你看到了什麼。再和同學交換想法，聽聽看，你們有沒有注意到不同的線索？"
+ }
+]
