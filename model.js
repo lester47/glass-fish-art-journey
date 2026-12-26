@@ -217,6 +217,11 @@ function printPair(g,sheet){
    if(R.getContext().isContextLost()||R.getContext().drawingBufferWidth!==w)throw Error('WebGL')
    g.drawImage(D,Math.round((3508-w)/2),(sheet?236:112)+j*(sheet?1030:1156))
   }
+  if(sheet){
+   const n=620,near=new T.OrthographicCamera(-1.95,1.95,1.95,-1.95,.1,40);near.position.z=9
+   F.position.x=0;F.rotation.set(-.12,-1.02,0,'YXZ');R.setSize(n,n,false);R.render(S,near)
+   g.drawImage(D,2770,470)
+  }
  }finally{F.position.x=0;R.setPixelRatio(ratio);R.setSize(size.x,size.y,false);draw()}
 }
 draw();return {fitting,illuminate,control,printPair,draw:()=>{tex.needsUpdate=true;draw()},dispose(){releaseCap();lampMap?.dispose();auto=false;obs.disconnect();F.children.forEach(o=>{o.geometry?.dispose();if(o.material?.map&&o.material.map!==tex)o.material.map.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});tex.dispose();R.dispose();R.forceContextLoss()}}}

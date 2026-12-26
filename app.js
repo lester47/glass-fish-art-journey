@@ -11,10 +11,12 @@ Object.entries({'正面':[0,0],'背面':[Math.PI,0],'左・瓶口':[1.571,0],'�
 return v}
 const capNames=['透明原底','彩花圓蓋','鏤空竹雕','縫線拼布','透光 PET','琉璃鑲嵌']
 // Tail cap picker, shared by the exhibit pages and the studio.
-function capPanel(){return `<section id="caps" style="background:#effaf6;color:#143849;padding:10px;border-radius:16px;margin-top:8px">
-<div class="row"><b>尾部收尾配件</b><button id="turnTail">斜看尾蓋</button></div>
+function capPanel(){return `<details id="caps" class="fold" open style="background:#effaf6;color:#143849;padding:10px;border-radius:16px;margin-top:8px">
+<summary>尾部收尾配件</summary><div class="row"><button id="turnTail">斜看尾蓋</button></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:5px">${capNames.map((n,k)=>'<button id="cap'+k+'" style="font-size:14px;padding:5px;line-height:1.4;border-radius:12px"><img alt="" style="display:block;margin:0 auto 4px;width:60px;height:60px;border-radius:50%">'+n+'</button>').join('')}</div>
-<small id="capHint" role="status"></small></section>`}
+<small id="capHint" role="status"></small></details>`}
+// Phones start with secondary panels closed so the main task stays near the top.
+function foldOnPhone(...selectors){if(matchMedia('(max-width:719px)').matches)selectors.forEach(q=>{const el=document.querySelector(q);if(el)el.open=false})}
 function bindCaps(getView,getCap,setCap,note,fallback){
  function update(){
   const view=getView(),cap=getCap()
@@ -30,12 +32,24 @@ function bindCaps(getView,getCap,setCap,note,fallback){
  $('turnTail').onclick=()=>{const view=getView();view?.control([-1.02,-.12]);view?.control(1.4)}
  return update
 }
+history.scrollRestoration='manual'
+let leaving=null,page='',hallState=null,hallLimit=12,exhibitCap=0
+const isExhibit=p=>p!==''&&!!names[Number(p)],isHall=p=>p.startsWith('hall')||p==='time'
+function trackPage(next){
+ if(isHall(page)&&$('cards'))hallState={p:page,limit:hallLimit,scroll:scrollY,...Object.fromEntries(['room','era','kind','tail','q'].map(k=>[k,$(k).value]))}
+ if(!isExhibit(next)&&hallState?.p!==next)hallState=null
+ page=next
+}
+function backToHall(room){go(hallState?.p??'hall'+room)}
+function tryStyle(i){go('studio'+i+(exhibitCap?'c'+exhibitCap:''))}
 function route(){
+leaving?.();leaving=null;trackPage(location.hash.slice(2))
 stop();views.forEach(v=>v.dispose());views=[];scrollTo(0,0);let p=location.hash.slice(2),i=Number(p),a=$('app')
-if(!p)a.innerHTML='<section class="pair hero"><div><p>鯉魚國小　✦　Glass Fish Art Journey</p><h1>一個玻璃瓶，<br><em>八十三種</em>看世界的方法</h1><p>從魚嘴望進去，轉到魚尾。<br>看看藝術家眼中的世界，再畫出你的故事。</p>'+btn('進入展館　→',"go(\'hall\')",'hot')+' '+btn('我的創作',"go(\'studio\')")+'</div><div class="case" onclick="go(0)">✧　今日展品　／　01　童趣鯉魚'+img(0)+'<small>AI 設計示意　　　　　　　　　點我轉一轉 ↗</small></div></section><h2>選一座展廳開始探索</h2><div class="grid">'+halls.map((h,j)=>btn(img([33,44,72,2][j])+h+'　'+[30,20,25,8][j]+' 件 →',"go(\'hall"+j+"\')",'case')).join('')+'</div>'
+const today=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%names.length
+if(!p)a.innerHTML='<section class="pair hero"><div><p>鯉魚國小　✦　Glass Fish Art Journey</p><h1>一個玻璃瓶，<br><em>八十三種</em>看世界的方法</h1><p>從魚嘴望進去，轉到魚尾。<br>看看藝術家眼中的世界，再畫出你的故事。</p>'+btn('進入展館　→',"go(\'hall\')",'hot')+' '+btn('我的創作',"go(\'studio\')")+'</div><button class="case" onclick="go('+today+')">✧　今日展品　／　'+num(today)+'　'+names[today]+img(today)+'<small>AI 設計示意　·　點我轉一轉 ↗</small></button></section><h2>選一座展廳開始探索</h2><div class="grid">'+halls.map((h,j)=>btn(img([33,44,72,2][j])+h+'　'+[30,20,25,8][j]+' 件 →',"go(\'hall"+j+"\')",'case')).join('')+'</div>'
 else if(p.startsWith('hall')||p==='time')browse(p)
 else if(p==='mix')mix()
-else if(names[i]){a.innerHTML='<div class="pair"><section class="case sticky"><h2>'+num(i)+'　'+names[i]+'</h2><div id="v"></div>'+capPanel()+'<div class="row" style="color:#123750">'+btn('← 上一件','go('+neighbor(i,-1)+')')+btn('下一件 →','go('+neighbor(i,1)+')')+(data[i].room===2?btn('混搭實驗室',"go('mix')",'hot'):btn('試畫這款',"go(\'studio"+i+"\')",'hot'))+btn('回展廳',"go('hall"+data[i].room+"')")+'</div>'+pdfPanel()+'</section><article class="card">'+more(i)+'</article></div>';let displayed=stage(i),cap=0;bindCaps(()=>displayed,()=>cap,k=>cap=k,'展品原貌是透明原底，換一款比比看。','目前無法預覽 3D 尾蓋。')();bindPDF(()=>({view:displayed,i}));extra(i)}
+else if(names[i]){a.innerHTML='<div class="pair"><section class="case sticky"><h2>'+num(i)+'　'+names[i]+'</h2><div id="v"></div>'+capPanel()+'<div class="row" style="color:#123750">'+btn('← 上一件','go('+neighbor(i,-1)+')')+btn('下一件 →','go('+neighbor(i,1)+')')+(data[i].room===2?btn('混搭實驗室',"go('mix')",'hot'):btn('試畫這款',"tryStyle("+i+")",'hot'))+btn('回展廳',"backToHall("+data[i].room+")")+'</div>'+pdfPanel()+'</section><article class="card">'+more(i)+'</article></div>';exhibitCap=0;foldOnPhone('.printbox');let displayed=stage(i);bindCaps(()=>displayed,()=>exhibitCap,k=>exhibitCap=k,'展品原貌是透明原底，換一款比比看。','目前無法預覽 3D 尾蓋。')();bindPDF(()=>({view:displayed,i}));extra(i)}
 else studio(p)}
 onhashchange=route;
 let offline,utter
@@ -73,28 +87,57 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 let drafts=[],active=null
 try{drafts=JSON.parse(localStorage.getItem('koi-v1')||'[]')}catch{}
 function persist(arr){try{localStorage.setItem('koi-v1',JSON.stringify(arr));drafts=arr;return true}catch{alert('本機空間不足或無法使用，請先匯出。');return false}}
+// Another tab may have saved since this page loaded, so read before every change.
+function loadDrafts(){try{const d=JSON.parse(localStorage.getItem('koi-v1')||'[]');if(Array.isArray(d))drafts=d}catch{}}
+function changeDrafts(edit){loadDrafts();return persist(edit(drafts))}
+// Unsaved work is kept apart from drafts, one entry per work, newest five.
+const WIP='koi-wip-',wipLimit=5
+function dropWip(id){try{localStorage.removeItem(WIP+id)}catch{}}
+function wips(){
+ const found=[]
+ try{for(const k of Object.keys(localStorage))if(k.startsWith(WIP)){try{const d=JSON.parse(localStorage.getItem(k));if(data[d.i]&&Array.isArray(d.steps)&&Array.isArray(d.values))found.push(d)}catch{}}}catch{}
+ return found.sort((a,b)=>b.at-a.at)
+}
+function keepWip(d){
+ try{localStorage.setItem(WIP+d.id,JSON.stringify(d));wips().filter(x=>x.id!==d.id).slice(wipLimit-1).forEach(x=>dropWip(x.id));return true}catch{return false}
+}
+const two=n=>String(n).padStart(2,0)
+function fileTag(code){const d=new Date();return (code.trim().replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')||'魚作品')+'-'+d.getFullYear()+two(d.getMonth()+1)+two(d.getDate())}
 function download(name,url){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
-function workshop(p,imported){
+function workshop(p,imported,resumed=false){
+loadDrafts()
 if(p==='exhibit'){
-$('app').innerHTML='<h1>小小策展人</h1>'+btn('回到創作工坊',"go(\'studio\')")+'<h2>本機草稿 · AI 原型上的創作示意</h2><div class="grid">'+(drafts.map((d,i)=>'<div class="card"><img src="'+d.image+'"><b>'+esc(d.alias)+' · '+names[d.i]+'</b><p>'+esc(d.lines.join('。'))+'</p>'+btn('編輯',"go('draft"+i+"')")+btn('刪除','removeDraft('+i+')')+'</div>').join('')||'尚未儲存草稿')+'</div><h2>教師選展 · 學生實際作品</h2><div class="grid" id="approved">目前沒有審核通過的作品</div>'
+$('app').innerHTML='<h1>小小策展人</h1>'+btn('回到創作工坊',"go(\'studio\')")+'<h2>本機草稿 · AI 原型上的創作示意</h2><div class="grid">'+(drafts.map((d,i)=>'<div class="card"><img src="'+d.image+'"><b>'+esc(d.alias)+' · '+names[d.i]+'</b><p>'+esc(d.lines.join('。'))+'</p>'+btn('編輯',"go('draft"+Number(d.id)+"')")+btn('刪除','removeDraft('+Number(d.id)+')')+'</div>').join('')||'尚未儲存草稿')+'</div><h2>教師選展 · 學生實際作品</h2><div class="grid" id="approved">目前沒有審核通過的作品</div>'
 fetch('student.json').then(r=>r.json()).then(rows=>{
 if(!$('approved'))return
 let list=rows.filter(x=>x.approval===true&&x.status==='approved'&&x.rights&&/^student\/[\w-]+\.(webp|jpg|png)$/i.test(x.images?.[0])&&data[+x.styleId-1])
 if(list.length)$('approved').innerHTML=list.map((x,i)=>'<section class="card"><b>'+esc(x.alias||x.id)+' · 照片</b><img src="'+x.images[0]+'"><p>'+esc(x.note)+'</p>'+esc(x.materials)+' · '+esc(x.rights)+btn('參考史料 '+names[x.styleId-1],'go('+(x.styleId-1)+')')+btn('本機朗讀','readNote('+i+')')+'<small id="msg'+i+'"></small></section>').join('')
 window.readNote=i=>{stop();if(!tw()){$('msg'+i).textContent='沒有本機台灣華語聲線，請看文字。';return}utter=new SpeechSynthesisUtterance(list[i].note);utter.voice=tw();utter.lang='zh-TW';speech.speak(utter)}
 }).catch(()=>{});return}
-let saved=imported|| (p.startsWith('draft')?drafts[+p.slice(5)]:null),i=saved?.i??(+p.slice(6)||0),labels=['我選擇','我的靈感來自','我想表達'],materials=['竹雕','布藝','再生塑膠']
+const from=/^studio(\d+)?(?:c([0-5]))?$/.exec(p)
+let saved=imported
+if(p.startsWith('draft')){
+ const own=d=>String(d.id)===p.slice(5),newer=wips().find(own)
+ saved=drafts.find(own)
+ if(!saved){$('app').innerHTML='<h1>找不到這件草稿</h1><p>可能已刪除，或存在另一台電腦、另一個瀏覽器。</p>'+btn('到我的展覽找',"go('exhibit')",'hot')+' '+btn('回到創作工坊',"go('studio')");return}
+ if(newer){saved=newer;resumed=true}
+}
+let i=saved?.i??(data[from?.[1]]?+from[1]:0),labels=['我選擇','我的靈感來自','我想表達'],materials=['竹雕','布藝','再生塑膠']
 const colors=['#102f48','#ffffff','#e92054','#fa7923','#ffc936','#83c638','#009f89','#0099ed','#4842bf','#aa44d1','#ff8dbc','#9d5532']
 const tools=['✎ 畫筆','橡皮擦','● 圓點','★ 星星','✿ 花朵','➜ 箭頭','◩ 油漆桶']
-$('app').innerHTML=`<div class="row"><h2 style="margin:0 auto 0 0">𓆝　我的雙面彩繪魚</h2><button class="hot" onclick="go('exhibit')">我的展覽 · ${drafts.length}</button></div>
-<div class="pair" id="desk"><section class="case sticky"><div class="row"><select id="stylePick" aria-label="風格">${opts(names.map((n,j)=>data[j].room===2?n+"（平面練習）":n),i)}</select><select id="material" aria-label="尾材">${opts(materials,saved?materials.indexOf(saved.tail):tails[i].includes('竹')?0:tails[i].includes('布')?1:2)}</select></div><div id="v"></div>${capPanel()}<div style="color:#103951;background:#ffffffad;padding:8px;border-radius:16px;margin:10px 0">
+$('app').innerHTML=`<div class="row"><h2 style="margin:0 auto 0 0">𓆝　我的雙面彩繪魚</h2><button id="shelf" class="hot" onclick="go('exhibit')">我的展覽 · ${drafts.length}</button></div>
+<div id="resume"></div>
+<div class="row" style="color:#103951"><select id="stylePick" aria-label="風格">${opts(names.map((n,j)=>data[j].room===2?n+"（平面練習）":n),i)}</select><select id="material" aria-label="尾材">${opts(materials,saved?materials.indexOf(saved.tail):tails[i].includes('竹')?0:tails[i].includes('布')?1:2)}</select></div>
+<div class="pair" id="desk"><section class="case sticky" id="fish3d"><button class="phone" id="toPaper">↑ 回畫布</button><div id="v"></div>${capPanel()}<details id="lampbox" class="fold" open style="color:#103951;background:#ffffffad;padding:8px;border-radius:16px;margin:10px 0"><summary>瓶內燈光</summary>
 <div class="row"><button id="lamp" aria-pressed="false">瓶內點燈</button><select aria-label="燈光顏色" id="lightType"><option>暖白</option><option>冷白</option><option>自訂彩色</option></select>
 <input id="lightColor" aria-label="自訂燈色" type="color" value="#f55193" style="width:46px" hidden></div>
 <label>亮度 <input type="range" min="0" max="100" value="60" id="power"> <output id="level">60%</output></label>
-<small style="display:block">瓶內透光模擬，僅供預覽。平面印刷不含燈光。</small></div>
+<small style="display:block">瓶內透光模擬，僅供預覽。平面印刷不含燈光。</small></details>
 ${pdfPanel()}<details><summary>動手前先看安全卡</summary><p class="note" style="color:#103951" id="safe"></p></details></section>
 <section class="card"><div class="row"><button id="how" onclick="showGuide()">如何操作</button><button id="side0">畫正面</button><button id="side1">畫背面</button><button id="mirror"></button><select id="ground" aria-label="底色">${opts(['原作底圖','透明玻璃','奶油白','淺海藍'],saved?.ground||0)}</select></div>
-<div id="guide" class="label" aria-live="polite"></div><canvas id="paper" width="1024" height="512" tabindex="0" aria-label="單側魚身畫布"></canvas>
+<div id="guide" class="label" aria-live="polite"></div><div id="easel"><canvas id="paper" width="1024" height="512" tabindex="0" aria-label="單側魚身畫布"></canvas></div>
+<div class="row" id="lens"><button id="big" aria-pressed="false">🔍 放大畫</button><button data-pan="0">◀ 左邊</button><button data-pan="1">中間</button><button data-pan="2">右邊 ▶</button><button class="phone" id="to3d">看 3D 魚 ↓</button></div>
+<small id="autosave" role="status" style="display:block"></small>
 <div id="hint" class="label" role="status"></div><div class="row" id="tools">${tools.map((t,j)=>'<button id="tool'+j+'">'+t+'</button>').join('')}</div>
 <div id="palette">${colors.map((c,j)=>'<button style="background:'+c+'" aria-label="'+['墨藍','雪白','莓紅','橘色','金黃','草綠','青綠','天空藍','靛藍','紫色','粉紅','栗棕'][j]+'"></button>').join('')}</div>
 <div class="row"><label>自訂色 <input type="color" aria-label="顏色" id="color" value="#e92054"></label><label>粗細 <input id="width" type="range" min="4" max="90" value="24"></label></div>
@@ -129,7 +172,7 @@ let paper=$('paper'),ctx=paper.getContext('2d'),id=saved?.id||Date.now(),base,vi
 const layer=()=>{let c=document.createElement('canvas');c.width=1024;c.height=512;return c}
 const ink=[layer(),layer()],atlas=layer(),preview=layer()
 atlas.height=1024;preview.height=1024
-let side=saved?.side||0,mirror=saved?.mirror??true,tool=0,steps=saved?.steps||[],future=saved?.future||[],key=[512,256],pointer=null,legacy=null,frame=0
+let side=saved?.side||0,mirror=saved?.mirror??true,tool=0,steps=[...(saved?.steps||[])],future=[...(saved?.future||[])],key=[512,256],pointer=null,legacy=null,frame=0
 const forms=[[1,.28,.65],[1,.43,.85],[1.3,.30,.60],[.83,.40,.60]],jNames=['海藍','紅寶','翡翠','琥珀','紫晶','冰藍'],gems=[],gemLayer=[layer(),layer()]
 let layouts=[null,null],tone=0,loaded=false
 const plans=new Map(),samplesRGB=[]
@@ -368,8 +411,8 @@ $('loadJSON').onchange=async e=>{
    if(s.tool>=6&&(!Array.isArray(s.runs)||s.runs.length%2||!s.runs.every(num)||!Array.isArray(s.edge)))throw Error()
    if(s.tool===7&&(!num(s.fabric)||s.fabric< -1||s.fabric>11||![s.fade,s.zoom,s.turn].every(Number.isFinite)||s.zoom<25||s.zoom>150))throw Error()
   }
-  if(steps.length&&!confirm('開啟作品會取代未儲存的畫面，繼續嗎？'))return
-  d.id=Date.now();views.forEach(v=>v.dispose());views=[];workshop('studio',d);scrollTo(0,0)
+  if(steps.length&&!confirm('要開啟另一件作品嗎？目前這件會先自動暫存。'))return
+  d.id=Date.now();reopen(d,false)
  }catch{$('result').textContent='無法開啟，請選擇工坊匯出的完整 JSON。'}
 }
 // Each side has a screen-facing coordinate system. The back UV winds in the opposite direction.
@@ -525,7 +568,12 @@ function refresh(){
 function faceView(){trimUI();view?.control([side?Math.PI:0,0]);paint();refresh()}
 for(let j of [0,1])$('side'+j).onclick=()=>{side=j;faceView()}
 $('mirror').onclick=()=>{mirror=!mirror;refresh()}
-tools.forEach((_,j)=>$('tool'+j).onclick=()=>{tool=j;$('hint').textContent=j===6?'四邊和角落都可以當邊線。選好顏色，點一下圈內。':'';refresh()})
+const easel=$('easel'),pan=k=>{easel.scrollLeft=k*(easel.scrollWidth-easel.clientWidth)/2}
+$('big').onclick=()=>{const on=easel.classList.toggle('big');$('big').setAttribute('aria-pressed',on);$('big').textContent=on?'🔍 縮回原大小':'🔍 放大畫';pan(on&&side?2:0)}
+document.querySelectorAll('#lens [data-pan]').forEach(b=>b.onclick=()=>pan(+b.dataset.pan))
+$('to3d').onclick=()=>$('fish3d').scrollIntoView({behavior:'smooth'});$('toPaper').onclick=()=>$('guide').scrollIntoView({behavior:'smooth'})
+foldOnPhone('#caps','#lampbox','.printbox')
+tools.forEach((_,j)=>$('tool'+j).onclick=()=>{tool=j;$('hint').textContent=j===6?'四邊和角落都可以當邊線。選好顏色，點一下圈內。':j===1?'橡皮擦只擦自己畫的線和顏色，底圖、材質和琉璃鱗片不會動。想從空白開始，請把「原作底圖」改成「透明玻璃」。':'';refresh()})
 Array.from($('palette').children).forEach((el,j)=>el.onclick=()=>{$('color').value=colors[j];if(tool===1)tool=0;refresh()})
 $('color').oninput=refresh;$('ground').onchange=paint
 $('undo').onclick=()=>{if(steps.length)future.push(steps.pop());rebuild()}
@@ -558,7 +606,7 @@ paper.onpointermove=e=>{
 }
 paper.onpointerup=paper.onpointercancel=paper.onlostpointercapture=e=>{if(e.pointerId===pointer){pointer=null;if(stroke.tool<2)rebuild()}}
 paper.onkeydown=e=>{if(e.key===' '||e.key.startsWith('Arrow')){e.preventDefault();paint();key=key.map((x,j)=>Math.min(j?508:1020,Math.max(4,x+({ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key]||[0,0])[j])));if(e.key===' ')begin(key);else {ctx.lineWidth=5;ctx.strokeRect(key[0]-12,key[1]-12,24,24)}}}
-let cap=Number.isInteger(saved?.cap)&&capNames[saved.cap]?saved.cap:0
+let cap=Number.isInteger(saved?.cap)&&capNames[saved.cap]?saved.cap:saved?0:+(from?.[2]||0)
 const capUpdate=bindCaps(()=>view,()=>cap,k=>cap=k,'尾鰭可另外選。尾蓋不印在魚身展開圖上。','目前無法預覽 3D 尾蓋，仍可儲存選擇。')
 function show(){
 i=+$('stylePick').value;base=skin(i,true);paint()
@@ -566,16 +614,59 @@ if(view){views.splice(views.indexOf(view),1);view.dispose()}
 let mat=materials[$('material').value]
 view=stage(i,'v',mat,atlas);faceView();capUpdate()
 $('safe').textContent=mat+' · '+['由成人修整竹片、去尖角。','選乾淨布料，針剪交給成人。','洗淨回收塑膠，由成人修圓邊緣。'][$('material').value]+' 有裂痕即淘汰。玻璃不可切、鑽、磨。成人處理刀具與黏著，底座防滾。只用適齡無毒外部彩繪材料，完成後只供裝飾，不可盛裝飲食。'}
-$('stylePick').onchange=$('material').onchange=show;show();bindPDF(()=>{visible=true;paint();refresh();return {view,i,preview}})
+$('stylePick').onchange=$('material').onchange=show;show();bindPDF(()=>{visible=true;paint();refresh();return {view,i,preview,code:$('code').value}})
 rebuild()
 if(layouts[side]){
  $('shape').selectedIndex=layouts[side].form;$('density').value=layouts[side].rows
  samples();$('jewel').open=true;pickG(0)
 }
 if(saved?.ink){let im=new Image();im.onload=()=>{legacy=im;rebuild()};im.src=saved.ink}
-function record(){visible=true;refresh();paint();let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],image:preview.toDataURL('image/webp',.76),ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.6.3',source:data[i].sourceLinks,status:'本機草稿'}}
-window.saveWork=()=>{let d=record();if(persist([d,...drafts.filter(x=>x.id!==id)]))$('result').innerHTML='已儲存在這個瀏覽器。'+btn('預覽展覽',"go(\'exhibit\')")}
-window.outJSON=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(record(),null,2)],{type:'application/json'}));download('魚作品.json',url);setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function snapshot(){let values=labels.map((l,j)=>$('line'+j).value);return {id,i,styleId:num(i),alias:$('code').value,values,lines:values.map((s,j)=>labels[j]+s),cap,tail:materials[$('material').value],ink:saved?.ink,steps,future,mirror,side,ground:+$('ground').value,version:'1.7',source:data[i].sourceLinks,status:'本機草稿'}}
+function record(){visible=true;refresh();paint();return {...snapshot(),image:preview.toDataURL('image/webp',.76)}}
+// Autosave compares a small signature after each action, so drawing code needs no hooks.
+const sign=()=>JSON.stringify([i,$('code').value,labels.map((l,j)=>$('line'+j).value),$('material').value,cap,$('ground').value,steps.length,steps.at(-1),future.length])
+let clean=imported||resumed?null:sign(),kept=resumed||!imported?sign():null,timer=0
+const watch=new AbortController(),on=(el,types,f)=>types.split(' ').forEach(t=>el.addEventListener(t,f,{signal:watch.signal}))
+function flush(){
+ clearTimeout(timer);timer=0
+ if(!paper.isConnected)return
+ const now=sign();if(now===kept)return
+ kept=now
+ if(now===clean){dropWip(id);$('autosave').textContent='';return}
+ const t=new Date()
+ $('autosave').textContent=keepWip({...snapshot(),at:+t})?'已自動暫存 '+two(t.getHours())+':'+two(t.getMinutes())+'。做完請按「儲存草稿」。':'空間不足，無法自動暫存。請按「匯出 JSON」保留作品。'
+}
+on($('app'),'input change click pointerup keyup',()=>{clearTimeout(timer);timer=setTimeout(flush,700)})
+on(window,'pagehide',flush);on(document,'visibilitychange',()=>{if(document.hidden)flush()})
+on(window,'beforeunload',e=>{flush();if(sign()!==clean){e.preventDefault();e.returnValue=''}})
+leaving=()=>{flush();watch.abort()}
+function reopen(d,isWip){
+ leaving?.();leaving=null;views.forEach(v=>v.dispose());views=[]
+ page=isWip&&drafts.some(x=>x.id===d.id)?'draft'+d.id:'studio';history.replaceState(null,'','#p'+page)
+ workshop('studio',d,isWip);scrollTo(0,0)
+}
+const resume=$('resume')
+if(resumed&&drafts.some(d=>d.id===id)){
+ resume.innerHTML='<div class="row"><span>已接回上次還沒儲存的修改。</span><button>改回上次儲存的樣子</button></div>'
+ resume.querySelector('button').onclick=()=>{if(!confirm('要放棄還沒儲存的修改嗎？'))return;clearTimeout(timer);watch.abort();leaving=null;dropWip(id);history.replaceState(null,'','#pdraft'+id);route()}
+}else if(!imported&&!saved){
+ const found=wips().slice(0,wipLimit)
+ if(found.length){
+  resume.innerHTML='<b>有還沒儲存的作品，要接著做嗎？</b>'+found.map(d=>{const t=new Date(d.at);return '<div class="row"><span>'+esc(d.alias||'未編號')+' · '+names[d.i]+' · '+(t.getMonth()+1)+'/'+t.getDate()+' '+two(t.getHours())+':'+two(t.getMinutes())+'</span><button class="hot">接著做</button><button>丟掉</button></div>'}).join('')
+  resume.querySelectorAll('.row').forEach((row,k)=>{
+   const [go1,drop]=row.querySelectorAll('button'),d=found[k]
+   go1.onclick=()=>reopen(d,true)
+   drop.onclick=()=>{if(confirm('要丟掉「'+(d.alias||'未編號')+'」還沒儲存的內容嗎？')){dropWip(d.id);row.remove();if(!resume.querySelector('.row'))resume.innerHTML=''}}
+  })
+ }
+}
+window.saveWork=()=>{
+ const d=record();if(!changeDrafts(list=>[d,...list.filter(x=>x.id!==id)]))return
+ clearTimeout(timer);clean=kept=sign();dropWip(id);resume.innerHTML='';$('autosave').textContent=''
+ page='draft'+id;history.replaceState(null,'','#p'+page);$('shelf').textContent='我的展覽 · '+drafts.length
+ $('result').innerHTML='已儲存在這個瀏覽器。'+btn('預覽展覽',"go('exhibit')")
+}
+window.outJSON=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(record(),null,2)],{type:'application/json'}));download(fileTag($('code').value)+'-魚作品.json',url);setTimeout(()=>URL.revokeObjectURL(url),5000)}
 // Keep the two-sided editing atlas and JSON intact. Only the PNG print products use the front half.
 function printSize(){
  const x=$('cmW'),y=$('cmH'),demo=!x.value&&!y.value,w=demo?16:+x.value,h=demo?16:+y.value
@@ -648,7 +739,7 @@ window.outPNG=async(pure=false)=>{
   paint()
   const dim=printSize(),pattern=mirroredPNG(dim),canvas=pure?pattern:sheetPNG(pattern,dim)
   const blob=await png300(canvas),url=URL.createObjectURL(blob)
-  download('GlassFish-v1.6.3-'+(pure?'純加工圖-'+(dim.demo?'示意非實物':dim.w+'x'+dim.h+'cm'):'魚學習單-A4')+'.png',url)
+  download(fileTag($('code').value)+'-'+(pure?'純加工圖-'+(dim.demo?'示意非實物':dim.w+'x'+dim.h+'cm'):'魚學習單-A4')+'.png',url)
   setTimeout(()=>URL.revokeObjectURL(url),60000)
   msg.textContent=(pure?'純加工圖':'魚學習單')+'已產生 · '+canvas.width+' × '+canvas.height+' px · 300 dpi'
  }catch(e){msg.textContent=e.message}
@@ -671,17 +762,18 @@ async function png300(c){
  }
  return new Blob(parts,{type:'image/png'})
 }
-function removeDraft(i){if(confirm('確定要刪除此本機草稿？')&&persist(drafts.filter((_,j)=>j!==i)))route()}
+function removeDraft(id){if(confirm('確定要刪除此本機草稿？')&&changeDrafts(list=>list.filter(d=>d.id!==id))){dropWip(id);route()}}
 function neighbor(i,offset){
  let ids=data.map((d,j)=>j).filter(j=>hall(j)===hall(i)).sort((a,b)=>data[a].rank-data[b].rank)
  return ids[(ids.indexOf(i)+ids.length+offset)%ids.length]
 }
 function browse(p){
  const time=p==='time',start=time?1:Number(p[4])+1||0
- $('app').innerHTML='<div class="row"><h1 style="margin-right:auto">'+(time?'藝術時光軸':'玻璃魚展廳')+'</h1>'+btn('混搭實驗室',"go(\'mix\')",'hot')+'</div><p>'+(time?'挑一條路線，由早到晚看。藝術傳統會重疊，排列依代表時期。':'選一座展廳，再用關鍵字找畫家、材料或作品。')+'</p><div class="row filters"><select id="room" aria-label="展廳">'+opts(['全部展廳',...halls].slice(0,time?3:5),start)+'</select><select id="era" aria-label="時代或組合"></select><select id="kind" aria-label="技法"></select><select id="tail" aria-label="尾材">'+opts(['所有尾材','竹','布','塑膠'],0)+'</select><input type="search" id="q" placeholder="找作品、年代或技法"></div><div id="count" role="status"></div><section class="grid" id="cards"></section><button class="hot" id="nextBatch">再看下一批 ↓</button>'
+ $('app').innerHTML='<div class="row"><h1 style="margin-right:auto">'+(time?'藝術時光軸':'玻璃魚展廳')+'</h1>'+btn('混搭實驗室',"go(\'mix\')",'hot')+'</div><p>'+(time?'挑一條路線，由早到晚看。藝術傳統會重疊，排列依代表時期。':'選一座展廳，再用關鍵字找畫家、材料或作品。')+'</p><div class="row filters"><select id="room" aria-label="展廳">'+opts(['全部展廳',...halls].slice(0,time?3:5),start)+'</select><select id="era" aria-label="時代或組合"></select><select id="kind" aria-label="技法"></select><select id="tail" aria-label="尾材">'+opts(['所有尾材','竹','布','塑膠'],0)+'</select><input type="search" id="q" placeholder="找作品、年代或技法"></div><div id="count" role="status"></div>'+(time?'<section id="cards"></section>':'<section class="grid" id="cards"></section>')+'<button class="hot" id="nextBatch">再看下一批 ↓</button>'
  const room=$('room'),era=$('era'),kind=$('kind'),tail=$('tail'),q=$('q'),next=$('nextBatch')
  if(time)room.options[0].disabled=true
  let limit=12,pool,eras,kinds
+ const back=hallState?.p===p?hallState:null
  function reset(){
  pool=data.map((_,j)=>j).filter(j=>!+room.value||data[j].room===+room.value-1).sort((a,b)=>data[a].room-data[b].room||data[a].rank-data[b].rank)
  eras=['全部時代或組合',...new Set(pool.map(j=>data[j].era))]
@@ -690,12 +782,19 @@ function browse(p){
  }
  function drawList(){
  let list=pool.filter(i=>{let d=data[i];return (!+era.value||d.era===eras[era.value])&&(!+kind.value||d.category===kinds[kind.value])&&tails[i].includes(['','竹','布','塑膠'][tail.value])&&[d.id,d.zhName,d.enName,d.history,d.place,d.period,d.method,d.category,d.artists.join(),d.works[0].title].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())})
- $('cards').innerHTML=list.slice(0,limit).map(j=>btn('<small>'+data[j].period+' · '+data[j].category+'</small>'+img(j)+num(j)+'　'+names[j]+'<small>'+hall(j)+' · '+tails[j]+'尾</small>','go('+j+')','tile')).join('')||'沒有符合條件的展品，請調整搜尋。'
+ if(time)limit=list.length
+ hallLimit=limit
+ const card=j=>btn('<small>'+data[j].period+' · '+data[j].category+'</small>'+img(j)+num(j)+'　'+names[j]+'<small>'+hall(j)+' · '+tails[j]+'尾</small>','go('+j+')','tile')
+ // The timeline is one rail with a stop per era. Halls stay a plain grid.
+ $('cards').innerHTML=(time?[...new Set(list.map(j=>data[j].era))].map((e,n)=>{const own=list.filter(j=>data[j].era===e);return '<section class="epoch"><h2>'+e+'<small>第 '+(n+1)+' 站 · '+own.length+' 件</small></h2><div class="grid">'+own.map(card).join('')+'</div></section>'}):list.slice(0,limit).map(card)).join('')||'沒有符合條件的展品，請調整搜尋。'
  $('count').textContent='AI 設計示意　／　已顯示 '+Math.min(list.length,limit)+' 件，共 '+list.length+' 件'
  next.hidden=list.length<=limit
  }
  room.onchange=reset;era.onchange=kind.onchange=tail.onchange=q.oninput=()=>{limit=12;drawList()}
- next.onclick=()=>{limit+=12;drawList()};reset()
+ next.onclick=()=>{limit+=12;drawList()}
+ if(back)room.value=back.room
+ reset()
+ if(back){for(const [el,k] of [[era,'era'],[kind,'kind'],[tail,'tail'],[q,'q']])el.value=back[k];limit=back.limit;drawList();scrollTo(0,back.scroll)}
 }
 function mix(){
  $('app').innerHTML='<h1>混搭實驗室</h1><p>選一組已設計的搭配，轉動觀察兩種材料的交界。想一想，先包哪一層才能把另一層固定？</p><div class="pair"><section class="case"><div id="mixView"></div></section><section class="card"><select aria-label="混搭組合" id="mixSelect">'+opts(names.slice(78),0)+'</select><div id="recipe"></div></section></div>'
@@ -725,7 +824,7 @@ async function rgbPage(canvas){
  return new Blob(parts,{type:'application/pdf'})
 }
 function pdfPanel(){
- return '<section class="printbox"><div class="row"><select id="layoutPDF" aria-label="PDF 版面"><option value="flat">加工展開圖 PDF</option><option value="sheet">3D 作品單</option><option value="art">3D 純作品無文字</option></select><button id="savePDF" class="hot">下載彩色 PDF</button></div><div id="flatOptions"><small>取正面圖案上下鏡射，魚頭朝左。背面獨有筆畫、立體包覆與外接尾材不印入展開圖。</small><div class="row"><label>頭尾長 <input id="cmW" value="7.2" type="number" min="0.01" step="0.01" placeholder="公分"></label><label>環繞總寬 <input id="cmH" value="13.6" type="number" min="0.01" step="0.01" placeholder="公分"></label></div><div class="row"><label><input type="checkbox" id="lockPDF" checked>保持比例</label><label><input type="checkbox" id="axisPDF">水平中線</label><label><input type="checkbox" id="trimPDF">裁切線</label><label><input type="checkbox" id="marginPDF" checked>保留 1 cm 白邊</label></div></div><div hidden id="fieldsPDF"><input id="titlePDF" aria-label="作品名" placeholder="作品名（可留白）" maxlength="24"><input id="datePDF" aria-label="日期" type="date"></div><small id="statusPDF" role="status">橫式白底 · 上方正面，下方背面</small></section>'
+ return '<details class="printbox fold" open><summary>列印與 PDF</summary><div class="row"><select id="layoutPDF" aria-label="PDF 版面"><option value="flat">加工展開圖 PDF</option><option value="sheet">3D 作品單</option><option value="art">3D 純作品無文字</option></select><button id="savePDF" class="hot">下載彩色 PDF</button></div><div id="flatOptions"><small>取正面圖案上下鏡射，魚頭朝左。背面獨有筆畫、立體包覆與外接尾材不印入展開圖。</small><div class="row"><label>頭尾長 <input id="cmW" value="7.2" type="number" min="0.01" step="0.01" placeholder="公分"></label><label>環繞總寬 <input id="cmH" value="13.6" type="number" min="0.01" step="0.01" placeholder="公分"></label></div><div class="row"><label><input type="checkbox" id="lockPDF" checked>保持比例</label><label><input type="checkbox" id="axisPDF">水平中線</label><label><input type="checkbox" id="trimPDF">裁切線</label><label><input type="checkbox" id="marginPDF" checked>保留 1 cm 白邊</label></div></div><div hidden id="fieldsPDF"><input id="titlePDF" aria-label="作品名" placeholder="作品名（可留白）" maxlength="24"><input id="datePDF" aria-label="日期" type="date"></div><small id="statusPDF" role="status">橫式白底 · 上方正面，下方背面</small></details>'
 }
 function bindPDF(getModel){
  const button=$('savePDF'),status=$('statusPDF'),layout=$('layoutPDF')
@@ -740,7 +839,7 @@ function bindPDF(getModel){
  lock.onchange=()=>{if(lock.checked)W.value?W.oninput():H.oninput();hint()}
  layout.onchange=hint;hint()
  button.onclick=async()=>{
-  const {view,i,preview}=getModel(),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
+  const {view,i,preview,code}=getModel(),prefix=code==null?'GlassFish-v1.7-'+num(i):fileTag(code),sheet=layout.value==='sheet',title=$('titlePDF').value.trim(),date=$('datePDF').value
   if(layout.value==='flat'){
    const demo=!W.value&&!H.value,margin=$('marginPDF').checked?1:0,w=demo?16:+W.value,h=demo?16:+H.value
    if(W.validity.badInput||H.validity.badInput||w<.01||h<.01){status.textContent='請填好寬與總高，單位為公分，兩欄都留空則用示意尺寸。';return}
@@ -749,7 +848,7 @@ function bindPDF(getModel){
    try{
     let file=await flatFile(preview||frontArt(i),w,h,$('axisPDF').checked,$('trimPDF').checked,demo)
     let url=URL.createObjectURL(file)
-    download('GlassFish-v1.6.3-'+num(i)+'-加工展開圖-'+(demo?'示意非實物':w+'x'+h+'cm')+'.pdf',url)
+    download(prefix+'-加工展開圖-'+(demo?'示意非實物':w+'x'+h+'cm')+'.pdf',url)
     setTimeout(()=>URL.revokeObjectURL(url),60000)
     status.textContent=(demo?'示意尺寸、非實物尺寸。':w+' × '+h+' cm。')+'已產生 PDF，請以 100% 列印，勿縮放。'
    }catch(e){console.error(e);status.textContent='展開圖輸出失敗，請先儲存作品再試。'}finally{button.disabled=false}
@@ -775,12 +874,13 @@ function bindPDF(getModel){
      let y=760+j*1030;g.fillStyle='#0e7376';g.fillRect(150,y-48,13,62)
      textAt(j?'背面':'正面',196,y,49,180,'#0e7376')
     }
+    g.fillStyle='#0e7376';g.fillRect(2790,392,13,62);textAt('尾部',2836,440,49,180,'#0e7376')
     rule(150,1251,3200)
     textAt('風格參考　'+names[i],150,2333,46,2050)
     textAt('玻璃魚創作  /  '+num(i),2780,2333,40,565,'#0e7376')
    }
    const file=await rgbPage(c),url=URL.createObjectURL(file)
-   download('GlassFish-v1.6.3-'+num(i)+(sheet?'-作品單':'-純作品')+'.pdf',url)
+   download(prefix+(sheet?'-作品單':'-純作品')+'.pdf',url)
    setTimeout(()=>URL.revokeObjectURL(url),60000)
    status.textContent='PDF 已產生，請到下載資料夾查看。'
   }catch(e){console.error(e);status.textContent='無法輸出，請確認 WebGL 已啟用，儲存草稿後重新開啟再試。'}
